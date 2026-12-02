@@ -4,7 +4,7 @@ name: indexnow
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'data/**', 'public/**']
+    paths: ['src/**', 'data/**', 'public/**', 'tools/indexnow.py', '.github/workflows/indexnow.yml']
   workflow_dispatch:
     inputs:
       days: { description: 'Submit URLs changed in the last N days (0 = all)', default: '3' }
@@ -13,8 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: 'npm' }
+      - name: Build (for the sitemap)
+        run: npm ci && npx astro build
       - name: Wait for the Cloudflare deploy
-        run: sleep 150
+        run: sleep 90
       - name: Submit
         # a commit message containing [indexnow-all] submits every URL
         run: python3 tools/indexnow.py "${{ contains(github.event.head_commit.message, '[indexnow-all]') && '0' || github.event.inputs.days || '3' }}"

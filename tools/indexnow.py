@@ -10,10 +10,12 @@ UA = {'User-Agent': 'gramsperdollar-indexnow/1.0 (+https://gramsperdollar.com)'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA)).read().decode()
 days = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
-idx = get(f'https://{HOST}/sitemap-index.xml')
+# Read the sitemap from the local build (dist/), not the live site: Cloudflare's bot protection blocks CI servers.
+import glob, pathlib
 urls = []
-for sm in re.findall(r'<loc>([^<]+)</loc>', idx):
-    xml = get(sm)
+for sm in sorted(glob.glob(str(pathlib.Path(__file__).resolve().parent.parent / 'dist' / 'sitemap-*.xml'))):
+    if sm.endswith('index.xml'): continue
+    xml = open(sm).read()
     for loc, mod in re.findall(r'<url><loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', xml):
         if days == 0 or (mod and mod[:10] >= cut):
             urls.append(loc)
