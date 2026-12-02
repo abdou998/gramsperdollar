@@ -5,7 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import ShelfTag from './ShelfTag.astro';
 import MoneyBreakdown from './MoneyBreakdown.astro';
 import StoreCosts from './StoreCosts.astro';
-import { howToSteps, SITE_AUTHOR } from '../lib/schema';
+import { recipeSchema } from '../lib/recipeSchema';
 import { getRecipe, storeStats, homeStore, storeShort, usd, num, allRecipes } from '../lib/data';
 import RecipeList from './RecipeList.astro';
 
@@ -28,40 +28,9 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.
 const img = r.image ? images[`../assets/images/${r.image}`]?.default : undefined;
 
 const total = (r.prep_minutes ?? 0) + (r.cook_minutes ?? 0);
-// Google asks for the dish photo in 16:9, 4:3 and 1:1 (each at least 50,000 pixels). Cropped from the one photo, centred.
-const schemaImages = img
-  ? await Promise.all([[1200, 675], [1200, 900], [1200, 1200]].map(async ([w, h]) => {
-      const width = Math.floor(Math.min(w, img.width, img.height * w / h)); // never upscale
-      const out = await getImage({ src: img, width, height: Math.round(width * h / w), fit: 'cover', format: 'jpg' });
-      return new URL(out.src, Astro.site).href;
-    }))
-  : [];
 const hasOptional = r.ingredients.some((i) => i.optional);
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Recipe',
-  name: r.name,
-  description: r.description,
-  recipeYield: `${r.servings} serving${r.servings > 1 ? 's' : ''}`,
-  ...(r.prep_minutes ? { prepTime: `PT${r.prep_minutes}M` } : {}),
-  ...(r.prep_minutes ? { cookTime: `PT${r.cook_minutes ?? 0}M` } : {}), // no-cook recipes: PT0M, so prep and cook always come as a pair
-  ...(total ? { totalTime: `PT${total}M` } : {}),
-  recipeIngredient: r.ingredients.map((i) => `${i.amount} ${i.label}`),
-  recipeInstructions: howToSteps(r.steps ?? [], new URL(`/recipes/${r.slug}`, Astro.site).href),
-  ...(r.cuisine ? { recipeCuisine: r.cuisine } : {}),
-  author: r.author ? { '@type': 'Person', name: r.author } : SITE_AUTHOR,
-  ...(r.meal ? { recipeCategory: r.meal } : {}),
-  keywords: ['high protein', 'meal prep', ...(r.meal ? [r.meal] : []), ...((r.tags as string[] | undefined) ?? [])].join(', '),
-  nutrition: {
-    '@type': 'NutritionInformation',
-    servingSize: '1 serving',
-    calories: `${r.kcal_per_serving} calories`,
-    proteinContent: `${r.protein_g_per_serving} g`,
-  },
-  ...(schemaImages.length ? { image: schemaImages } : {}),
-  ...(r.published ? { datePublished: r.published } : {}),
-};
+const schema = isPage ? null : await recipeSchema(r, Astro.site!);
 ---
 <section class:list={["recipe", { page: headingLevel === 1 }]} id={slug} aria-labelledby={`${slug}-title`} data-recipe>
   {isPage && <script type="application/json" data-my-stores set:html={JSON.stringify(myStores)} />}
@@ -139,7 +108,7 @@ const schema = {
   <MoneyBreakdown r={r} level={headingLevel + 1} />
   <StoreCosts r={r} level={headingLevel + 1} />
 
-  <script type="application/ld+json" data-recipe-ld set:html={JSON.stringify(schema)} />
+  {schema && <script type="application/ld+json" data-recipe-ld set:html={JSON.stringify(schema)} />}
 </section>
 
 <script>

@@ -1,4 +1,5 @@
 ---
+import { recipeSchema } from '../../lib/recipeSchema';
 // One page per recipe: the full recipe (with Recipe schema), where it's featured, and related recipes.
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -46,8 +47,10 @@ const description = r
 const name = r?.name ?? draft!.title;
 const photo = r ? recipeImage(r.image) : photoFor(draft!);
 const ogImage = photo ? new URL(photo.src, Astro.site).href : undefined;
+// Recipe structured data goes in <head> (Pinterest only reads recipe Pins from there; Google reads it either way).
+const recipeLd = r ? await recipeSchema(r, Astro.site!) : null;
 ---
-<Base title={r ? recipeTitle(r) : name} description={description} type="article" image={ogImage}>
+<Base title={r ? recipeTitle(r) : name} description={description} type="article" image={ogImage} jsonLd={recipeLd ? [recipeLd] : []}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Recipes', url: '/recipes' }, { name, url: `/recipes/${slug}` }]} />
   {r ? <RecipeCard slug={r.slug} headingLevel={1} /> : <UnpricedRecipe r={draft!} />}
 
