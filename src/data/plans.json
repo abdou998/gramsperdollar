@@ -32,10 +32,19 @@
     },
     "stores": {
       "fredmeyer-or": {
-        "cost_per_day": 7.65,
-        "cost_total_used": 30.59,
-        "checkout_total": 109.27,
+        "cost_per_day": 7.85,
+        "cost_total_used": 31.38,
+        "checkout_total": 111.26,
         "buy": [
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Aura Cacia Rosemary Mint Aromatherapy Mist 4 fl oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 11.99,
+            "url": "https://www.kroger.com/p/x/0005138192158"
+          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -44,6 +53,15 @@
             "packs": 1,
             "pack_price": 0.59,
             "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0000000004066"
           },
           {
             "item": "red bell pepper",
@@ -64,22 +82,22 @@
             "url": "https://www.kroger.com/p/x/0000000004689"
           },
           {
-            "item": "green beans",
-            "aisle": "Produce",
-            "product": "Green Beans Bag 1.5 lb (regular price - on sale at $1.99)",
-            "grams_needed": 220,
-            "packs": 1,
-            "pack_price": 2.19,
-            "url": "https://www.kroger.com/p/x/0085420600301"
-          },
-          {
             "item": "garlic",
             "aisle": "Produce",
-            "product": "Kroger Garlic Bulbs 5 ct",
+            "product": "Idahoan Roasted Garlic Mashed Potatoes pouch 4 oz",
             "grams_needed": 21,
             "packs": 1,
-            "pack_price": 2.99,
-            "url": "https://www.kroger.com/p/x/0001111002824"
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0002970000147"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "carrots",
@@ -96,35 +114,17 @@
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "grams_needed": 110,
             "packs": 1,
-            "pack_price": 2.49,
+            "pack_price": 2.19,
             "url": "https://www.kroger.com/p/x/0001111091682"
-          },
-          {
-            "item": "rosemary fresh",
-            "aisle": "Produce",
-            "product": "Laura Chenel Pear Wine & Rosemary Fresh Goat Cheese 4 oz",
-            "grams_needed": 3,
-            "packs": 1,
-            "pack_price": 7.49,
-            "url": "https://www.kroger.com/p/x/0002795814377"
-          },
-          {
-            "item": "lemon juice and zest",
-            "aisle": "Produce",
-            "product": "Wonderful Seedless Lemons 3 lb",
-            "grams_needed": 100,
-            "packs": 1,
-            "pack_price": 5.0,
-            "url": "https://www.kroger.com/p/x/0007224076189"
           },
           {
             "item": "yellow squash",
             "aisle": "Produce",
-            "product": "Yellow Squash Tray 3 ct",
+            "product": "Squash Yellow (sold by weight, per lb)",
             "grams_needed": 392,
             "packs": 1,
-            "pack_price": 2.5,
-            "url": "https://www.kroger.com/p/x/0085007650319"
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0000000004784"
           },
           {
             "item": "chicken breast",
@@ -221,10 +221,10 @@
           {
             "item": "butter salted",
             "aisle": "Dairy and eggs",
-            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
             "grams_needed": 16,
             "packs": 1,
-            "pack_price": 3.79,
+            "pack_price": 3.29,
             "url": "https://www.kroger.com/p/x/0001111078773"
           },
           {
@@ -257,11 +257,11 @@
           {
             "item": "olive oil",
             "aisle": "Oils and spices",
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "product": "Kroger Extra Virgin Olive Oil 25.36 fl oz (regular price - on sale at $8.99)",
             "grams_needed": 94,
             "packs": 1,
-            "pack_price": 35.99,
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "pack_price": 9.49,
+            "url": "https://www.kroger.com/p/x/0001111015145"
           },
           {
             "item": "smoked paprika",
@@ -275,19 +275,10 @@
         ]
       },
       "frys-az": {
-        "cost_per_day": 8.4,
-        "cost_total_used": 33.58,
-        "checkout_total": 102.07,
+        "cost_per_day": 8.3,
+        "cost_total_used": 33.18,
+        "checkout_total": 98.58,
         "buy": [
-          {
-            "item": "green beans",
-            "aisle": "Produce",
-            "product": "Fresh Bagged Green Beans (sold by weight, per lb)",
-            "grams_needed": 220,
-            "packs": 1,
-            "pack_price": 2.19,
-            "url": "https://www.kroger.com/p/x/0000000004066"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -298,6 +289,24 @@
             "url": "https://www.kroger.com/p/x/0000000004011"
           },
           {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004088"
+          },
+          {
             "item": "yellow bell pepper",
             "aisle": "Produce",
             "product": "Fresh Yellow Bell Pepper 1 ct",
@@ -305,6 +314,15 @@
             "packs": 1,
             "pack_price": 1.5,
             "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb (regular price - on sale at $2.99)",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 5.0,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "garlic",
@@ -334,15 +352,6 @@
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
-            "item": "red bell pepper",
-            "aisle": "Produce",
-            "product": "Red Cherry Bell Peppers (sold by weight, per lb)",
-            "grams_needed": 120,
-            "packs": 1,
-            "pack_price": 4.99,
-            "url": "https://www.kroger.com/p/x/0000000004711"
-          },
-          {
             "item": "rosemary fresh",
             "aisle": "Produce",
             "product": "Simple Truth Organic Rosemary 0.5 oz",
@@ -359,15 +368,6 @@
             "packs": 1,
             "pack_price": 1.49,
             "url": "https://www.kroger.com/p/x/0000000004784"
-          },
-          {
-            "item": "lemon juice and zest",
-            "aisle": "Produce",
-            "product": "Wonderful Seedless Lemons 3 lb",
-            "grams_needed": 100,
-            "packs": 1,
-            "pack_price": 5.0,
-            "url": "https://www.kroger.com/p/x/0007224076189"
           },
           {
             "item": "chicken breast",
@@ -509,11 +509,11 @@
           {
             "item": "smoked paprika",
             "aisle": "Oils and spices",
-            "product": "McCormick Smoked Paprika 1.75 oz",
+            "product": "Chiquilín Smoked Paprika 2.64 oz",
             "grams_needed": 2,
             "packs": 1,
-            "pack_price": 4.79,
-            "url": "https://www.kroger.com/p/x/0005210002276"
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0841362601024"
           }
         ]
       },
@@ -761,19 +761,10 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_day": 7.4,
-        "cost_total_used": 29.6,
-        "checkout_total": 83.23,
+        "cost_per_day": 7.31,
+        "cost_total_used": 29.26,
+        "checkout_total": 87.67,
         "buy": [
-          {
-            "item": "green beans",
-            "aisle": "Produce",
-            "product": "Fresh Bagged Green Beans (sold by weight, per lb)",
-            "grams_needed": 220,
-            "packs": 1,
-            "pack_price": 1.99,
-            "url": "https://www.kroger.com/p/x/0000000004066"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -784,13 +775,13 @@
             "url": "https://www.kroger.com/p/x/0000000004011"
           },
           {
-            "item": "lemon juice and zest",
+            "item": "green beans",
             "aisle": "Produce",
-            "product": "Fresh Medium Lemon - Each 1 each",
-            "grams_needed": 100,
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
             "packs": 1,
-            "pack_price": 0.55,
-            "url": "https://www.kroger.com/p/x/0000000004958"
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
           },
           {
             "item": "red bell pepper",
@@ -804,11 +795,20 @@
           {
             "item": "yellow bell pepper",
             "aisle": "Produce",
-            "product": "Fresh Yellow Bell Pepper 1 ct (regular price - on sale at $0.99)",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
             "grams_needed": 120,
             "packs": 1,
             "pack_price": 1.5,
             "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "garlic",
@@ -892,15 +892,6 @@
             "url": "https://www.kroger.com/p/x/0001111081918"
           },
           {
-            "item": "diced tomatoes canned",
-            "aisle": "Dry goods and cans",
-            "product": "Kroger Diced Tomatoes 14.5 oz",
-            "grams_needed": 411,
-            "packs": 1,
-            "pack_price": 1.0,
-            "url": "https://www.kroger.com/p/x/0001111011612"
-          },
-          {
             "item": "white rice",
             "aisle": "Dry goods and cans",
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
@@ -908,6 +899,15 @@
             "packs": 1,
             "pack_price": 1.89,
             "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
+            "grams_needed": 411,
+            "packs": 1,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011975"
           },
           {
             "item": "red lentils",
@@ -986,11 +986,11 @@
           {
             "item": "olive oil",
             "aisle": "Oils and spices",
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
             "grams_needed": 94,
             "packs": 1,
-            "pack_price": 35.99,
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "pack_price": 24.99,
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "item": "smoked paprika",
@@ -1004,14 +1004,23 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_day": 7.6,
-        "cost_total_used": 30.41,
-        "checkout_total": 89.26,
+        "cost_per_day": 7.72,
+        "cost_total_used": 30.88,
+        "checkout_total": 88.64,
         "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 236,
+            "packs": 1,
+            "pack_price": 0.69,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
           {
             "item": "green beans",
             "aisle": "Produce",
-            "product": "Fresh Bagged Green Beans (sold by weight, per lb)",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
             "grams_needed": 220,
             "packs": 1,
             "pack_price": 2.19,
@@ -1029,11 +1038,20 @@
           {
             "item": "yellow bell pepper",
             "aisle": "Produce",
-            "product": "Fresh Yellow Bell Pepper 1 ct (regular price - on sale at $0.99)",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
             "grams_needed": 120,
             "packs": 1,
             "pack_price": 1.25,
             "url": "https://www.kroger.com/p/x/0000000004680"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "garlic",
@@ -1063,15 +1081,6 @@
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
-            "item": "banana",
-            "aisle": "Produce",
-            "product": "Manzano Bananas (sold by weight, per lb)",
-            "grams_needed": 236,
-            "packs": 1,
-            "pack_price": 0.59,
-            "url": "https://www.kroger.com/p/x/0000000004233"
-          },
-          {
             "item": "rosemary fresh",
             "aisle": "Produce",
             "product": "Simple Truth Organic Rosemary 0.5 oz",
@@ -1081,27 +1090,18 @@
             "url": "https://www.kroger.com/p/x/0001111001886"
           },
           {
-            "item": "lemon juice and zest",
-            "aisle": "Produce",
-            "product": "Wonderful Seedless Lemons 3 lb",
-            "grams_needed": 100,
-            "packs": 1,
-            "pack_price": 5.0,
-            "url": "https://www.kroger.com/p/x/0007224076189"
-          },
-          {
             "item": "yellow squash",
             "aisle": "Produce",
-            "product": "Yellow Squash Tray 3 ct",
+            "product": "Squash Yellow (sold by weight, per lb)",
             "grams_needed": 392,
             "packs": 1,
-            "pack_price": 2.5,
-            "url": "https://www.kroger.com/p/x/0085007650319"
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0000000004784"
           },
           {
             "item": "chicken breast",
             "aisle": "Meat",
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "grams_needed": 1400,
             "packs": 4,
             "pack_price": 2.59,
@@ -1135,6 +1135,15 @@
             "url": "https://www.kroger.com/p/x/0001111081918"
           },
           {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "grams_needed": 411,
+            "packs": 1,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011612"
+          },
+          {
             "item": "white rice",
             "aisle": "Dry goods and cans",
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
@@ -1142,15 +1151,6 @@
             "packs": 1,
             "pack_price": 1.89,
             "url": "https://www.kroger.com/p/x/0001111089875"
-          },
-          {
-            "item": "diced tomatoes canned",
-            "aisle": "Dry goods and cans",
-            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
-            "grams_needed": 411,
-            "packs": 1,
-            "pack_price": 1.0,
-            "url": "https://www.kroger.com/p/x/0001111011975"
           },
           {
             "item": "red lentils",
@@ -1229,11 +1229,11 @@
           {
             "item": "olive oil",
             "aisle": "Oils and spices",
-            "product": "Kroger Extra Virgin Olive Oil 51 fl oz",
+            "product": "Kroger Extra Virgin Olive Oil 25.4 fl oz",
             "grams_needed": 94,
             "packs": 1,
-            "pack_price": 18.99,
-            "url": "https://www.kroger.com/p/x/0001111004419"
+            "pack_price": 9.49,
+            "url": "https://www.kroger.com/p/x/0001111004415"
           },
           {
             "item": "smoked paprika",
@@ -1247,19 +1247,10 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_day": 7.89,
-        "cost_total_used": 31.56,
-        "checkout_total": 90.73,
+        "cost_per_day": 7.73,
+        "cost_total_used": 30.91,
+        "checkout_total": 90.72,
         "buy": [
-          {
-            "item": "green beans",
-            "aisle": "Produce",
-            "product": "Fresh Bagged Green Beans (sold by weight, per lb)",
-            "grams_needed": 220,
-            "packs": 1,
-            "pack_price": 1.99,
-            "url": "https://www.kroger.com/p/x/0000000004066"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -1270,9 +1261,18 @@
             "url": "https://www.kroger.com/p/x/0000000004011"
           },
           {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
             "item": "red bell pepper",
             "aisle": "Produce",
-            "product": "Fresh Red Hothouse Bell Pepper 1 ct (regular price - on sale at $0.99)",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "grams_needed": 120,
             "packs": 1,
             "pack_price": 1.5,
@@ -1281,11 +1281,20 @@
           {
             "item": "yellow bell pepper",
             "aisle": "Produce",
-            "product": "Fresh Yellow Bell Pepper 1 ct (regular price - on sale at $0.99)",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
             "grams_needed": 120,
             "packs": 1,
             "pack_price": 1.5,
             "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "garlic",
@@ -1333,15 +1342,6 @@
             "url": "https://www.kroger.com/p/x/0000000004784"
           },
           {
-            "item": "lemon juice and zest",
-            "aisle": "Produce",
-            "product": "Wonderful Seedless Lemons 3 lb",
-            "grams_needed": 100,
-            "packs": 1,
-            "pack_price": 5.0,
-            "url": "https://www.kroger.com/p/x/0007224076189"
-          },
-          {
             "item": "chicken breast",
             "aisle": "Meat",
             "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
@@ -1378,6 +1378,15 @@
             "url": "https://www.kroger.com/p/x/0001111081918"
           },
           {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "grams_needed": 411,
+            "packs": 1,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011612"
+          },
+          {
             "item": "white rice",
             "aisle": "Dry goods and cans",
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
@@ -1385,15 +1394,6 @@
             "packs": 1,
             "pack_price": 1.89,
             "url": "https://www.kroger.com/p/x/0001111089875"
-          },
-          {
-            "item": "diced tomatoes canned",
-            "aisle": "Dry goods and cans",
-            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
-            "grams_needed": 411,
-            "packs": 1,
-            "pack_price": 1.0,
-            "url": "https://www.kroger.com/p/x/0001111011975"
           },
           {
             "item": "red lentils",
@@ -1463,20 +1463,20 @@
           {
             "item": "kosher salt",
             "aisle": "Oils and spices",
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
             "grams_needed": 18,
             "packs": 1,
-            "pack_price": 4.29,
-            "url": "https://www.kroger.com/p/x/0002460001700"
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111082526"
           },
           {
             "item": "olive oil",
             "aisle": "Oils and spices",
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "product": "Kroger Extra Virgin Olive Oil 67.6 fl oz",
             "grams_needed": 94,
             "packs": 1,
             "pack_price": 24.99,
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "url": "https://www.kroger.com/p/x/0001111016425"
           },
           {
             "item": "smoked paprika",
@@ -1490,19 +1490,10 @@
         ]
       },
       "ralphs-ca": {
-        "cost_per_day": 10.64,
-        "cost_total_used": 42.56,
-        "checkout_total": 120.33,
+        "cost_per_day": 10.72,
+        "cost_total_used": 42.9,
+        "checkout_total": 114.82,
         "buy": [
-          {
-            "item": "green beans",
-            "aisle": "Produce",
-            "product": "Fresh Bagged Green Beans (sold by weight, per lb) (regular price - on sale at $2.49)",
-            "grams_needed": 220,
-            "packs": 1,
-            "pack_price": 2.99,
-            "url": "https://www.kroger.com/p/x/0000000004066"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -1511,6 +1502,15 @@
             "packs": 1,
             "pack_price": 0.69,
             "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
           },
           {
             "item": "red bell pepper",
@@ -1529,6 +1529,15 @@
             "packs": 1,
             "pack_price": 1.67,
             "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
           },
           {
             "item": "garlic",
@@ -1551,7 +1560,7 @@
           {
             "item": "onion",
             "aisle": "Produce",
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $2.99)",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "grams_needed": 110,
             "packs": 1,
             "pack_price": 3.49,
@@ -1560,20 +1569,11 @@
           {
             "item": "rosemary fresh",
             "aisle": "Produce",
-            "product": "Laura Chenel Pear Wine & Rosemary Fresh Goat Cheese 4 oz",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
             "grams_needed": 3,
             "packs": 1,
-            "pack_price": 7.49,
-            "url": "https://www.kroger.com/p/x/0002795814377"
-          },
-          {
-            "item": "lemon juice and zest",
-            "aisle": "Produce",
-            "product": "Wonderful Seedless Lemons 3 lb",
-            "grams_needed": 100,
-            "packs": 1,
-            "pack_price": 5.0,
-            "url": "https://www.kroger.com/p/x/0007224076189"
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111001886"
           },
           {
             "item": "yellow squash",
@@ -1679,7 +1679,7 @@
           {
             "item": "butter salted",
             "aisle": "Dairy and eggs",
-            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz (regular price - on sale at $3.99)",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
             "grams_needed": 16,
             "packs": 1,
             "pack_price": 4.29,
