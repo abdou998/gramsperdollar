@@ -3,7 +3,7 @@
 // comparison of protein per dollar. Stores in different states are never compared with each other.
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { states, storeInfo, storeRank, rankUrl, leanness, monthLabel, compareTally, statePages } from '../../lib/data';
+import { states, storeInfo, storeRank, rankUrl, leanness, monthLabel, compareTally, statePages, storeIndex } from '../../lib/data';
 import StoreCompare from '../../components/StoreCompare.astro';
 
 const list = states()
@@ -14,6 +14,7 @@ const checked = list.flatMap((s) => s.ids.flatMap((id) => storeRank(id).map((r) 
 const storeCount = list.reduce((a, s) => a + s.ids.length, 0);
 // Default to the state with the most stores, so first-time visitors see a comparison.
 const fallback = [...list].sort((a, b) => b.ids.length - a.ids.length)[0]?.slug ?? '';
+const league = storeIndex();
 ---
 <Base
   title="Cheapest Protein by Store and State"
@@ -28,12 +29,27 @@ const fallback = [...list].sort((a, b) => b.ids.length - a.ids.length)[0]?.slug 
     </p>
   </header>
 
+  {league.length > 2 && (
+    <section class="league" aria-labelledby="league">
+      <h2 id="league">All {league.length} stores, ranked</h2>
+      <p class="small muted">Protein per dollar on the everyday foods nearly every store sells, compared with the typical store we price.
+        Each store is in a different city, so local prices play a part: within a state is the fairest comparison.</p>
+      <ol>
+        {league.map((x) => {
+          const d = Math.round((x.idx - 1) * 100);
+          return <li><a href={rankUrl(x.id)}>{storeInfo(x.id).store}</a> <span class="muted">{storeInfo(x.id).city}, {storeInfo(x.id).market}</span>
+            <span class:list={["d", { up: d > 0, down: d < 0 }]}>{d === 0 ? 'average' : `${d > 0 ? '+' : ''}${d}%`}</span></li>;
+        })}
+      </ol>
+    </section>
+  )}
+
   <div class="picker">
     <label for="state">Your state</label>
     <select id="state" data-default={fallback}>
       {list.map((st) => <option value={st.slug}>{st.state}</option>)}
     </select>
-    <p class="small muted">More states and stores are being added. Prices in different states come from different cities, so we only compare stores within a state.</p>
+    <p class="small muted">More states and stores are being added. Prices in different states come from different cities, so the fairest comparison is between stores in the same state.</p>
   </div>
 
   {list.map((st) => {
@@ -91,6 +107,12 @@ const fallback = [...list].sort((a, b) => b.ids.length - a.ids.length)[0]?.slug 
 </script>
 
 <style>
+  .league { margin: 1.5rem 0 2rem; padding: 1.25rem 1.4rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
+  .league h2 { margin-top: 0; font-size: var(--step-1); }
+  .league ol { margin: 0.75rem 0 0; padding-left: 1.6rem; }
+  .league li { padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+  .league li .d { float: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .league .up { color: var(--basil); } .league .down { color: #a3412b; }
   .head { max-width: 46rem; }
   .head h1 { }
   .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }

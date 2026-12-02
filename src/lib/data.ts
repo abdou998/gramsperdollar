@@ -141,3 +141,18 @@ export function statePages() {
 }
 /** Where a state links to: its own page when it has one, else the hub section. */
 export const stateUrl = (slug: string) => statePages().some((s) => s.slug === slug) ? `/cheapest-protein/${slug}` : `/cheapest-protein#${slug}`;
+
+// Store league table: for each store, the median of (its protein per $1 ÷ the median of other stores) over the foods
+// nearly every store sells. 1.10 = 10% more protein per dollar than a typical store we track.
+export function storeIndex() {
+  const all = rankStores().filter((x) => storeRank(x).length >= 10);
+  const maps = new Map(all.map((x) => [x, new Map(storeRank(x).map((r) => [r.item, r.protein_per_dollar]))]));
+  const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  return all.map((id) => {
+    const rs = [...maps.get(id)!.entries()].map(([item, v]) => {
+      const o = all.filter((x) => x !== id).map((x) => maps.get(x)!.get(item)).filter((y): y is number => y != null);
+      return o.length >= all.length - 2 ? v / med(o) : null;
+    }).filter((x): x is number => x != null);
+    return rs.length >= 8 ? { id, idx: med(rs), n: rs.length } : null;
+  }).filter((x): x is { id: string; idx: number; n: number } => x != null).sort((a, b) => b.idx - a.idx);
+}

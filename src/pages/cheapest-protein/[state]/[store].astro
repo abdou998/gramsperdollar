@@ -37,12 +37,45 @@ const description = `${top.name}: ${top.protein_per_dollar.toFixed(1)} g protein
 
 const recipes = allRecipes().filter((r) => storeStats(r, id)).sort((a, b) => (storeStats(b, id)!.protein_g_per_dollar ?? 0) - (storeStats(a, id)!.protein_g_per_dollar ?? 0)).slice(0, 4);
 
+// How this store compares with every other store we price (same foods, protein per $1). Gives each page its own findings.
+const ppd = (sid: string) => new Map(storeRank(sid).map((x) => [x.item, x.protein_per_dollar]));
+const all = rankStores().filter((x) => storeRank(x).length >= 10);
+const maps = new Map(all.map((x) => [x, ppd(x)]));
+const median = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const vs = rows.map((r) => {
+  const others = all.filter((x) => x !== id).map((x) => maps.get(x)!.get(r.item)).filter((v): v is number => v != null);
+  return others.length >= 3 ? { r, ratio: r.protein_per_dollar / median(others), n: others.length } : null;
+}).filter((x): x is NonNullable<typeof x> => x != null);
+const bargains = [...vs].sort((a, b) => b.ratio - a.ratio).filter((x) => x.ratio >= 1.15).slice(0, 3);
+const dear = [...vs].sort((a, b) => a.ratio - b.ratio).filter((x) => x.ratio <= 0.87).slice(0, 3);
+// Store index: median ratio over the foods most stores sell, then rank every store the same way.
+const indexOf = (sid: string) => {
+  const m = maps.get(sid)!;
+  const rs = [...m.entries()].map(([item, v]) => {
+    const o = all.filter((x) => x !== sid).map((x) => maps.get(x)!.get(item)).filter((y): y is number => y != null);
+    return o.length >= all.length - 2 ? v / median(o) : null;
+  }).filter((x): x is number => x != null);
+  return rs.length >= 8 ? { idx: median(rs), n: rs.length } : null;
+};
+const myIndex = indexOf(id);
+const ranked = all.map((x) => ({ x, i: indexOf(x) })).filter((x) => x.i).sort((a, b) => b.i!.idx - a.i!.idx);
+const place = ranked.findIndex((x) => x.x === id) + 1;
+const pctDiff = myIndex ? Math.round((myIndex.idx - 1) * 100) : 0;
+const bestMeal = recipes[0];
+const bestMealStats = bestMeal ? storeStats(bestMeal, id) : undefined;
+const verdict = !myIndex ? '' : pctDiff >= 8 ? 'cheap' : pctDiff <= -8 ? 'expensive' : 'about average';
+const metaDesc = myIndex
+  ? `${top.name} is the best buy at ${top.protein_per_dollar.toFixed(1)} g protein per $1. ${store} ${info.city} ranks #${place} of ${ranked.length} US stores we track (${month.slice(0, 3)} ${month.split(' ')[1]}).`
+  : description;
+const plain = (n: string) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+const city = (sid: string) => `${storeInfo(sid).store} (${storeInfo(sid).city})`;
+
 const article = {
   '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
   dateModified: `${checked}-01`, author: { '@type': 'Organization', name: 'Grams per Dollar', url: 'https://gramsperdollar.com/about' },
 };
 ---
-<Base title={title} description={description.slice(0, 158)} type="article" jsonLd={[article]}>
+<Base title={title} description={metaDesc.length <= 160 ? metaDesc : description.slice(0, 158)} type="article" jsonLd={[article]}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: info.state, url: stateUrl(stateSlug(id)) }, { name: store, url }]} />
 
   <header class="head">
@@ -83,9 +116,37 @@ const article = {
     </div>
   </section>
 
+  {myIndex && (
+    <section class="prose compare" aria-labelledby="vs">
+      <h2 id="vs">Is {store} cheap for protein?</h2>
+      <p>
+        {verdict === 'about average' ? <>About average.</> : verdict === 'cheap' ? <>Yes, it's one of the cheaper stores we track.</> : <>It's one of the dearer stores we track.</>}{' '}
+        Across the {myIndex.n} foods almost every store sells, {store} in {info.city} gets you{' '}
+        <strong>{pctDiff === 0 ? 'the same protein per dollar' : `${Math.abs(pctDiff)}% ${pctDiff > 0 ? 'more' : 'less'} protein per dollar`}</strong> {pctDiff === 0 ? 'as' : 'than'} the typical store on our list,
+        which puts it <strong>#{place} of the {ranked.length} stores</strong> we price (each in its own city, so local prices play a part).
+        {ranked[0] && ranked[0].x !== id && <> The cheapest overall right now is <a href={rankUrl(ranked[0].x)}>{city(ranked[0].x)}</a>.</>}
+      </p>
+      {bargains.length > 0 && (
+        <p><strong>Where {store} beats other stores:</strong>{' '}
+          {bargains.map((b, i) => <>{i > 0 && (i === bargains.length - 1 ? ' and ' : ', ')}{plain(b.r.name)} ({Math.round((b.ratio - 1) * 100)}% more protein per $1 than usual)</>)}.
+        </p>
+      )}
+      {dear.length > 0 && (
+        <p><strong>Where it's dearer:</strong>{' '}
+          {dear.map((b, i) => <>{i > 0 && (i === dear.length - 1 ? ' and ' : ', ')}{plain(b.r.name)} ({Math.round((1 - b.ratio) * 100)}% less)</>)}.
+          {' '}Worth buying those elsewhere if you can.
+        </p>
+      )}
+      {bestMeal && bestMealStats && (
+        <p><strong>Best meal to cook from {store}:</strong> <a href={`/recipes/${bestMeal.slug}`}>{bestMeal.name}</a>,{' '}
+          {bestMeal.protein_g_per_serving} g protein for {usd(bestMealStats.cost_per_serving)} a serving ({bestMealStats.protein_g_per_dollar} g per $1).</p>
+      )}
+    </section>
+  )}
+
   <p class="prose why">
-    Cheapest isn't always best. {top.name}{plant && top.item !== plant.item ? ` and ${plant.name.toLowerCase()}` : ''} give a lot of protein per dollar,
-    but most of their calories come from carbs or fat. If you want protein without many extra calories, look at
+    Cheapest isn't always best. {top.name}{plant && top.item !== plant.item ? ` and ${plant.name.toLowerCase()} give` : ' gives'} a lot of protein per dollar,
+    but most of {plant && top.item !== plant.item ? 'their' : 'its'} calories come from carbs or fat. If you want protein without many extra calories, look at
     the <strong>lean protein</strong> rows: at least half their calories are protein.
   </p>
 
@@ -161,6 +222,9 @@ const article = {
 </script>
 
 <style>
+  .compare { margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem; background: var(--surface); border-radius: var(--leaf-sm); }
+  .compare h2 { margin-top: 0; font-size: var(--step-1); }
+  .compare p { margin: 0.5rem 0; }
   .head { max-width: 46rem; }
   .head h1 { font-size: var(--step-4); }
   .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
