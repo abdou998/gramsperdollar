@@ -6,18 +6,20 @@ Runs in GitHub Actions after a deploy (.github/workflows/indexnow.yml). Key file
 import datetime, json, re, sys, urllib.request
 HOST = 'gramsperdollar.com'
 KEY = '12ec79d95d238c22cb6d605dc0e91bbc'
+UA = {'User-Agent': 'gramsperdollar-indexnow/1.0 (+https://gramsperdollar.com)'}
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA)).read().decode()
 days = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
-idx = urllib.request.urlopen(f'https://{HOST}/sitemap-index.xml').read().decode()
+idx = get(f'https://{HOST}/sitemap-index.xml')
 urls = []
 for sm in re.findall(r'<loc>([^<]+)</loc>', idx):
-    xml = urllib.request.urlopen(sm).read().decode()
+    xml = get(sm)
     for loc, mod in re.findall(r'<url><loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', xml):
         if days == 0 or (mod and mod[:10] >= cut):
             urls.append(loc)
 if not urls:
     print('nothing changed'); sys.exit(0)
 body = json.dumps({'host': HOST, 'key': KEY, 'keyLocation': f'https://{HOST}/{KEY}.txt', 'urlList': urls[:10000]}).encode()
-req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8', **UA})
 r = urllib.request.urlopen(req)
 print(r.status, len(urls), 'urls submitted'); [print(' ', u) for u in urls]
