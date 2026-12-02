@@ -1,0 +1,20 @@
+# After each deploy, tell IndexNow engines (Bing & co.) about pages whose sitemap lastmod is recent.
+# Manual run with "days: 0" submits every URL.
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'data/**', 'public/**']
+  workflow_dispatch:
+    inputs:
+      days: { description: 'Submit URLs changed in the last N days (0 = all)', default: '3' }
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Cloudflare deploy
+        run: sleep 150
+      - name: Submit
+        # a commit message containing [indexnow-all] submits every URL
+        run: python3 tools/indexnow.py "${{ contains(github.event.head_commit.message, '[indexnow-all]') && '0' || github.event.inputs.days || '3' }}"
