@@ -1,0 +1,133 @@
+---
+title: "Cheapest Protein at Walmart: 21 Foods Ranked by Protein per $1"
+description: "Which Walmart foods give the most protein per dollar? 21 Great Value staples ranked at real Houston and Sacramento prices, plus a cheap protein haul."
+published: 2026-12-02
+recipes: []
+listRecipesAtEnd: false
+---
+import RecipeList from '../../components/RecipeList.astro';
+import { storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, allRecipes, storeStats, rankStores } from '../../lib/data';
+
+export const W = 'walmart-tx';
+export const C = 'walmart-ca';
+export const rows = storeRank(W);
+export const byItem = (id) => new Map(storeRank(id).map((r) => [r.item, r]));
+export const tx = byItem(W);
+export const ca = byItem(C);
+export const g = (item) => tx.get(item);
+export const f1 = (x) => x.toFixed(1);
+export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+export const months = [...new Set(rows.map((r) => r.checked))].sort().map(monthLabel);
+export const top = rows.slice(0, 3);
+export const lean = rows.filter((r) => leanness(r.protein_share).key === 'lean');
+export const animal = rows.filter((r) => r.group === 'Meat and fish' || r.group === 'Dairy and eggs');
+export const noCook = rows.filter((r) => ['greek yogurt plain nonfat', 'tuna canned light drained', 'chicken canned', 'milk whole', 'peanut butter', 'cottage cheese', 'whey protein isolate'].includes(r.item));
+
+export const median = (a) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+export const others = rankStores().filter((s) => s !== W && s !== C && storeRank(s).length >= 10).map(byItem);
+export const vs = rows.map((r) => {
+  const o = others.map((m) => m.get(r.item)?.protein_per_dollar).filter((v) => v != null);
+  return o.length >= 3 ? { r, ratio: r.protein_per_dollar / median(o) } : null;
+}).filter(Boolean);
+export const wins = [...vs].sort((a, b) => b.ratio - a.ratio).filter((x) => x.ratio >= 1.15).slice(0, 4);
+export const losses = [...vs].sort((a, b) => a.ratio - b.ratio).filter((x) => x.ratio <= 0.9).slice(0, 3);
+export const pct = (x) => Math.round(Math.abs(x - 1) * 100);
+
+export const same = [...tx.keys()].filter((k) => ca.has(k) && Math.abs(tx.get(k).price - ca.get(k).price) < 0.005);
+export const diff = [...tx.keys()].filter((k) => ca.has(k) && Math.abs(tx.get(k).price - ca.get(k).price) >= 0.005);
+
+export const haul = ['chicken breast', 'egg whole', 'greek yogurt plain nonfat', 'red lentils', 'black beans dry', 'peanut butter', 'rolled oats'].map(g).filter(Boolean);
+export const haulCost = haul.reduce((a, r) => a + r.price, 0);
+export const haulProtein = Math.round(haul.reduce((a, r) => a + r.protein_per_pack, 0));
+
+export const meals = allRecipes().filter((r) => storeStats(r, W)).sort((a, b) => storeStats(b, W).protein_g_per_dollar - storeStats(a, W).protein_g_per_dollar).slice(0, 4);
+
+If you want the most protein for your money at Walmart, the short answer is:
+**{low(top[0].name)} ({f1(top[0].protein_per_dollar)} g of protein per $1), {low(top[1].name)} and {low(top[2].name)}** lead the list,
+and the best-value animal protein is **{low(animal[0].name)}** at {f1(animal[0].protein_per_dollar)} g per $1.
+
+We priced {rows.length} everyday protein foods at a real Walmart in Houston (and the same list in Sacramento), always the
+Great Value version where there is one, at the regular shelf price. Then we worked out how many grams of protein each dollar buys.
+Prices were checked {months.join(' and ')}.
+
+## The short answer
+
+- **Cheapest protein overall:** {top.map((r, i) => <>{i > 0 && (i === top.length - 1 ? ' and ' : ', ')}{low(r.name)} ({f1(r.protein_per_dollar)} g per $1)</>)}.
+  Cheap, but most of their calories are carbs or fat.
+- **Cheapest animal protein:** {low(animal[0].name)} ({f1(animal[0].protein_per_dollar)} g per $1), then {low(animal[1].name)} and {low(animal[2].name)}.
+- **Cheapest lean protein** (at least half the calories from protein): **{low(lean[0].name)}**, {f1(lean[0].protein_per_dollar)} g per $1,
+  or {usd(lean[0].cost_per_30g)} for 30 g of protein.
+- **Best with no cooking:** {noCook.slice(0, 3).map((r, i) => <>{i > 0 && (i === 2 ? ' and ' : ', ')}{low(r.name)}</>)}.
+- **A {usd(haulCost)} trolley** of seven Great Value staples gives you about **{haulProtein.toLocaleString('en-US')} g of protein** (more below).
+
+## All {rows.length} foods, ranked
+
+Higher is better: grams of protein for each $1 at the till. Prices from {storeInfo(W).location}.
+
+<ol class="wm-rank">
+  {rows.map((r) => (
+    <li>
+      <strong>{r.name}</strong> · {f1(r.protein_per_dollar)} g per $1
+      <span class="muted"> · 30 g protein costs {usd(r.cost_per_30g)} · {leanness(r.protein_share).key === 'lean' ? 'lean' : 'mostly carbs or fat'}</span>
+    </li>
+  ))}
+</ol>
+
+The full table, with pack sizes, product links and filters, is on our
+<a href={rankUrl(W)}>Walmart Houston protein ranking</a> (and the <a href={rankUrl(C)}>Sacramento one</a>).
+
+## Lean protein: the foods that are mostly protein
+
+Beans, peanut butter and oats are cheap protein, but you eat a lot of carbs or fat to get it. If you're cutting, or just want
+protein without many extra calories, these are the Walmart foods where at least half the calories are protein,
+cheapest first:
+
+<ol>
+  {lean.map((r) => <li><strong>{r.name}</strong>: {f1(r.protein_per_dollar)} g per $1 ({usd(r.cost_per_30g)} for 30 g of protein, {Math.round(r.protein_share * 100)}% of calories from protein)</li>)}
+</ol>
+
+## Where Walmart beats other supermarkets, and where it doesn't
+
+We price the same foods at {others.length + 2} stores in several states, so we can say where Walmart is genuinely good value.
+
+{wins.length > 0 && <p><strong>Buy these at Walmart:</strong> {wins.map((x, i) => <>{i > 0 && (i === wins.length - 1 ? ' and ' : ', ')}{low(x.r.name)} ({pct(x.ratio)}% more protein per $1 than the typical store)</>)}.</p>}
+
+{losses.length > 0 && <p><strong>Cheaper elsewhere:</strong> {losses.map((x, i) => <>{i > 0 && (i === losses.length - 1 ? ' and ' : ', ')}{low(x.r.name)} ({pct(x.ratio)}% less)</>)}. In Houston, <a href={rankUrl('aldi-tx')}>Aldi</a> beats Walmart on most of these.</p>}
+
+For a side-by-side with Aldi and H-E-B, see <a href="/aldi-vs-heb-vs-walmart-houston">Aldi vs H-E-B vs Walmart in Houston</a>,
+or the <a href="/cheapest-protein">ranking of all the stores we price</a>.
+
+## Is Walmart cheaper in some cities?
+
+Barely. Of the {same.length + diff.length} foods we priced at both a Houston and a Sacramento Walmart, **{same.length} cost exactly
+the same**. The differences were {diff.map((k, i) => <>{i > 0 && (i === diff.length - 1 ? ' and ' : ', ')}{low(tx.get(k).name)} ({usd(tx.get(k).price)} in Houston vs {usd(ca.get(k).price)} in Sacramento)</>)}.
+So these rankings should be close at most Walmarts, with fresh foods like milk and meat varying the most.
+
+## A {usd(haulCost)} Walmart protein haul
+
+Seven Great Value staples, regular prices at the Houston store:
+
+<ul>
+  {haul.map((r) => <li>{r.product.replace(/\s*\([^)]*\)/g, '')}: {usd(r.price)}, {Math.round(r.protein_per_pack)} g protein</li>)}
+</ul>
+
+**Total: {usd(haulCost)} for about {haulProtein.toLocaleString('en-US')} g of protein.** At 140 g of protein a day that's
+roughly {Math.round(haulProtein / 140)} days' worth, or less than {usd(haulCost / (haulProtein / 140))} a day,
+before you add vegetables and other basics. The chicken and yogurt do the lean work; the beans, lentils, oats and peanut butter
+keep the cost down.
+
+## What to cook with it
+
+These recipes are costed at the same Walmart, best protein per dollar first:
+
+<RecipeList recipes={meals} store={W} />
+
+## How we priced it
+
+- **One real store:** {storeInfo(W).location}, using walmart.com's prices for that store, checked {months.join(' and ')}.
+- **Great Value first.** Where Walmart sells its own brand, we use it. Regular price, not Rollbacks: sale prices are noted on the
+  <a href={rankUrl(W)}>full ranking</a>.
+- **Whole pack, as sold.** Meat, beans, lentils, rice and oats are counted raw or dry. Protein numbers come from USDA FoodData Central
+  or the product label.
+- Prices change, and your store may differ a little. We recheck regularly and date every number.
+

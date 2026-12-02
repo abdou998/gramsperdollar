@@ -84,6 +84,7 @@ const article = {
       {rows.length} everyday foods, ranked by how many grams of protein you get for each dollar at the till.
       Prices from {info.location}, checked {month}.
     </p>
+    {store === 'Walmart' && <p class="small">Guide: <a href="/cheapest-protein-at-walmart">the cheapest protein at Walmart, and what to buy elsewhere</a></p>}
     {siblings.length > 0 && (
       <p class="small">Also in {info.state}: {siblings.map((x, i) => <>{i > 0 && ', '}<a href={rankUrl(x)}>{storeInfo(x).store}</a></>)} · <a href={stateUrl(stateSlug(id))}>compare stores in {info.state}</a></p>
     )}
