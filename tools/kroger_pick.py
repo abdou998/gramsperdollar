@@ -18,7 +18,7 @@ OZ, LB = 28.35, 453.6
 PRODUCE = {'banana', 'lemon juice and zest', 'garlic', 'rosemary fresh', 'mint fresh', 'parsley fresh', 'yellow squash', 'green beans', 'carrots',
            'red bell pepper', 'yellow bell pepper', 'green bell pepper', 'onion', 'romaine lettuce', 'spinach fresh', 'avocado', 'tomato',
            'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet'}
-SKIP = ['dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing']
+SKIP = ['sparkling', 'seltzer', 'water,', 'beverage', 'drink', 'toddler', 'baby food', 'puffs', 'dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing']
 # item: (words that must all appear in the description, extra words that rule a product out)
 MATCH = {
  'whey protein isolate': ('whey', []), 'egg whole': ('large egg', []), 'milk whole': ('whole milk gallon', ['buttermilk', 'cultured', 'chocolate', 'strawberry', 'lactose', 'ultra', 'a2', 'goat']),
@@ -26,7 +26,7 @@ MATCH = {
  'baking powder': ('baking powder', []), 'cinnamon ground': ('ground cinnamon', []),
  'chicken breast': ('boneless skinless chicken breast', ['frozen', 'tenderloin', 'thin']), 'olive oil': ('extra virgin olive oil', ['spray']),
  'lemon juice and zest': ('lemon', ['juice', 'organic', 'lime', 'soda', 'tea', 'pepper']), 'garlic': ('garlic', ['minced', 'powder', 'salt', 'peeled', 'organic', 'toast', 'bread', 'supplement', 'supports', 'capsule', 'frozen', 'butter', 'sauce', 'cheese', 'chicken', 'pork']),
- 'rosemary fresh': ('rosemary', ['ground', 'leaves', 'dried', 'pork', 'chicken', 'roast', 'turkey', 'bread', 'crackers', 'oil']), 'kosher salt': ('kosher salt', []),
+ 'rosemary fresh': ('rosemary', ['ground', 'leaves', 'dried', 'pork', 'chicken', 'roast', 'turkey', 'bread', 'crackers', 'oil', 'cheese', 'wine', 'salt']), 'kosher salt': ('kosher salt', []),
  'black pepper': ('ground black pepper', []), 'yellow squash': ('squash', ['butternut', 'spaghetti', 'acorn', 'organic', 'zucchini']),
  'green beans': ('green beans', ['canned', 'french style', 'frozen', 'cut green']), 'carrots': ('carrots', ['baby', 'shredded', 'chips', 'organic']),
  'red bell pepper': ('red bell pepper', ['organic', 'roasted', 'corn', 'mix']), 'yellow bell pepper': ('yellow bell pepper', ['organic']),
@@ -43,8 +43,8 @@ MATCH = {
  'chicken thigh boneless': ('boneless skinless chicken thigh', []), 'pork loin': ('pork loin', ['tenderloin', 'marinated', 'ribs', 'filet', 'seasoned', 'garlic', 'lemon']),
  'tofu firm': ('firm tofu', []), 'cottage cheese': ('cottage cheese', []), 'peanut butter': ('creamy peanut butter', ['reduced', 'natural']),
  'quinoa': ('quinoa', ['protein', 'rice', 'blend', 'microwav']), 'romaine lettuce': ('romaine', ['salad kit', 'caesar']),
- 'spinach fresh': ('spinach', ['frozen', 'blend', 'kale', 'dip']), 'avocado': ('avocado', ['organic', 'oil', 'guacamole', 'mini']),
- 'tomato': ('roma tomato', ['crushed', 'canned', 'paste', 'diced', 'can']), 'cucumber': ('cucumber', ['organic', 'mini', 'english', 'baby']), 'feta cheese': ('feta', ['dairy free', 'vegan', 'plant']),
+ 'spinach fresh': ('spinach', ['frozen', 'blend', 'kale', 'dip', 'wheels', 'pasta', 'wrap', 'artichoke']), 'avocado': ('avocado', ['organic', 'oil', 'guacamole', 'mini']),
+ 'tomato': ('roma tomato', ['crushed', 'canned', 'paste', 'diced', 'can']), 'cucumber': ('cucumber', ['organic', 'mini', 'english', 'baby', 'water', 'lacroix', 'sparkling', 'salad', 'yogurt', 'lotion']), 'feta cheese': ('feta', ['dairy free', 'vegan', 'plant']),
  'mustard yellow': ('yellow mustard', []), 'blueberries': ('blueberries', ['frozen', 'dried', 'organic']),
  'blackberries': ('blackberries', ['frozen', 'organic', 'strawberr']), 'pumpkin seeds': ('pepitas|pumpkin seeds', []),
  'granola': ('granola', ['bar', 'bites']), 'sweet potato': ('sweet potato', ['cut', 'fries', 'chips', 'organic', 'mashed', 'frozen', 'wedge', 'maple', 'pecan']),
@@ -63,10 +63,23 @@ def relevant(item, desc):
     return ok and not any(w in d for w in bad)
 
 
+EACH_G = {'lemon juice and zest': 50, 'garlic': 40, 'cucumber': 300, 'avocado': 150, 'red bell pepper': 164, 'yellow bell pepper': 164,
+          'green bell pepper': 164, 'parsley fresh': 60, 'mint fresh': 30, 'rosemary fresh': 15, 'romaine lettuce': 170, 'onion': 150,
+          'sweet potato': 200, 'potatoes russet': 250, 'tomato': 100, 'banana': 120, 'yellow squash': 200, 'tofu firm': 397}
+
+
 def ref_pack(item):
-    """Typical pack_g for 'each' items (lemon, pepper...) from the stores we already price."""
-    gs = [float(r['pack_g']) for r in csv.DictReader(l for l in open(D / 'prices.csv') if not l.startswith('#')) if r['item'] == item]
-    return sorted(gs)[len(gs) // 2] if gs else None
+    """Weight of one 'each' unit."""
+    return EACH_G.get(item)
+
+
+def ref_perkg():
+    """Median $/kg per item at the stores we price by hand (Walmart, Aldi, H-E-B): the sanity range for API picks."""
+    by = {}
+    for r in csv.DictReader(l for l in open(D / 'prices.csv') if not l.startswith('#')):
+        if r['store'] in ('Walmart', 'Aldi', 'H-E-B') and float(r['pack_g'] or 0) > 0:
+            by.setdefault(r['item'], []).append(float(r['price_usd']) / float(r['pack_g']) * 1000)
+    return {k: sorted(v)[len(v) // 2] for k, v in by.items()}
 
 
 def grams(size, item, density):
@@ -94,6 +107,7 @@ def grams(size, item, density):
 def main():
     loc, sid = sys.argv[1], sys.argv[2]
     data = json.load(open(D / 'kroger' / f'{loc}.json'))
+    ref = ref_perkg()
     pins = {}
     pf = D / 'kroger' / 'picks.csv'
     if pf.exists():
@@ -114,6 +128,9 @@ def main():
             if not g:
                 continue
             if item in PRODUCE and re.match(r'\s*(\d+)\s*ct', r.get('size') or '') and int(re.match(r'\s*(\d+)', r['size']).group(1)) > 6 and r['regular'] < 3:
+                continue
+            perkg = r['regular'] / g * 1000
+            if item in ref and not (ref[item] / 3 <= perkg <= ref[item] * 4):
                 continue
             cands.append({**r, 'g': g, 'perkg': r['regular'] / g * 1000, 'own': (r.get('brand') or '').lower() in OWN and 'organic' not in (r.get('desc') or '').lower()})
         pick = None

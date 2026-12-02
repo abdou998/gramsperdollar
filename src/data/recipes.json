@@ -6386,6 +6386,1476 @@
     "image_credit": "Photo by Mark DeYoung on Unsplash."
   },
   {
+    "name": "Meatball Rice Bowl with Roasted Vegetables",
+    "slug": "meatball-rice-bowl-with-roasted-vegetables",
+    "servings": 2,
+    "protein_g_per_serving": 38.3,
+    "kcal_per_serving": 751,
+    "with_optional": {
+      "protein_g_per_serving": 38.3,
+      "kcal_per_serving": 751
+    },
+    "stores": {
+      "aldi-tx": {
+        "cost_per_serving": 2.67,
+        "protein_g_per_dollar": 14.4,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.35,
+            "share": 0.506,
+            "protein": 28.1,
+            "product": "Fit & Active 93% Lean Fresh Ground Turkey 19.2 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=kirkwood%20fresh%20ground%20turkey"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.45,
+            "share": 0.17,
+            "protein": 0.6,
+            "product": "Multi-Colored Peppers 3 count (~357 g)",
+            "url": "https://www.aldi.us/store/aldi/s?k=red%20bell%20pepper"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.28,
+            "share": 0.103,
+            "protein": 1.2,
+            "product": "Freshire Farms Zucchini (sold by weight; swap for yellow squash)",
+            "url": "https://www.aldi.us/store/aldi/s?k=yellow%20squash"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.16,
+            "share": 0.061,
+            "protein": 6.6,
+            "product": "Earthly Grains Long Grain White Rice 48 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=long%20grain%20white%20rice"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.044,
+            "protein": 0.0,
+            "product": "Priano Extra Virgin Olive Oil 16.9 fl oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=extra%20virgin%20olive%20oil"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.09,
+            "share": 0.035,
+            "protein": 1.0,
+            "product": "Sweet Potatoes 3 lb bag",
+            "url": "https://www.aldi.us/store/aldi/s?k=sweet%20potatoes"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.07,
+            "share": 0.025,
+            "protein": 0.2,
+            "product": "Simply Nature Organic Smoked Paprika 1.6 oz (swap for regular paprika)",
+            "url": "https://www.aldi.us/store/aldi/s?k=paprika"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.06,
+            "share": 0.024,
+            "protein": 0.1,
+            "product": "Parsley bunch each (~60 g)",
+            "url": "https://www.aldi.us/store/aldi/s?k=parsley"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.03,
+            "share": 0.011,
+            "protein": 0.2,
+            "product": "Fresh Yellow Onions 3 lb bag",
+            "url": "https://www.aldi.us/store/aldi/s?k=yellow%20onions"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.02,
+            "share": 0.007,
+            "protein": 0.1,
+            "product": "Garlic 3 count (~120 g)",
+            "url": "https://www.aldi.us/store/aldi/s?k=garlic"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.02,
+            "share": 0.009,
+            "protein": 0.0,
+            "product": "Stonemill Italian Herb Blend Seasoning 0.75 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=italian%20seasoning"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.1,
+            "product": "Stonemill Ground Cumin 2.29 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=ground%20cumin"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Stonemill Ground Black Pepper 2.12 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=ground%20black%20pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "Stonemill Iodized Salt 26 oz (swap for kosher salt)",
+            "url": "https://www.aldi.us/store/aldi/s?k=kosher%20salt"
+          }
+        ]
+      },
+      "fredmeyer-or": {
+        "cost_per_serving": 4.63,
+        "protein_g_per_dollar": 8.3,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 2.81,
+            "share": 0.606,
+            "protein": 28.1,
+            "product": "Simple Truth Organic 93/7 Ground Turkey Tray 1 LB 1 lb",
+            "url": "https://www.kroger.com/p/x/0001111070003"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.84,
+            "share": 0.182,
+            "protein": 0.6,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.29,
+            "share": 0.062,
+            "protein": 1.0,
+            "product": "Red Sweet Potato (sold by weight, per lb) (regular price - on sale at $1.49)",
+            "url": "https://www.kroger.com/p/x/0000000004074"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.042,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.18,
+            "share": 0.04,
+            "protein": 1.2,
+            "product": "Yellow Squash Tray 3 ct",
+            "url": "https://www.kroger.com/p/x/0085007650319"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.025,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.06,
+            "share": 0.012,
+            "protein": 0.2,
+            "product": "Kroger Ground Paprika Shaker 3.75 oz",
+            "url": "https://www.kroger.com/p/x/0001111068309"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.009,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.03,
+            "share": 0.007,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.03,
+            "share": 0.007,
+            "protein": 0.0,
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Parsley 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004899"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "frys-az": {
+        "cost_per_serving": 3.55,
+        "protein_g_per_dollar": 10.8,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.82,
+            "share": 0.511,
+            "protein": 28.1,
+            "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
+            "url": "https://www.kroger.com/p/x/0001111096874"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.66,
+            "share": 0.186,
+            "protein": 0.6,
+            "product": "Red Cherry Bell Peppers (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0000000004711"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.33,
+            "share": 0.092,
+            "protein": 1.2,
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.24,
+            "share": 0.067,
+            "protein": 1.0,
+            "product": "Kroger Sweet Potato 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.054,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.033,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.04,
+            "share": 0.011,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.04,
+            "share": 0.011,
+            "protein": 0.1,
+            "product": "Badia Minced Garlic & Parsley 8 oz",
+            "url": "https://www.kroger.com/p/x/0003384400234"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.012,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.0,
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.03,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "heb-tx": {
+        "cost_per_serving": 3.35,
+        "protein_g_per_dollar": 11.4,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.62,
+            "share": 0.483,
+            "protein": 28.1,
+            "product": "H-E-B Ground Turkey 93% Lean 16 oz",
+            "url": "https://www.heb.com/product-detail/x/529848"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.7,
+            "share": 0.208,
+            "protein": 0.6,
+            "product": "Fresh Red Bell Pepper each",
+            "url": "https://www.heb.com/product-detail/x/325164"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.3,
+            "share": 0.091,
+            "protein": 1.2,
+            "product": "Fresh Yellow Squash (sold by weight; $1.38/lb)",
+            "url": "https://www.heb.com/product-detail/x/374745"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.17,
+            "share": 0.049,
+            "protein": 6.6,
+            "product": "H-E-B Enriched Long Grain White Rice 2 lb",
+            "url": "https://www.heb.com/product-detail/x/127178"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.16,
+            "share": 0.049,
+            "protein": 1.0,
+            "product": "Fresh Sweet Potatoes (sold by weight; $1.14/lb)",
+            "url": "https://www.heb.com/product-detail/x/318978"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.16,
+            "share": 0.049,
+            "protein": 0.0,
+            "product": "H-E-B Extra Virgin Olive Oil 17 oz (~457 g)",
+            "url": "https://www.heb.com/product-detail/x/127074"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.08,
+            "share": 0.025,
+            "protein": 0.2,
+            "product": "H-E-B Hungarian Paprika 1.9 oz",
+            "url": "https://www.heb.com/product-detail/x/8709502"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.06,
+            "share": 0.019,
+            "protein": 0.1,
+            "product": "Fresh Curly Leaf Parsley bunch (~60 g)",
+            "url": "https://www.heb.com/product-detail/x/319481"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.03,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Fresh Yellow Onions 3 lb bag",
+            "url": "https://www.heb.com/product-detail/x/449732"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.03,
+            "share": 0.008,
+            "protein": 0.0,
+            "product": "H-E-B Italian Seasoning 0.75 oz",
+            "url": "https://www.heb.com/product-detail/x/5156568"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Hill Country Fare Ground Comino (cumin) 1.25 oz",
+            "url": "https://www.heb.com/product-detail/x/607761"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.01,
+            "share": 0.004,
+            "protein": 0.1,
+            "product": "Fresh Garlic bulb each (~40 g)",
+            "url": "https://www.heb.com/product-detail/x/325168"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.0,
+            "product": "H-E-B Pure Ground Black Pepper 4 oz",
+            "url": "https://www.heb.com/product-detail/x/125167"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "H-E-B Coarse Kosher Salt 4.4 lb",
+            "url": "https://www.heb.com/product-detail/x/1917502"
+          }
+        ]
+      },
+      "kingsoopers-co": {
+        "cost_per_serving": 3.66,
+        "protein_g_per_dollar": 10.5,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.82,
+            "share": 0.496,
+            "protein": 28.1,
+            "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb (regular price - on sale at $4.49)",
+            "url": "https://www.kroger.com/p/x/0001111096874"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.75,
+            "share": 0.205,
+            "protein": 0.6,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.33,
+            "share": 0.09,
+            "protein": 1.2,
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.24,
+            "share": 0.065,
+            "protein": 1.0,
+            "product": "Kroger Sweet Potato 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.053,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.032,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.05,
+            "share": 0.015,
+            "protein": 0.1,
+            "product": "Kroger Garlic Salt With Parsley Shaker 10.6 oz",
+            "url": "https://www.kroger.com/p/x/0001111015033"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.012,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.0,
+            "product": "Smart Way Italian Seasoning 0.60 oz",
+            "url": "https://www.kroger.com/p/x/0001111011751"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.03,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "kroger-oh": {
+        "cost_per_serving": 3.54,
+        "protein_g_per_dollar": 10.8,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.82,
+            "share": 0.513,
+            "protein": 28.1,
+            "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
+            "url": "https://www.kroger.com/p/x/0001111096874"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.84,
+            "share": 0.238,
+            "protein": 0.6,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.054,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.19,
+            "share": 0.054,
+            "protein": 1.0,
+            "product": "Kroger Sweet Potato 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.18,
+            "share": 0.052,
+            "protein": 1.2,
+            "product": "Yellow Squash Tray 3 ct",
+            "url": "https://www.kroger.com/p/x/0085007650319"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.035,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 51 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111004419"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.04,
+            "share": 0.012,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.012,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.0,
+            "product": "Smart Way Italian Seasoning 0.60 oz",
+            "url": "https://www.kroger.com/p/x/0001111011751"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.03,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.02,
+            "share": 0.006,
+            "protein": 0.1,
+            "product": "Parsley 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004899"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "kroger-tx": {
+        "cost_per_serving": 3.61,
+        "protein_g_per_dollar": 10.6,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.82,
+            "share": 0.502,
+            "protein": 28.1,
+            "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
+            "url": "https://www.kroger.com/p/x/0001111096874"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.76,
+            "share": 0.209,
+            "protein": 0.6,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct (regular price - on sale at $0.99)",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.31,
+            "share": 0.085,
+            "protein": 1.2,
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.053,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.18,
+            "share": 0.051,
+            "protein": 1.0,
+            "product": "Sweet Potato (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0000000004816"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.034,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.05,
+            "share": 0.014,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $3.29)",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.05,
+            "share": 0.013,
+            "protein": 0.1,
+            "product": "Badia Minced Garlic & Parsley 8 oz",
+            "url": "https://www.kroger.com/p/x/0003384400234"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.012,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.0,
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.03,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
+            "url": "https://www.kroger.com/p/x/0002460001700"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "ralphs-ca": {
+        "cost_per_serving": 4.1,
+        "protein_g_per_dollar": 9.3,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 2.15,
+            "share": 0.523,
+            "protein": 28.1,
+            "product": "Simple Truth Natural 93/7 Ground Turkey Tray 16 oz",
+            "url": "https://www.kroger.com/p/x/0001111066275"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 1.0,
+            "share": 0.245,
+            "protein": 0.6,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.2,
+            "share": 0.049,
+            "protein": 6.6,
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.19,
+            "share": 0.046,
+            "protein": 1.0,
+            "product": "Kroger Sweet Potato 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.18,
+            "share": 0.045,
+            "protein": 1.2,
+            "product": "Yellow Squash Tray 3 ct",
+            "url": "https://www.kroger.com/p/x/0085007650319"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.13,
+            "share": 0.032,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.05,
+            "share": 0.012,
+            "protein": 0.1,
+            "product": "Private Selection Mashed Potatoes with Herb Butter and Parsley 13.88 oz",
+            "url": "https://www.kroger.com/p/x/0001111069207"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.04,
+            "share": 0.011,
+            "protein": 0.2,
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $2.99)",
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.04,
+            "share": 0.01,
+            "protein": 0.2,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.011,
+            "protein": 0.1,
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.04,
+            "share": 0.009,
+            "protein": 0.0,
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          }
+        ]
+      },
+      "walmart-ca": {
+        "cost_per_serving": 3.43,
+        "protein_g_per_dollar": 11.2,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.83,
+            "share": 0.534,
+            "protein": 28.1,
+            "product": "Jennie-O Lean Ground Turkey 93/7 16 oz roll",
+            "url": "https://www.walmart.com/search?q=93%25+lean+ground+turkey+1+lb"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.64,
+            "share": 0.187,
+            "protein": 0.6,
+            "product": "Fresh Red Bell Pepper each (~119 g)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.31,
+            "share": 0.091,
+            "protein": 1.2,
+            "product": "Fresh Yellow Squash sold by weight ($1.42/lb)",
+            "url": "https://www.walmart.com/search?q=yellow+squash+fresh"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.054,
+            "protein": 6.6,
+            "product": "Great Value Long Grain Enriched Rice 32 oz",
+            "url": "https://www.walmart.com/search?q=great+value+long+grain+white+rice"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.14,
+            "share": 0.04,
+            "protein": 1.0,
+            "product": "Sweet Potatoes Whole Fresh 3 lb Bag",
+            "url": "https://www.walmart.com/ip/132720824"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.035,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.07,
+            "share": 0.021,
+            "protein": 0.1,
+            "product": "Fresh Italian Parsley Bunch each (~60 g)",
+            "url": "https://www.walmart.com/ip/44391168"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.03,
+            "share": 0.01,
+            "protein": 0.2,
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.02,
+            "share": 0.007,
+            "protein": 0.1,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.02,
+            "share": 0.007,
+            "protein": 0.2,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.02,
+            "share": 0.006,
+            "protein": 0.0,
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      },
+      "walmart-tx": {
+        "cost_per_serving": 3.56,
+        "protein_g_per_dollar": 10.8,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "lean ground turkey (or lean ground beef)",
+            "item": "ground turkey 93",
+            "cost": 1.83,
+            "share": 0.515,
+            "protein": 28.1,
+            "product": "Honeysuckle White Fresh Ground Turkey 93/7 1 lb roll",
+            "url": "https://www.walmart.com/search?q=93%25+lean+ground+turkey+1+lb"
+          },
+          {
+            "label": "red bell pepper, chopped",
+            "item": "red bell pepper",
+            "cost": 0.77,
+            "share": 0.215,
+            "protein": 0.6,
+            "product": "Fresh Red Bell Pepper each (regular price - was on sale at $1.42)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "zucchini, sliced (we price summer squash)",
+            "item": "yellow squash",
+            "cost": 0.31,
+            "share": 0.087,
+            "protein": 1.2,
+            "product": "Fresh Yellow Squash (sold by weight; regular price $1.41/lb)",
+            "url": "https://www.walmart.com/search?q=yellow+squash+fresh"
+          },
+          {
+            "label": "white rice",
+            "item": "white rice",
+            "cost": 0.19,
+            "share": 0.052,
+            "protein": 6.6,
+            "product": "Great Value Long Grain Enriched Rice 32 oz",
+            "url": "https://www.walmart.com/search?q=great+value+long+grain+white+rice"
+          },
+          {
+            "label": "sweet potato, cubed",
+            "item": "sweet potato",
+            "cost": 0.14,
+            "share": 0.039,
+            "protein": 1.0,
+            "product": "Sweet Potatoes Whole Fresh 3 lb Bag",
+            "url": "https://www.walmart.com/ip/132720824"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.12,
+            "share": 0.034,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g) (regular price - on Rollback at $5.48)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "fresh parsley",
+            "item": "parsley fresh",
+            "cost": 0.07,
+            "share": 0.02,
+            "protein": 0.1,
+            "product": "Fresh Italian Parsley Bunch each (~60 g)",
+            "url": "https://www.walmart.com/ip/44391168"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.05,
+            "share": 0.013,
+            "protein": 0.2,
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.02,
+            "share": 0.004,
+            "protein": 0.1,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.02,
+            "share": 0.006,
+            "protein": 0.2,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.02,
+            "share": 0.005,
+            "protein": 0.1,
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "label": "dried herbs",
+            "item": "italian seasoning",
+            "cost": 0.02,
+            "share": 0.006,
+            "protein": 0.0,
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "label": "black pepper",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz (sold as 3-pack $8.91; per box)",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      }
+    },
+    "cheapest_store": "aldi-tx",
+    "missing_nutrition": [],
+    "unpriced_items": [],
+    "ingredients": [
+      {
+        "item": "ground turkey 93",
+        "grams": 300.0,
+        "amount": "300 g",
+        "label": "lean ground turkey (or lean ground beef)",
+        "optional": false
+      },
+      {
+        "item": "white rice",
+        "grams": 185.0,
+        "amount": "1 cup, uncooked",
+        "label": "white rice",
+        "optional": false
+      },
+      {
+        "item": "sweet potato",
+        "grams": 130.0,
+        "amount": "1 small",
+        "label": "sweet potato, cubed",
+        "optional": false
+      },
+      {
+        "item": "yellow squash",
+        "grams": 200.0,
+        "amount": "1 medium",
+        "label": "zucchini, sliced (we price summer squash)",
+        "optional": false
+      },
+      {
+        "item": "red bell pepper",
+        "grams": 120.0,
+        "amount": "1",
+        "label": "red bell pepper, chopped",
+        "optional": false
+      },
+      {
+        "item": "onion",
+        "grams": 35.0,
+        "amount": "½ small",
+        "label": "onion, finely chopped",
+        "optional": false
+      },
+      {
+        "item": "garlic",
+        "grams": 3.0,
+        "amount": "1 small clove",
+        "label": "garlic, minced",
+        "optional": false
+      },
+      {
+        "item": "parsley fresh",
+        "grams": 8.0,
+        "amount": "1 tbsp chopped, plus extra to garnish",
+        "label": "fresh parsley",
+        "optional": false
+      },
+      {
+        "item": "olive oil",
+        "grams": 18.0,
+        "amount": "1 tsp + 1 tbsp",
+        "label": "olive oil",
+        "optional": false
+      },
+      {
+        "item": "paprika",
+        "grams": 3.0,
+        "amount": "1 tsp, plus a pinch for the vegetables",
+        "label": "paprika",
+        "optional": false
+      },
+      {
+        "item": "cumin ground",
+        "grams": 1.0,
+        "amount": "½ tsp",
+        "label": "ground cumin",
+        "optional": false
+      },
+      {
+        "item": "italian seasoning",
+        "grams": 1.0,
+        "amount": "a pinch",
+        "label": "dried herbs",
+        "optional": false
+      },
+      {
+        "item": "kosher salt",
+        "grams": 2.0,
+        "amount": "to taste",
+        "label": "salt",
+        "optional": false
+      },
+      {
+        "item": "black pepper",
+        "grams": 0.5,
+        "amount": "to taste",
+        "label": "black pepper",
+        "optional": false
+      }
+    ],
+    "published": "2026-11-29",
+    "seo_name": "Meatball Rice Bowl",
+    "author": "Sanae",
+    "intro": "A simple, satisfying bowl made with juicy homemade meatballs, fluffy rice and naturally sweet roasted vegetables. I love this combination because it brings together protein, carbohydrates and fibre in one colourful meal. It's filling, flavourful and perfect for a balanced lunch or dinner.",
+    "meal": "dinner",
+    "cuisine": "Mediterranean",
+    "tags": [
+      "air-fryer"
+    ],
+    "description": "Homemade lean meatballs with fluffy rice and roasted sweet potato, zucchini and red pepper. Two bowls in about 40 minutes.",
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "steps": [
+      "Prepare the meatballs: mix the ground meat with the garlic, onion, parsley and spices. Shape into small meatballs.",
+      "Cook the meatballs: heat a little olive oil in a pan and cook the meatballs, turning occasionally, until browned and fully cooked inside.",
+      "Prepare the rice: rinse the rice and cook it in salted water until fluffy and tender.",
+      "Roast the vegetables: toss the sweet potato, zucchini and bell pepper with olive oil and seasoning. Roast at 200°C (400°F), or in the air fryer, until tender and lightly golden, turning halfway through.",
+      "Assemble: add the rice to a bowl, arrange the meatballs and roasted vegetables on top, then finish with fresh parsley."
+    ],
+    "storage": "Store the rice, meatballs and vegetables in separate airtight containers in the fridge for up to 3 days.",
+    "tip": "The meat brings most of the protein, so keep it lean and don't skimp on it. Add a spoon of plain Greek yogurt with a little garlic on the side for a creamy, high-protein sauce. Don't overmix the meat, and cut the vegetables to the same size so they cook evenly.",
+    "image": "meatball-rice-bowl-with-roasted-vegetables-1.jpg",
+    "image_alt": "Five browned meatballs beside white rice with parsley and roasted sweet potato, zucchini and red pepper on a white plate",
+    "image_credit": "Photo by Sanae."
+  },
+  {
     "name": "Overnight Chia Pudding with Berries and Banana",
     "slug": "overnight-chia-pudding-with-berries-and-banana",
     "servings": 1,

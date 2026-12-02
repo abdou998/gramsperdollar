@@ -1,0 +1,110 @@
+# By Sanae (submitted via /write, 29 Nov 2026). "Lean ground beef or turkey": priced as 93% lean turkey.
+# Zucchini is priced as summer squash (same nutrition; we already price it at every store).
+seo_name = "Meatball Rice Bowl"  # short, search-style name used in the Google title
+name = "Meatball Rice Bowl with Roasted Vegetables"
+published = "2026-11-29"
+cuisine = "Mediterranean"
+description = "Homemade lean meatballs with fluffy rice and roasted sweet potato, zucchini and red pepper. Two bowls in about 40 minutes."
+author = "Sanae"
+intro = "A simple, satisfying bowl made with juicy homemade meatballs, fluffy rice and naturally sweet roasted vegetables. I love this combination because it brings together protein, carbohydrates and fibre in one colourful meal. It's filling, flavourful and perfect for a balanced lunch or dinner."
+servings = 2
+meal = "dinner"
+tags = ["air-fryer"]
+prep_minutes = 15
+cook_minutes = 25
+image = "meatball-rice-bowl-with-roasted-vegetables-1.jpg"
+image_alt = "Five browned meatballs beside white rice with parsley and roasted sweet potato, zucchini and red pepper on a white plate"
+image_credit = "Photo by Sanae."
+storage = "Store the rice, meatballs and vegetables in separate airtight containers in the fridge for up to 3 days."
+tip = "The meat brings most of the protein, so keep it lean and don't skimp on it. Add a spoon of plain Greek yogurt with a little garlic on the side for a creamy, high-protein sauce. Don't overmix the meat, and cut the vegetables to the same size so they cook evenly."
+steps = [
+  "Prepare the meatballs: mix the ground meat with the garlic, onion, parsley and spices. Shape into small meatballs.",
+  "Cook the meatballs: heat a little olive oil in a pan and cook the meatballs, turning occasionally, until browned and fully cooked inside.",
+  "Prepare the rice: rinse the rice and cook it in salted water until fluffy and tender.",
+  "Roast the vegetables: toss the sweet potato, zucchini and bell pepper with olive oil and seasoning. Roast at 200°C (400°F), or in the air fryer, until tender and lightly golden, turning halfway through.",
+  "Assemble: add the rice to a bowl, arrange the meatballs and roasted vegetables on top, then finish with fresh parsley.",
+]
+
+[[ingredients]]
+item = "ground turkey 93"
+grams = 300
+amount = "300 g"
+label = "lean ground turkey (or lean ground beef)"
+
+[[ingredients]]
+item = "white rice"
+grams = 185
+amount = "1 cup, uncooked"
+label = "white rice"
+
+[[ingredients]]
+item = "sweet potato"
+grams = 130
+amount = "1 small"
+label = "sweet potato, cubed"
+
+[[ingredients]]
+item = "yellow squash"
+grams = 200
+amount = "1 medium"
+label = "zucchini, sliced (we price summer squash)"
+
+[[ingredients]]
+item = "red bell pepper"
+grams = 120
+amount = "1"
+label = "red bell pepper, chopped"
+
+[[ingredients]]
+item = "onion"
+grams = 35
+amount = "½ small"
+label = "onion, finely chopped"
+
+[[ingredients]]
+item = "garlic"
+grams = 3
+amount = "1 small clove"
+label = "garlic, minced"
+
+[[ingredients]]
+item = "parsley fresh"
+grams = 8
+amount = "1 tbsp chopped, plus extra to garnish"
+label = "fresh parsley"
+
+[[ingredients]]
+item = "olive oil"
+grams = 18
+amount = "1 tsp + 1 tbsp"
+label = "olive oil"
+
+[[ingredients]]
+item = "paprika"
+grams = 3
+amount = "1 tsp, plus a pinch for the vegetables"
+label = "paprika"
+
+[[ingredients]]
+item = "cumin ground"
+grams = 1
+amount = "½ tsp"
+label = "ground cumin"
+
+[[ingredients]]
+item = "italian seasoning"
+grams = 1
+amount = "a pinch"
+label = "dried herbs"
+
+[[ingredients]]
+item = "kosher salt"
+grams = 2
+amount = "to taste"
+label = "salt"
+
+[[ingredients]]
+item = "black pepper"
+grams = 0.5
+amount = "to taste"
+label = "black pepper"
