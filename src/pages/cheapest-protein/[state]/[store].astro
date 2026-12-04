@@ -3,6 +3,8 @@
 // (only stores with enough ranked items). The site's signature data page.
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CiteThis from '../../../components/CiteThis.astro';
+import { ogCard, OG_SIZE } from '../../../lib/og';
 import RecipeList from '../../../components/RecipeList.astro';
 import { rankStores, storeRank, leanness, usd, num, monthLabel, allRecipes, storeStats, storeInfo, rankUrl, stateSlug, states, stateUrl } from '../../../lib/data';
 import { storeSlug } from '../../../lib/stores';
@@ -73,12 +75,14 @@ const metaDesc = myIndex
 const plain = (n: string) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
 const city = (sid: string) => `${storeInfo(sid).store} (${storeInfo(sid).city})`;
 
+const og = ogCard(`store-${stateSlug(id)}-${storeSlug(id)}`, Astro.site!);
+const newest = rows.map((r) => r.checked).sort().at(-1);
 const article = {
-  '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
-  dateModified: `${checked}-01`, author: { '@type': 'Organization', name: 'Grams per Dollar', url: 'https://gramsperdollar.com/about' },
+  '@context': 'https://schema.org', '@type': 'Article', headline: title, description, ...(og ? { image: og } : {}),
+  dateModified: `${newest}-01`, author: { '@type': 'Organization', name: 'Grams per Dollar', url: 'https://gramsperdollar.com/about' },
 };
 ---
-<Base title={title} description={metaDesc.length <= 160 ? metaDesc : description.slice(0, 158)} type="article" jsonLd={[article]}>
+<Base title={title} description={metaDesc.length <= 160 ? metaDesc : description.slice(0, 158)} type="article" jsonLd={[article]} image={og} imageSize={og ? OG_SIZE : undefined}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: info.state, url: stateUrl(stateSlug(id)) }, { name: store, url }]} />
 
   <header class="head">
@@ -212,6 +216,7 @@ const article = {
       <li>Prices change and differ by town. Treat this as a guide, not a quote. We recheck every few months.</li>
     </ul>
   </section>
+  <CiteThis title={title} path={url} month={rows.map((r) => r.checked).sort().at(-1)} />
 </Base>
 
 <script>

@@ -1,0 +1,199 @@
+---
+// The monthly Protein Price Index: what 300 g of protein costs at each store (30 g from each of 10 everyday foods every
+// store sells). History in src/data/protein_index.json, kept by tools/protein_index.py after each price refresh.
+// Written to be quoted: one-sentence facts with the month, a table, a chart, the method and the data to download.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CiteThis from '../components/CiteThis.astro';
+import { ogCard, OG_SIZE } from '../lib/og';
+import idx from '../data/protein_index.json';
+import { storeInfo, rankUrl, usd, monthLabel, storeRank } from '../lib/data';
+
+type Entry = { month: string; cost: number; items: Record<string, number>; products?: Record<string, string> };
+const H = idx.stores as Record<string, Entry[]>;
+const basket = idx.basket as string[];
+const nameOf = new Map(Object.keys(H).flatMap((id) => storeRank(id).map((r) => [r.item, r.name] as [string, string])));
+const food = (item: string) => (nameOf.get(item) ?? item).replace(/\s*\([^)]*\)/g, '');
+const median = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const low = (n: string) => n.toLowerCase().replace(/\bgreek\b/g, 'Greek');
+const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
+
+const rows = Object.entries(H).map(([id, list]) => {
+  const now = list.at(-1)!;
+  const prev = list.length > 1 ? list.at(-2)! : null;
+  // Foods whose product changed (a different pack or brand), so the change isn't only price.
+  const switched = prev ? basket.filter((i) => prev.products && now.products && prev.products[i] !== now.products[i]) : [];
+  return { id, now, prev, change: prev ? now.cost / prev.cost - 1 : null, switched };
+}).sort((a, b) => a.now.cost - b.now.cost);
+const latest = rows.map((r) => r.now.month).sort().at(-1)!;
+const month = monthLabel(latest);
+const typical = median(rows.map((r) => r.now.cost));
+const cheap = rows[0];
+const dear = rows.at(-1)!;
+const gap = Math.round((dear.now.cost / cheap.now.cost - 1) * 100);
+const repriced = rows.filter((r) => r.prev);
+const pct = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
+const chg = (x: number) => (Math.abs(x) < 0.0005 ? 'no change' : pct(x));
+const mon = (m: string) => monthLabel(m).split(' ')[0].slice(0, 3);
+
+// Each food: typical cost of 30 g of protein across stores, and where it's cheapest.
+const foods = basket.map((item) => {
+  const at = rows.map((r) => ({ id: r.id, c: r.now.items[item] })).filter((x) => x.c).sort((a, b) => a.c - b.c);
+  return { item, name: food(item), typ: median(at.map((x) => x.c)), lo: at[0], hi: at.at(-1)! };
+}).sort((a, b) => a.typ - b.typ);
+
+// Biggest price moves since each store's previous check (per food, 5% or more).
+const moves = repriced.flatMap((r) => basket.filter((i) => !r.switched.includes(i)).map((item) => ({ id: r.id, item, a: r.prev!.items[item], b: r.now.items[item] })))
+  .filter((m) => m.a && m.b && Math.abs(m.b / m.a - 1) >= 0.05)
+  .sort((x, y) => Math.abs(y.b / y.a - 1) - Math.abs(x.b / x.a - 1)).slice(0, 6);
+
+// Bar chart (drawn here, no script): basket cost per store.
+const W = 640, rowH = 30, pad = 190, max = Math.ceil(dear.now.cost / 2) * 2;
+const chartH = rows.length * rowH + 30;
+
+const title = `Protein Price Index: What 300 g of Protein Costs (${month})`;
+const description = `${month}: 300 g of protein from 10 everyday foods costs ${usd(cheap.now.cost)} at ${where(cheap.id)}, ${usd(typical)} at a typical store and ${usd(dear.now.cost)} at ${where(dear.id)}.`;
+const site = Astro.site!;
+const dataset = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'Grams per Dollar protein prices: US supermarkets',
+  description: 'Shelf prices for everyday protein foods at named US supermarkets, with grams of protein per dollar, cost of 30 g of protein and a monthly basket index (Protein Price Index). One real store per chain per state, regular prices, store brands.',
+  url: new URL('/protein-price-index', site).href,
+  creator: { '@type': 'Organization', name: 'Grams per Dollar', url: site.href },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  keywords: ['protein prices', 'grocery prices', 'protein per dollar', 'supermarket prices', 'food prices United States'],
+  temporalCoverage: `${rows.flatMap((r) => H[r.id].map((e) => e.month)).sort()[0]}/${latest}`,
+  spatialCoverage: { '@type': 'Place', name: 'United States' },
+  variableMeasured: ['price (USD)', 'protein per pack (g)', 'protein per dollar (g/USD)', 'cost of 30 g protein (USD)'],
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/protein-prices.csv', site).href }],
+  dateModified: `${latest}-01`,
+};
+const og = ogCard('protein-price-index', site);
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: `${latest}-01`, ...(og ? { image: og } : {}),
+  author: { '@type': 'Organization', name: 'Grams per Dollar', url: new URL('/about', site).href } };
+---
+<Base title={title} description={description.slice(0, 158)} type="article" jsonLd={[article, dataset]} image={og} imageSize={og ? OG_SIZE : undefined}>
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: 'Protein Price Index', url: '/protein-price-index' }]} />
+  <header class="head">
+    <p class="kicker small">Updated monthly · {month}</p>
+    <h1>Protein Price Index</h1>
+    <p class="lede">What it costs to buy <strong>300 g of protein</strong> (30 g from each of 10 everyday foods) at {rows.length} real US supermarkets, checked every month.</p>
+  </header>
+
+  <section class="facts" aria-labelledby="facts">
+    <h2 id="facts">Key numbers, {month}</h2>
+    <ul>
+      <li><strong>Cheapest:</strong> {where(cheap.id)} ({storeInfo(cheap.id).state}), <strong>{usd(cheap.now.cost)}</strong> for 300 g of protein.</li>
+      <li><strong>Typical store:</strong> {usd(typical)}. <strong>Dearest:</strong> {where(dear.id)} ({storeInfo(dear.id).state}), {usd(dear.now.cost)}, which is {gap}% more than the cheapest.</li>
+      <li><strong>Cheapest everyday protein:</strong> {low(foods[0].name)}, typically {usd(foods[0].typ)} for 30 g of protein; the dearest of the 10 is {low(foods.at(-1)!.name)} at {usd(foods.at(-1)!.typ)}.</li>
+      {repriced.length > 0 && <li><strong>Since each store's previous check:</strong> {repriced.filter((r) => Math.abs(r.change!) >= 0.0005).map((r, i) => <>{i > 0 && ', '}{storeInfo(r.id).store} {storeInfo(r.id).city} {pct(r.change!)}</>)}{repriced.some((r) => Math.abs(r.change!) < 0.0005) && <>; no change at {repriced.filter((r) => Math.abs(r.change!) < 0.0005).map((r) => `${storeInfo(r.id).store} ${storeInfo(r.id).city}`).join(', ')}</>}.</li>}
+    </ul>
+  </section>
+
+  <section aria-labelledby="table">
+    <h2 id="table">300 g of protein, store by store</h2>
+    <figure class="chart">
+      <svg viewBox={`0 0 ${W} ${chartH}`} role="img" aria-label={`Bar chart: cost of 300 g of protein at each store, from ${usd(cheap.now.cost)} to ${usd(dear.now.cost)}`}>
+        {rows.map((r, i) => {
+          const w = ((W - pad - 60) * r.now.cost) / max;
+          const y = i * rowH + 4;
+          return (
+            <g>
+              <text x={pad - 10} y={y + 17} text-anchor="end" class="lbl">{where(r.id)}</text>
+              <rect x={pad} y={y + 3} width={w} height={rowH - 10} rx="4" class:list={['bar', { best: i === 0 }]} />
+              <text x={pad + w + 6} y={y + 17} class="val">{usd(r.now.cost)}</text>
+            </g>
+          );
+        })}
+        <line x1={pad} x2={pad} y1="0" y2={rows.length * rowH + 2} class="axis" />
+        <text x={pad} y={chartH - 6} class="note">Cost of 30 g of protein from each of 10 foods · {month}</text>
+      </svg>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Store</th><th>300 g protein</th><th>vs typical</th><th>Change</th></tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <td><a href={rankUrl(r.id)}>{where(r.id)}</a> <span class="muted small">{storeInfo(r.id).state}</span></td>
+              <td><strong>{usd(r.now.cost)}</strong></td>
+              <td>{pct(r.now.cost / typical - 1)}</td>
+              <td>{r.prev ? <>{chg(r.change!)} <span class="muted small">{mon(r.prev.month)} → {mon(r.now.month)}{r.switched.length > 0 && <>, different product: {r.switched.map((i) => low(food(i))).join(', ')}</>}</span></> : <span class="muted small">first check {monthLabel(r.now.month)}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Stores are re-priced on different days, so "change" compares each store with its own previous check (months shown). "Different product" means we priced another pack or brand than last time (the old one wasn't listed, or a closer match came up), so part of that change isn't price.</p>
+  </section>
+
+  <section aria-labelledby="foods">
+    <h2 id="foods">The 10 foods: what 30 g of protein costs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Food</th><th>Typical</th><th>Cheapest at</th><th>Dearest at</th></tr></thead>
+        <tbody>
+          {foods.map((f) => (
+            <tr>
+              <td>{f.name}</td>
+              <td><strong>{usd(f.typ)}</strong></td>
+              <td>{usd(f.lo.c)} <span class="muted small">{where(f.lo.id)}</span></td>
+              <td>{usd(f.hi.c)} <span class="muted small">{where(f.hi.id)}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {moves.length > 0 && (
+    <section aria-labelledby="moves">
+      <h2 id="moves">Biggest price moves</h2>
+      <p class="small muted">Same product, same store, since its previous check.</p>
+      <ul>
+        {moves.map((m) => <li>{food(m.item)} at {where(m.id)}: 30 g of protein went from {usd(m.a)} to {usd(m.b)} ({pct(m.b / m.a - 1)}).</li>)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="method" class="prose">
+    <h2 id="method">How the index works</h2>
+    <ul>
+      <li><strong>The basket:</strong> 30 g of protein from each of {basket.map((b, i) => <>{i > 0 && (i === basket.length - 1 ? ' and ' : ', ')}{low(food(b))}</>)}. Every store we track sells all 10.</li>
+      <li><strong>Real stores, real shelf prices:</strong> one named store per chain per state, the store's own everyday brand, regular prices (not sales), whole packs. Meat is counted raw.</li>
+      <li><strong>Protein</strong> from USDA FoodData Central or the product label.</li>
+      <li><strong>Monthly:</strong> prices are rechecked each month. A store's change is shown only when its prices were actually rechecked.</li>
+      <li><strong>Not a cost-of-living number.</strong> It's one store per chain in one city, so read each row as "this store", not the whole state.</li>
+    </ul>
+    <p>Want to check a product of your own? Use the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.
+      Which store wins in your state: <a href="/cheapest-grocery-store-for-protein-by-state">state by state</a>.</p>
+  </section>
+
+  <CiteThis title={title} path="/protein-price-index" month={latest} />
+</Base>
+
+<style>
+  .head { max-width: 46rem; }
+  .kicker { font-family: var(--display); font-weight: 700; color: var(--basil); margin: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
+  section { margin-top: 2.25rem; }
+  .facts { padding: 1.1rem 1.3rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 46rem; }
+  .facts h2 { margin-top: 0; font-size: var(--step-1); }
+  .facts li { margin: 0.35rem 0; }
+  .chart { margin: 1rem 0; max-width: 46rem; }
+  .chart svg { width: 100%; height: auto; font-family: var(--display); }
+  .lbl { font-size: 13px; fill: var(--ink); }
+  .val { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  .note { font-size: 11px; fill: var(--muted); }
+  .bar { fill: var(--basil); opacity: 0.55; }
+  .bar.best { fill: var(--tag); opacity: 1; }
+  .axis { stroke: var(--rule); }
+  .table-wrap { overflow-x: auto; max-width: 46rem; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--display); }
+  td:nth-child(n+3), th:nth-child(n+3) { white-space: nowrap; }
+  @media (max-width: 34rem) { .lbl { font-size: 15px; } }
+</style>

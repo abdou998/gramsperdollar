@@ -3,6 +3,8 @@
 // Targets searches like "cheapest grocery store in texas" (seen rising in Google Trends, Oct 2026).
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { ogCard, OG_SIZE } from '../../lib/og';
 import StoreCompare from '../../components/StoreCompare.astro';
 import RecipeStoreCosts from '../../components/RecipeStoreCosts.astro';
 import { statePages, storeInfo, storeRank, rankUrl, compareTally, leanness, monthLabel, usd } from '../../lib/data';
@@ -24,10 +26,11 @@ const list = names.length > 2 ? `${names.slice(0, -1).join(', ')} and ${names.at
 const title = `Cheapest Grocery Store in ${st.state} for Protein (${month.slice(0, 3)} ${month.split(' ')[1]})`;
 const description = `${list} compared in ${cities.join(', ')}: ${name(leader.id)} gives the most protein per dollar on ${leader.n} of ${rows.length} foods. Real shelf prices, ${month}.`;
 const posts = (await publishedPosts()).filter((p) => ids.some((id) => p.data.title.includes(name(id))) && p.data.title.includes(cities[0]));
-const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: `${checked}-01`,
+const og = ogCard(`state-${st.slug}`, Astro.site!);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: `${checked}-01`, ...(og ? { image: og } : {}),
   author: { '@type': 'Organization', name: 'Grams per Dollar', url: 'https://gramsperdollar.com/about' } };
 ---
-<Base title={title} description={description.slice(0, 158)} type="article" jsonLd={[ld]}>
+<Base title={title} description={description.slice(0, 158)} type="article" jsonLd={[ld]} image={og} imageSize={og ? OG_SIZE : undefined}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: st.state, url: `/cheapest-protein/${st.slug}` }]} />
   <header class="head">
     <h1>The cheapest grocery store in {st.state} for protein</h1>
@@ -82,6 +85,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: tit
       <a href="/about">More on our method</a>. How {st.state} compares with other states:
       <a href="/cheapest-grocery-store-for-protein-by-state">the cheapest grocery store for protein, state by state</a>.</p>
   </section>
+  <CiteThis title={title} path={`/cheapest-protein/${st.slug}`} month={checked} />
 </Base>
 
 <style>

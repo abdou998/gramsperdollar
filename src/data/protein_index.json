@@ -1,0 +1,599 @@
+{
+ "basket": [
+  "chicken breast",
+  "chicken thigh boneless",
+  "ground beef 80/20",
+  "egg whole",
+  "milk whole",
+  "greek yogurt plain nonfat",
+  "cottage cheese",
+  "tuna canned light drained",
+  "black beans canned",
+  "peanut butter"
+ ],
+ "grams_each": 30,
+ "stores": {
+  "walmart-ca": [
+   {
+    "month": "2026-10",
+    "cost": 11.02,
+    "items": {
+     "chicken breast": 0.8772,
+     "chicken thigh boneless": 1.107,
+     "ground beef 80/20": 2.4793,
+     "egg whole": 0.6623,
+     "milk whole": 0.8646,
+     "greek yogurt plain nonfat": 1.0638,
+     "cottage cheese": 1.1364,
+     "tuna canned light drained": 1.2,
+     "black beans canned": 1.1278,
+     "peanut butter": 0.4975
+    },
+    "products": {
+     "chicken breast": "Great Value All Natural Boneless Skinless Chicken Breasts 5 lb",
+     "chicken thigh boneless": "Great Value Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "80% Lean / 20% Fat Ground Beef Chuck 1 lb roll",
+     "egg whole": "Great Value Cage-Free Large White Eggs 12 count",
+     "milk whole": "Great Value Whole Vitamin D Milk 1 gallon",
+     "greek yogurt plain nonfat": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+     "cottage cheese": "Great Value 4% Large Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Great Value Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "Great Value Black Beans 15 oz can",
+     "peanut butter": "Great Value Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "aldi-tx": [
+   {
+    "month": "2026-10",
+    "cost": 9.25,
+    "items": {
+     "chicken breast": 0.6438,
+     "chicken thigh boneless": 1.0067,
+     "ground beef 80/20": 1.8405,
+     "egg whole": 0.6593,
+     "milk whole": 0.5952,
+     "greek yogurt plain nonfat": 0.9709,
+     "cottage cheese": 1.1321,
+     "tuna canned light drained": 1.087,
+     "black beans canned": 0.9063,
+     "peanut butter": 0.411
+    },
+    "products": {
+     "chicken breast": "Boneless Skinless Chicken Breasts Family Pack, about 5 lb",
+     "chicken thigh boneless": "USDA Family Pack Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Fresh 80% Lean 20% Fat Ground Beef Roll 5 lb",
+     "egg whole": "Goldhen Large Grade A Eggs 12 count",
+     "milk whole": "Friendly Farms Whole Milk 1 gallon",
+     "greek yogurt plain nonfat": "Friendly Farms Nonfat Plain Greek Yogurt 32 oz",
+     "cottage cheese": "Friendly Farms Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Northern Catch Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "Aldi Black Beans 15 oz can",
+     "peanut butter": "Peanut Delight Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-11",
+    "cost": 9.59,
+    "items": {
+     "chicken breast": 0.9677,
+     "chicken thigh boneless": 1.0067,
+     "ground beef 80/20": 1.8405,
+     "egg whole": 0.5758,
+     "milk whole": 0.6303,
+     "greek yogurt plain nonfat": 0.9709,
+     "cottage cheese": 1.1321,
+     "tuna canned light drained": 1.087,
+     "black beans canned": 0.9677,
+     "peanut butter": 0.411
+    },
+    "products": {
+     "chicken breast": "Kirkwood Boneless Skinless Chicken Breasts, per lb",
+     "chicken thigh boneless": "USDA Family Pack Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Fresh 80% Lean 20% Fat Ground Beef Roll 5 lb",
+     "egg whole": "Goldhen Large Grade A Eggs 12 count",
+     "milk whole": "Friendly Farms Whole Milk 1 gallon",
+     "greek yogurt plain nonfat": "Friendly Farms Nonfat Plain Greek Yogurt 32 oz",
+     "cottage cheese": "Friendly Farms Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Northern Catch Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "Aldi Black Beans 15 oz can",
+     "peanut butter": "Peanut Delight Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "walmart-tx": [
+   {
+    "month": "2026-10",
+    "cost": 10.78,
+    "items": {
+     "chicken breast": 0.8772,
+     "chicken thigh boneless": 1.107,
+     "ground beef 80/20": 2.4793,
+     "egg whole": 0.6623,
+     "milk whole": 0.6536,
+     "greek yogurt plain nonfat": 1.0638,
+     "cottage cheese": 1.1364,
+     "tuna canned light drained": 1.2,
+     "black beans canned": 1.1278,
+     "peanut butter": 0.4739
+    },
+    "products": {
+     "chicken breast": "Great Value All Natural Boneless Skinless Chicken Breasts 5 lb",
+     "chicken thigh boneless": "Great Value Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "80% Lean / 20% Fat Ground Beef Chuck 1 lb roll",
+     "egg whole": "Great Value Large White Eggs 12 count",
+     "milk whole": "Great Value Whole Vitamin D Milk 1 gallon",
+     "greek yogurt plain nonfat": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+     "cottage cheese": "Great Value 4% Large Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Great Value Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "Great Value Black Beans 15 oz can",
+     "peanut butter": "Great Value Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "heb-tx": [
+   {
+    "month": "2026-10",
+    "cost": 10.54,
+    "items": {
+     "chicken breast": 0.6565,
+     "chicken thigh boneless": 1.083,
+     "ground beef 80/20": 2.3077,
+     "egg whole": 0.6623,
+     "milk whole": 0.7126,
+     "greek yogurt plain nonfat": 1.0638,
+     "cottage cheese": 1.1364,
+     "tuna canned light drained": 1.2,
+     "black beans canned": 1.1278,
+     "peanut butter": 0.5906
+    },
+    "products": {
+     "chicken breast": "Fresh Boneless Skinless Chicken Breasts Value Pack",
+     "chicken thigh boneless": "Hill Country Fare Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Hill Country Fare Ground Beef 80% Lean 1 lb",
+     "egg whole": "Hill Country Fare Grade A Large White Eggs 12 ct",
+     "milk whole": "Hill Country Fare Whole Milk 1 gal",
+     "greek yogurt plain nonfat": "Hill Country Fare Blended Nonfat Plain Greek Yogurt 32 oz",
+     "cottage cheese": "Hill Country Fare 4% Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Hill Country Fare Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "H-E-B Black Beans 15 oz can",
+     "peanut butter": "Hill Country Fare Creamy Peanut Butter 18 oz"
+    }
+   },
+   {
+    "month": "2026-11",
+    "cost": 10.62,
+    "items": {
+     "chicken breast": 0.6565,
+     "chicken thigh boneless": 1.083,
+     "ground beef 80/20": 2.3077,
+     "egg whole": 0.6623,
+     "milk whole": 0.7481,
+     "greek yogurt plain nonfat": 1.0638,
+     "cottage cheese": 1.1765,
+     "tuna canned light drained": 1.2,
+     "black beans canned": 1.1278,
+     "peanut butter": 0.5906
+    },
+    "products": {
+     "chicken breast": "Fresh Boneless Skinless Chicken Breasts Value Pack",
+     "chicken thigh boneless": "Hill Country Fare Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Hill Country Fare Ground Beef 80% Lean 1 lb",
+     "egg whole": "Hill Country Fare Grade A Large White Eggs 12 ct",
+     "milk whole": "Hill Country Fare Whole Milk 1 gal",
+     "greek yogurt plain nonfat": "Hill Country Fare Blended Nonfat Plain Greek Yogurt 32 oz",
+     "cottage cheese": "Hill Country Fare 4% Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Hill Country Fare Chunk Light Tuna in Water 5 oz can",
+     "black beans canned": "H-E-B Black Beans 15 oz can",
+     "peanut butter": "Hill Country Fare Creamy Peanut Butter 18 oz"
+    }
+   }
+  ],
+  "kroger-tx": [
+   {
+    "month": "2026-11",
+    "cost": 11.21,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.3077,
+     "egg whole": 0.7109,
+     "milk whole": 0.75,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 5 LB 5 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Large Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 11.21,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.3077,
+     "egg whole": 0.7109,
+     "milk whole": 0.75,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 5 LB 5 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "ralphs-ca": [
+   {
+    "month": "2026-11",
+    "cost": 13.92,
+    "items": {
+     "chicken breast": 1.4706,
+     "chicken thigh boneless": 1.3761,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.9868,
+     "milk whole": 1.1719,
+     "greek yogurt plain nonfat": 1.7143,
+     "cottage cheese": 1.5,
+     "tuna canned light drained": 1.2876,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.6818
+    },
+    "products": {
+     "chicken breast": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "Ralphs Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Smart Way Creamy Peanut Butter 16 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 13.92,
+    "items": {
+     "chicken breast": 1.4706,
+     "chicken thigh boneless": 1.3761,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.9868,
+     "milk whole": 1.1719,
+     "greek yogurt plain nonfat": 1.7143,
+     "cottage cheese": 1.5,
+     "tuna canned light drained": 1.2876,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.6818
+    },
+    "products": {
+     "chicken breast": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "Ralphs Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Smart Way Creamy Peanut Butter 16 oz"
+    }
+   }
+  ],
+  "kingsoopers-co": [
+   {
+    "month": "2026-11",
+    "cost": 11.6,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.7109,
+     "milk whole": 0.8671,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3453,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "King Soopers City Market Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 11.6,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.7109,
+     "milk whole": 0.8671,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3453,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "King Soopers City Market Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Bean Each 15.5oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "frys-az": [
+   {
+    "month": "2026-11",
+    "cost": 11.5,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2876,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.7109,
+     "milk whole": 0.5859,
+     "greek yogurt plain nonfat": 1.5228,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.2245,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Fry's Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Beans 15 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 11.5,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2876,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.7109,
+     "milk whole": 0.5859,
+     "greek yogurt plain nonfat": 1.5228,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.2245,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Fry's Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Beans 15 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "fredmeyer-or": [
+   {
+    "month": "2026-11",
+    "cost": 11.95,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.3393,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.75,
+     "milk whole": 1.0101,
+     "greek yogurt plain nonfat": 1.4563,
+     "cottage cheese": 1.3453,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Heritage Farm Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "Fred Meyer Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Large Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger No Salt Black Beans - 15.5oz can 15.5 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 11.95,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.3393,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.75,
+     "milk whole": 1.0101,
+     "greek yogurt plain nonfat": 1.4563,
+     "cottage cheese": 1.3453,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Heritage Farm Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+     "milk whole": "Fred Meyer Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger No Salt Black Beans - 15.5oz can 15.5 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "kroger-oh": [
+   {
+    "month": "2026-11",
+    "cost": 11.59,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.5424,
+     "egg whole": 0.8287,
+     "milk whole": 0.7732,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Large Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Beans 15.5 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 11.22,
+    "items": {
+     "chicken breast": 0.7614,
+     "chicken thigh boneless": 1.2346,
+     "ground beef 80/20": 2.1739,
+     "egg whole": 0.8287,
+     "milk whole": 0.7732,
+     "greek yogurt plain nonfat": 1.3953,
+     "cottage cheese": 1.3043,
+     "tuna canned light drained": 0.9677,
+     "black beans canned": 1.1858,
+     "peanut butter": 0.5941
+    },
+    "products": {
+     "chicken breast": "Heritage Farm Boneless Skinless Chicken Breasts",
+     "chicken thigh boneless": "Kroger Frozen Raw Boneless Skinless Chicken Thighs 3 lb",
+     "ground beef 80/20": "Kroger 80/20 Ground Beef Roll 3 LB 3 lb",
+     "egg whole": "Kroger Grade A Large White Eggs 12 ct",
+     "milk whole": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Kroger 4% Milkfat Small Curd Cottage Cheese 24 oz",
+     "tuna canned light drained": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+     "black beans canned": "Kroger Black Beans 15.5 oz",
+     "peanut butter": "Kroger Creamy Peanut Butter 40 oz"
+    }
+   }
+  ],
+  "harristeeter-nc": [
+   {
+    "month": "2026-11",
+    "cost": 16.15,
+    "items": {
+     "chicken breast": 1.4634,
+     "chicken thigh boneless": 3.0303,
+     "ground beef 80/20": 3.0928,
+     "egg whole": 0.6928,
+     "milk whole": 0.7732,
+     "greek yogurt plain nonfat": 1.6216,
+     "cottage cheese": 2.0979,
+     "tuna canned light drained": 1.2876,
+     "black beans canned": 1.5306,
+     "peanut butter": 0.5576
+    },
+    "products": {
+     "chicken breast": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack",
+     "chicken thigh boneless": "Smart Chicken Boneless Skinless Chicken Thighs",
+     "ground beef 80/20": "Harris Teeter Butchers Market 80/20 Ground Beef Chuck Value Pack",
+     "egg whole": "Harris Teeter Large White Eggs 6 ct / 12 oz",
+     "milk whole": "Harris Teeter Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Harris Teeter Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Daisy Pure and Natural 4% Cottage Cheese 24 oz",
+     "tuna canned light drained": "Chicken of the Sea Chunk Light Tuna In Water 5 oz",
+     "black beans canned": "Harris Teeter No Salt Added Black Beans 15.5 oz",
+     "peanut butter": "Harris Teeter Creamy Peanut Butter 64 oz"
+    }
+   },
+   {
+    "month": "2026-12",
+    "cost": 15.97,
+    "items": {
+     "chicken breast": 1.4634,
+     "chicken thigh boneless": 3.0303,
+     "ground beef 80/20": 3.0928,
+     "egg whole": 0.6928,
+     "milk whole": 0.7979,
+     "greek yogurt plain nonfat": 1.6216,
+     "cottage cheese": 2.0979,
+     "tuna canned light drained": 1.087,
+     "black beans canned": 1.5306,
+     "peanut butter": 0.5576
+    },
+    "products": {
+     "chicken breast": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack",
+     "chicken thigh boneless": "Farmer Focus Boneless Skinless Chicken Thighs 1 Each",
+     "ground beef 80/20": "Harris Teeter Butchers Market 80/20 Ground Beef Chuck Value Pack",
+     "egg whole": "Harris Teeter Large White Eggs 6 ct / 12 oz",
+     "milk whole": "Harris Teeter Vitamin D Whole Milk Gallon 1 gal",
+     "greek yogurt plain nonfat": "Harris Teeter Plain Nonfat Greek Yogurt Tub 32 oz",
+     "cottage cheese": "Daisy Pure and Natural 4% Cottage Cheese 24 oz",
+     "tuna canned light drained": "Harris Teeter Less Sodium Wild Caught Chunk Light Tuna in Water 5 oz 5 oz",
+     "black beans canned": "Harris Teeter No Salt Added Black Beans 15.5 oz",
+     "peanut butter": "Harris Teeter Creamy Peanut Butter 64 oz"
+    }
+   }
+  ]
+ }
+}

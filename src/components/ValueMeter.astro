@@ -44,6 +44,7 @@ const pct = (v: number) => Math.min(100, (v / max) * 100);
         Higher is better: you get more protein for your money.</p>
       <ul>{TIERS.map((x) => <li><span class:list={['tier', `tier-${x.key}`]}>{x.label}</span> {x.blurb}</li>)}</ul>
       <p>Why not just the price? A cheap meal can be low in protein, and a high-protein meal can cost a fortune. This one number shows both.</p>
+      <p>Check any product yourself with the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.</p>
     </details>
   </div>
 )}

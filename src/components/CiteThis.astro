@@ -1,0 +1,22 @@
+---
+// "Use this data" box: how to credit us, plus the CSV. Makes our numbers easy to quote (journalists, bloggers, AI answers).
+import { monthLabel } from '../lib/data';
+
+interface Props { title: string; path: string; month?: string | null }
+const { title, path, month } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const when = month ? monthLabel(month) : '';
+---
+<aside class="cite" id="use" aria-labelledby="use-h">
+  <h2 id="use-h">Use this data</h2>
+  <p>Free to quote and reuse, in articles, videos or your own research. Please credit <strong>Grams per Dollar</strong> with a link to this page.</p>
+  <p class="cite-line small"><span class="muted">Cite as:</span> Grams per Dollar{when && ` (${when})`}. “{title}.” <a href={url}>{url.replace('https://', '')}</a></p>
+  <p class="small"><a href="/data/protein-prices.csv" download>Download every price we track (CSV)</a> · <a href="/about">How we check prices</a></p>
+</aside>
+
+<style>
+  .cite { margin: 2.5rem 0; padding: 1.1rem 1.25rem; border: 1px dashed var(--rule); border-radius: var(--leaf-sm); max-width: 44rem; }
+  .cite h2 { font-size: var(--step-1); margin: 0 0 0.4rem; }
+  .cite p { margin: 0.35rem 0; }
+  .cite-line { word-break: break-word; }
+</style>

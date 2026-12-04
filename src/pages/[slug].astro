@@ -4,7 +4,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import RecipeList from '../components/RecipeList.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { formatDate } from '../lib/data';
+import { formatDate, rankStores, storeRank, monthLabel } from '../lib/data';
+import { ogCard, OG_SIZE } from '../lib/og';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -15,6 +16,11 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const canonical = new URL(`/${post.id}`, Astro.site).href;
+// Data-live articles (liveData: true) change whenever prices are refreshed: say so, and date them by the newest prices.
+const dataMonth = d.liveData ? (d.dataStores ?? rankStores()).flatMap((id) => storeRank(id).map((r) => r.checked)).sort().at(-1) : undefined;
+const dataDate = dataMonth ? new Date(`${dataMonth}-01T00:00:00Z`) : undefined;
+const modified = [d.updated ?? d.published, ...(dataDate ? [dataDate] : [])].sort((a, b) => b.getTime() - a.getTime())[0];
+const og = d.hero ? new URL(d.hero.src, Astro.site).href : ogCard(post.id, Astro.site!);
 
 const articleLd = {
   '@context': 'https://schema.org',
@@ -22,15 +28,15 @@ const articleLd = {
   headline: d.title,
   description: d.description,
   datePublished: d.published.toISOString(),
-  dateModified: (d.updated ?? d.published).toISOString(),
+  dateModified: modified.toISOString(),
   author: { '@type': d.author === 'Grams per Dollar' ? 'Organization' : 'Person', name: d.author },
   publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site?.href },
   mainEntityOfPage: canonical,
-  image: d.hero ? new URL(d.hero.src, Astro.site).href : new URL('/og-default.png', Astro.site).href,
+  image: og ?? new URL('/og-default.png', Astro.site).href,
 };
 ---
 <Base title={d.title} description={d.description} type="article"
-  image={d.hero ? new URL(d.hero.src, Astro.site).href : undefined} jsonLd={[articleLd]}>
+  image={og} imageSize={!d.hero && og ? OG_SIZE : undefined} jsonLd={[articleLd]}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Guides', url: '/guides' }, { name: d.title, url: `/${post.id}` }]} />
   <article>
     <header class="post-head">
@@ -38,6 +44,7 @@ const articleLd = {
       <p class="byline muted small">
         By {d.author}. Published <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time>
         {d.updated && <>, updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></>}.
+        {dataMonth && <> Prices updated monthly; newest prices {monthLabel(dataMonth)}.</>}
       </p>
     </header>
     {d.hero && (

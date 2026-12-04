@@ -10,14 +10,16 @@ interface Props {
   description: string;  // the grey snippet under the title — keep under ~155 characters
   type?: 'website' | 'article';
   image?: string;       // absolute URL for social previews
+  imageSize?: [number, number]; // its width and height, when known (our data cards in /og are 1200x675)
   jsonLd?: object[];
   noindex?: boolean;    // private pages: keep out of Google
+  noindexFollow?: boolean; // public but thin for now: not in Google's index, links still followed
   fullTitle?: boolean;  // true = use `title` as-is (no " | Grams per Dollar")
   canonical?: string;   // path of the preferred page, when this one duplicates another
 }
-const { title, description, type = 'website', image, jsonLd = [], noindex = false, fullTitle: asIs = false, canonical: canonicalPath } = Astro.props;
+const { title, description, type = 'website', image, imageSize, jsonLd = [], noindex = false, noindexFollow = false, fullTitle: asIs = false, canonical: canonicalPath } = Astro.props;
 // One clean address per page: /about (never /about.html), / for the homepage.
-const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/\/$/, '') || '/'; // only a whole 'index' file name, not '-index'
 const canonical = new URL(canonicalPath ?? cleanPath, Astro.site);
 const siteName = 'Grams per Dollar';
 // Google cuts titles around 60 characters: keep the brand suffix only when it fits.
@@ -25,9 +27,9 @@ const fullTitle = asIs || title === siteName || title.length + siteName.length +
 const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
 const nav = [
   { href: '/recipes', label: 'Recipes', short: 'Recipes', on: cleanPath.startsWith('/recipes') },
-  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Cheapest', on: cleanPath.startsWith('/cheapest-protein') },
+  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Cheapest', on: /^\/(cheapest-protein|protein-price-index|protein-per-dollar-calculator)/.test(cleanPath) },
   { href: '/planner', label: 'Meal planner', short: 'Planner', on: cleanPath === '/planner' },
-  { href: '/guides', label: 'Guides', short: 'Guides', on: cleanPath === '/guides' || (type === 'article' && !/^\/(recipes|cheapest-protein)/.test(cleanPath)) },
+  { href: '/guides', label: 'Guides', short: 'Guides', on: cleanPath === '/guides' || (type === 'article' && !/^\/(recipes|cheapest-protein|protein-price-index)/.test(cleanPath)) },
 ];
 const path = cleanPath;
 ---
@@ -38,7 +40,7 @@ const path = cleanPath;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="max-image-preview:large" /></>}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : noindexFollow ? <meta name="robots" content="noindex, follow" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="max-image-preview:large" /></>}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -53,6 +55,7 @@ const path = cleanPath;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     {!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    {image && imageSize && <><meta property="og:image:width" content={String(imageSize[0])} /><meta property="og:image:height" content={String(imageSize[1])} /></>}
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd.map((d: any) => <script type="application/ld+json" data-recipe-ld={d['@type'] === 'Recipe' ? '' : undefined} set:html={JSON.stringify(d)} />)}
@@ -94,6 +97,8 @@ const path = cleanPath;
           <ul>
             <li><a href="/recipes">All recipes</a></li>
             <li><a href="/cheapest-protein">Cheapest protein by store</a></li>
+            <li><a href="/protein-price-index">Protein Price Index (monthly)</a></li>
+            <li><a href="/protein-per-dollar-calculator">Protein per dollar calculator</a></li>
             <li><a href="/planner">Weekly meal planner</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/about">About us and how we check prices</a></li>

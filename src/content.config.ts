@@ -20,6 +20,8 @@ const posts = defineCollection({
       recipes: z.array(z.string()).default([]), // recipe slugs this post features (links them both ways)
       listRecipesAtEnd: z.boolean().default(true), // set false if the post places <RecipeList> itself (.mdx)
       draft: z.boolean().default(false),
+      liveData: z.boolean().default(false), // numbers come live from the price data (.mdx): dated by the newest prices
+      dataStores: z.array(z.string()).optional(), // with liveData: only these stores' prices date the article
     }),
 });
 

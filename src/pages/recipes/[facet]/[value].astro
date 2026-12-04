@@ -6,7 +6,8 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import RecipeList from '../../../components/RecipeList.astro';
 import CategoryLinks from '../../../components/CategoryLinks.astro';
 import { publishedCategories, duplicatesAll, type Category } from '../../../lib/taxonomy';
-import { storeStats, homeStore, storeShort, storeInfo, usd } from '../../../lib/data';
+import { storeStats, homeStore, storeShort, storeInfo, usd, allRecipes } from '../../../lib/data';
+import { STORE_LISTS_INDEXED_FROM } from '../../../lib/taxonomy';
 
 export function getStaticPaths() {
   return publishedCategories().map((c) => {
@@ -36,7 +37,8 @@ const intro = `${recipes.length} recipes, ${Math.min(...prot)} to ${Math.max(...
 const description = `${recipes.length} ${c.description.charAt(0).toLowerCase() + c.description.slice(1).replace(/\.$/, '')}, from ${usd(Math.min(...costs))} a serving.`.slice(0, 158);
 const siblings = publishedCategories().filter((x) => x.facet === c.facet && x.url !== c.url);
 ---
-<Base title={c.title} description={description} jsonLd={[itemList]} canonical={duplicatesAll(c) ? '/recipes' : undefined}>
+<Base title={c.title} description={description} jsonLd={[itemList]} canonical={duplicatesAll(c) ? '/recipes' : undefined}
+  noindexFollow={c.facet === 'store' && allRecipes().length < STORE_LISTS_INDEXED_FROM}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Recipes', url: '/recipes' }, { name: c.title, url: c.url }]} />
   <h1 class="page-title">{c.title}</h1>
   <p class="lede">{c.description} {intro} Listed best value first.</p>

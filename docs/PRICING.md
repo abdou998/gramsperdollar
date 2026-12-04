@@ -12,7 +12,7 @@ Start a **fresh chat** for each store and point it at this file. Long chats re-r
    - Never fetch pages in the background or loop fast: that trips bot checks. If a check appears, stop and ask the user to clear it.
 4. Fill the TSV (item, product, pack_g, price, url, unranked) and run
    `python3 tools/add_prices.py <id> data/todo/<id>.tsv` → it fills store/month and flags odd prices per kg.
-5. `python3 tools/mealmath.py && npx astro build`, check `/cheapest-protein`, commit.
+5. `python3 tools/mealmath.py && python3 tools/protein_index.py && python3 tools/make_og.py && npx astro build`, check `/cheapest-protein` and `/protein-price-index`, commit.
 
 ## Picking rules (same at every store)
 - Regular price, not sale price (note the sale in the product name).

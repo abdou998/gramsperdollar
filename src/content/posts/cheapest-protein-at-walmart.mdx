@@ -4,8 +4,11 @@ description: "Which Walmart foods give the most protein per dollar? 21 Great Val
 published: 2026-12-02
 recipes: []
 listRecipesAtEnd: false
+liveData: true
+dataStores: [walmart-tx, walmart-ca]
 ---
 import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
 import { storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, allRecipes, storeStats, rankStores } from '../../lib/data';
 
 export const W = 'walmart-tx';
@@ -16,7 +19,7 @@ export const tx = byItem(W);
 export const ca = byItem(C);
 export const g = (item) => tx.get(item);
 export const f1 = (x) => x.toFixed(1);
-export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
 export const months = [...new Set(rows.map((r) => r.checked))].sort().map(monthLabel);
 export const top = rows.slice(0, 3);
 export const lean = rows.filter((r) => leanness(r.protein_share).key === 'lean');
@@ -131,3 +134,4 @@ These recipes are costed at the same Walmart, best protein per dollar first:
   or the product label.
 - Prices change, and your store may differ a little. We recheck regularly and date every number.
 
+<CiteThis title="Cheapest Protein at Walmart: 21 Foods Ranked by Protein per $1" path="/cheapest-protein-at-walmart" />

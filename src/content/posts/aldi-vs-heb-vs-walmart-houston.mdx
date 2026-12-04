@@ -1,13 +1,15 @@
 ---
 title: "Aldi vs H-E-B vs Walmart: Cheapest Protein in Houston"
-description: "We priced 21 protein staples at an Aldi, an H-E-B and a Walmart in Houston. Aldi wins most foods, H-E-B wins the full meal plan. Real prices, Oct 2026."
+description: "We priced the same protein staples at an Aldi, an H-E-B and a Walmart in Houston. Aldi wins most foods, H-E-B wins the full meal plan. Real shelf prices."
 published: 2026-10-19
 recipes: ["chicken-lentil-rice-pot", "protein-pancake", "lemon-rosemary-chicken-veg", "banana-oat-greek-yogurt-protein-bowl", "shrimp-and-rice-bowl"]
 listRecipesAtEnd: false
+liveData: true
+dataStores: [aldi-tx, heb-tx, walmart-tx]
 ---
 import StoreCompare from '../../components/StoreCompare.astro';
 import RecipeStoreCosts from '../../components/RecipeStoreCosts.astro';
-import { getPlan, storeRank, storeInfo, rankUrl, compareTally, usd } from '../../lib/data';
+import { getPlan, storeRank, storeInfo, rankUrl, compareTally, usd, monthLabel } from '../../lib/data';
 
 export const T = ['aldi-tx', 'heb-tx', 'walmart-tx'];
 export const t = compareTally(T);
@@ -18,27 +20,31 @@ export const plan = getPlan('meal-prep-for-one');
 export const heb = plan.stores['heb-tx'];
 export const wmt = plan.stores['walmart-tx'];
 export const pct = (a, b) => Math.round((a / b - 1) * 100);
+export const low = (n) => n.replace(/\s*\((?!dry\)|canned\)|frozen\))[^)]*\)/gi, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
+export const won = (id) => t.rows.filter((r) => r.winner === id).map((r) => low(r.name));
+export const list = (a, max = 8) => (a.length <= max ? (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`) : `${a.slice(0, max).join(', ')} and more`);
+export const yms = [...new Set(T.flatMap((id) => storeRank(id).map((r) => r.checked)))].sort();
+export const span = yms.length === 1 ? monthLabel(yms[0]) : `${monthLabel(yms[0]).split(' ')[0]} to ${monthLabel(yms.at(-1))}`;
 
 If you shop in Houston and want the most protein for your money, the short version is:
 **Aldi is cheapest food by food, H-E-B is cheapest for a whole week of meals, and Walmart
 rarely wins either.**
 
 We priced the same {t.rows.length} protein staples at one Aldi, one H-E-B and one Walmart
-in Houston in October 2026, then worked out how many grams of protein each dollar buys.
+in Houston (prices checked {span}), then worked out how many grams of protein each dollar buys.
 Here's what came out.
 
 ## The short answer
 
 - **Aldi** gives the most protein per dollar on **{wins('aldi-tx')} of {t.rows.length} foods**:
-  chicken breast, tofu, dry and canned beans, peanut butter, oats, Greek yogurt, ground turkey
-  and more.
-- **H-E-B** wins **{wins('heb-tx')}**: red lentils, whey protein and frozen shrimp. More usefully,
+  {list(won('aldi-tx'))}.
+- **H-E-B** wins **{wins('heb-tx')}**{wins('heb-tx') > 0 && <>: {list(won('heb-tx'))}</>}. More usefully,
   it's the only one of the three where you can buy our whole 4-day meal plan in one trip at the
   lowest cost: **{usd(heb.cost_per_day)} a day**.
-- **Walmart** wins **{wins('walmart-tx')}** (canned chicken, by a tenth of a gram), with
-  {t.ties} tie. Its 4-day plan costs {usd(wmt.cost_per_day)} a day, about
+- **Walmart** wins **{wins('walmart-tx')}**{wins('walmart-tx') > 0 && <> ({list(won('walmart-tx'))})</>}, with
+  {t.ties === 0 ? 'no ties' : `${t.ties} ${t.ties === 1 ? 'tie' : 'ties'}`}. Its 4-day plan costs {usd(wmt.cost_per_day)} a day, about
   {pct(wmt.cost_per_day, heb.cost_per_day)}% more than H-E-B.
-- **Willing to make two stops?** Aldi for the staples, H-E-B for lentils and protein powder.
+- **Willing to make two stops?** Aldi for the staples{wins('heb-tx') > 0 && <>, H-E-B for {list(won('heb-tx'))}</>}{wins('walmart-tx') > 0 && <> (and Walmart for {list(won('walmart-tx'))})</>}.
 
 ## The three stores
 
@@ -113,9 +119,7 @@ About {plan.per_day.protein_g} g of protein a day. Here's what it costs in Houst
 The checkout total is higher than the "used" amount because you buy whole packs: most of the
 whey tub, rice, milk and chicken carry over to next week.
 
-H-E-B wins here because its lentils, whey and chicken are all cheap, and those three make up
-most of the plan's cost. Aldi would likely be cheaper still if it sold red lentils; you could
-buy those at H-E-B and the rest at Aldi.
+H-E-B comes out cheapest for the whole plan in one trip. Aldi can't do the full list because it doesn't sell dry red lentils; you could buy those at H-E-B and the rest at Aldi.
 
 ## Recipe by recipe
 
@@ -144,7 +148,7 @@ other states.
 
 ## How we checked the prices
 
-- One store per chain, all in Houston, checked October 2026.
+- One store per chain, all in Houston, checked {span}.
 - Regular prices only. Where a store had a sale running, we used the normal price.
 - Each store's own everyday brand. Where there are two, the cheaper one per unit. Where a store
   has no store brand, a name brand.

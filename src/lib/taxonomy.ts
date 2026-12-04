@@ -11,6 +11,10 @@ import { storeInfo, slugify, storeSlug } from './stores';
 import { mainProtein, isVegetarian } from './kinds';
 
 export const MIN_RECIPES = 3;
+// "Recipes at <store>" pages list the same recipes as each other with different prices. Until there are enough recipes
+// for them to differ in a useful way, they stay out of Google's index (noindex, follow) and out of the sitemap.
+// Keep in step with astro.config.mjs.
+export const STORE_LISTS_INDEXED_FROM = 25;
 
 type Value = { value: string; label: string; title: string; description: string; store?: string; icon?: string };
 type Facet = {

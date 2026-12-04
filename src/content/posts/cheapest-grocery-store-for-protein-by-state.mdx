@@ -4,8 +4,10 @@ description: "Which grocery store gives the most protein per dollar in each stat
 published: 2026-12-04
 recipes: []
 listRecipesAtEnd: false
+liveData: true
 ---
 import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
 import { states, storeRank, storeInfo, rankUrl, stateUrl, statePages, compareTally, storeIndex, bestFoods, bestRecipes, leanness, usd, monthLabel } from '../../lib/data';
 
 export const ranked = (id) => storeRank(id).length >= 10;
@@ -132,3 +134,5 @@ The best-value recipes across all these stores, each shown at the store where it
 - **Protein per dollar** = protein in the pack ÷ the pack price. Protein from USDA FoodData Central or the label.
 - **More states are coming.** When we add a second store in a state, it gets a full head-to-head comparison.
   <a href="/about">More on our method</a>.
+
+<CiteThis title="Cheapest Grocery Store for Protein, State by State" path="/cheapest-grocery-store-for-protein-by-state" />
