@@ -65,6 +65,10 @@ const path = cleanPath;
           <span class="logo-mark" aria-hidden="true">g/$</span>
           <span class="logo-word">Grams per Dollar</span>
         </a>
+        <a class="mylink" href="/my" aria-current={path === '/my' ? 'page' : undefined}>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" /></svg>
+          My recipes<span class="mycount" data-my-count hidden></span>
+        </a>
         <nav aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}><span class="long">{n.label}</span><span class="short" aria-hidden="true">{n.short}</span></a>)}
         </nav>
@@ -118,6 +122,17 @@ const path = cleanPath;
       });
       window.addEventListener('gpd-plan', renderWeek);
       renderWeek();
+
+      // Saved-recipe count next to "My recipes".
+      const myCount = document.querySelector<HTMLElement>('[data-my-count]');
+      function renderMy() {
+        let n = 0;
+        try { n = Object.keys(JSON.parse(localStorage.getItem('gpd-saved') || '{}')).length; } catch {}
+        if (myCount) { myCount.hidden = n === 0; myCount.textContent = String(n); }
+      }
+      window.addEventListener('gpd-mybox', renderMy);
+      window.addEventListener('pageshow', renderMy);
+      renderMy();
     </script>
   </body>
 </html>
@@ -126,6 +141,13 @@ const path = cleanPath;
   .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--tag); color: var(--tag-ink); padding: 0.5rem 0.75rem; z-index: 10; }
   .skip:focus { left: 0.5rem; }
   header.site { background: var(--paper); }
+  .logo { order: 1; }
+  nav[aria-label='Main'] { order: 2; }
+  .mylink { order: 3; display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--display); font-weight: 650; font-size: var(--step--1);
+    color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.8rem; }
+  .mylink svg { fill: none; stroke: currentColor; stroke-width: 2; }
+  .mylink:hover, .mylink[aria-current='page'] { background: var(--ink); color: var(--paper); }
+  .mycount { margin-left: 0.15rem; min-width: 1.25rem; padding: 0 0.3rem; border-radius: 999px; background: var(--tag); color: var(--ink); font-size: 0.75rem; text-align: center; line-height: 1.25rem; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1.1rem; }
   .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
   .logo-mark {
@@ -158,7 +180,9 @@ const path = cleanPath;
   .foot a { color: var(--ink); }
   nav[aria-label='Main'] .short { display: none; }
   @media (max-width: 40rem) {
-    .bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-block: 0.8rem; }
+    .bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block: 0.8rem; }
+    .mylink { order: 2; margin-left: auto; padding: 0.3rem 0.65rem; }
+    nav[aria-label='Main'] { order: 3; flex-basis: 100%; }
     nav[aria-label='Main'] .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     nav[aria-label='Main'] .short { display: inline; }
     nav[aria-label='Main'] a { padding: 0.4rem 0.7rem; }

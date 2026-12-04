@@ -1,0 +1,39 @@
+---
+// Bookmark a recipe to "My recipes" (saved on this device). `compact` = icon only, for recipe cards.
+interface Props { slug: string; name: string; compact?: boolean }
+const { slug, name, compact = false } = Astro.props;
+---
+<button type="button" class:list={['save', { compact }]} data-save={slug} aria-pressed="false" aria-label={`Save ${name} to My recipes`}>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" /></svg>
+  {!compact && <span class="save-label">Save</span>}
+</button>
+
+<script>
+  import { isSaved, toggleSave } from '../lib/mybox';
+  const paint = () => document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((b) => {
+    const on = isSaved(b.dataset.save!);
+    b.setAttribute('aria-pressed', String(on));
+    const l = b.querySelector('.save-label');
+    if (l) l.textContent = on ? 'Saved' : 'Save';
+  });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-save]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    toggleSave(b.dataset.save!);
+  });
+  window.addEventListener('gpd-mybox', paint);
+  window.addEventListener('pageshow', paint);
+  paint();
+</script>
+
+<style>
+  .save { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.45rem 0.9rem; }
+  .save svg { fill: none; stroke: currentColor; stroke-width: 2; }
+  .save[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .save[aria-pressed='true'] svg { fill: currentColor; }
+  .save:hover { border-color: var(--basil); }
+  .save.compact { padding: 0.4rem; border-width: 0; background: rgb(255 255 255 / 0.92); box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+  .save.compact[aria-pressed='true'] { background: var(--ink); }
+</style>

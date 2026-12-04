@@ -8,6 +8,8 @@ import StoreCosts from './StoreCosts.astro';
 import { recipeSchema } from '../lib/recipeSchema';
 import { getRecipe, storeStats, homeStore, storeShort, usd, num, allRecipes } from '../lib/data';
 import RecipeList from './RecipeList.astro';
+import SaveButton from './SaveButton.astro';
+import ValueMeter from './ValueMeter.astro';
 
 interface Props { slug: string; headingLevel?: 1 | 2 | 3 }
 const { slug, headingLevel = 2 } = Astro.props;
@@ -50,8 +52,10 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
     <div><dt>Makes</dt><dd>{r.servings} serving{r.servings > 1 ? 's' : ''}</dd></div>
     {total > 0 && <div><dt>Time</dt><dd>{total} min</dd></div>}
   </dl>
+  {isPage && s && home && <ValueMeter r={r} store={home} />}
   {s && (
     <p class="add">
+      {isPage && <SaveButton slug={r.slug} name={r.name} />}
       <button type="button" class="btn add-btn" data-add-slug={r.slug} data-add-n={r.servings}>Add to my week</button>
       <span class="add-status small" aria-live="polite"></span>
     </p>
@@ -69,23 +73,44 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
 
   <div class="cols">
     <div>
-      <Sub>Ingredients</Sub>
+      <div class="ing-head">
+        <Sub>Ingredients</Sub>
+        {isPage && <button type="button" class="wake" data-wake hidden aria-pressed="false">Keep screen on</button>}
+      </div>
       <ul class="ingredients">
         {r.ingredients.map((i) => (
-          <li><span class="amt">{i.amount}</span> {i.label}</li>
+          isPage
+            ? <li><label><input type="checkbox" class="tick" /> <span><span class="amt">{i.amount}</span> {i.label}</span></label></li>
+            : <li><span class="amt">{i.amount}</span> {i.label}</li>
         ))}
       </ul>
+      {isPage && <p class="small muted cook-hint">Tick things off as you go. Tap a step when it's done.</p>}
     </div>
     <div>
       <Sub>Method</Sub>
       <ol class="steps">
-        {(r.steps ?? []).map((step, i) => <li id={`step-${i + 1}`}>{step}</li>)}
+        {(r.steps ?? []).map((step, i) => <li id={`step-${i + 1}`} data-step>{step}</li>)}
       </ol>
     </div>
   </div>
 
   {r.storage && (<><Sub>Storing it</Sub><p>{r.storage}</p></>)}
   {r.tip && (<><Sub>Make it cheaper</Sub><p>{r.tip}</p></>)}
+
+  {isPage && (
+    <section class="kitchen" data-kitchen={r.slug} aria-labelledby={`${r.slug}-notes`}>
+      <Sub id={`${r.slug}-notes`}>Your kitchen notes</Sub>
+      <p class="small muted">Private: saved on this device only, nobody else sees them. Find them again in <a href="/my">My recipes</a>.</p>
+      <p class="cooked-row">
+        <button type="button" class="btn-ghost" data-cooked>I cooked this</button>
+        <span class="small" data-cooked-sum aria-live="polite"></span>
+        <button type="button" class="linkish small" data-cooked-undo hidden>undo</button>
+      </p>
+      <label class="small muted" for={`${r.slug}-note`}>Notes for next time</label>
+      <textarea id={`${r.slug}-note`} data-note rows="3" placeholder="e.g. used thighs instead of breast, needed 5 more minutes, double the garlic"></textarea>
+      <p class="small muted" data-note-status aria-live="polite"></p>
+    </section>
+  )}
 
   {next.length > 0 && (
     <section class="next" aria-labelledby={`${r.slug}-next`}>
@@ -110,6 +135,59 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
 
   {schema && <script type="application/ld+json" data-recipe-ld set:html={JSON.stringify(schema)} />}
 </section>
+
+<script>
+  import { addRecent, notes, setNote, cooked, addCooked, undoCooked } from '../lib/mybox';
+  document.querySelectorAll<HTMLElement>('.recipe.page').forEach((sec) => {
+    const slug = sec.id;
+    addRecent(slug);
+
+    // Tick-off ingredients and steps (just for this cook; not saved).
+    sec.querySelectorAll<HTMLInputElement>('.tick').forEach((c) => c.addEventListener('change', () => c.closest('li')!.classList.toggle('got', c.checked)));
+    sec.querySelectorAll<HTMLElement>('[data-step]').forEach((li) => {
+      li.tabIndex = 0;
+      const flip = () => li.classList.toggle('done');
+      li.addEventListener('click', flip);
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+
+    // Keep the screen on while cooking (Screen Wake Lock API, where the browser supports it).
+    const wake = sec.querySelector<HTMLButtonElement>('[data-wake]');
+    if (wake && 'wakeLock' in navigator) {
+      let lock: any = null; let want = false;
+      const set = async (on: boolean) => {
+        want = on;
+        try { if (on) { lock = await (navigator as any).wakeLock.request('screen'); } else { await lock?.release(); lock = null; } } catch { want = false; }
+        wake.setAttribute('aria-pressed', String(want)); wake.textContent = want ? 'Screen stays on ✓' : 'Keep screen on';
+      };
+      wake.hidden = false;
+      wake.addEventListener('click', () => set(!want));
+      document.addEventListener('visibilitychange', () => { if (want && document.visibilityState === 'visible') set(true); });
+    }
+
+    // Private notes and "I cooked this".
+    const k = sec.querySelector<HTMLElement>('[data-kitchen]');
+    if (!k) return;
+    const sum = k.querySelector<HTMLElement>('[data-cooked-sum]')!;
+    const undo = k.querySelector<HTMLButtonElement>('[data-cooked-undo]')!;
+    const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const showCooked = (list: string[]) => {
+      sum.textContent = list.length ? `Cooked ${list.length === 1 ? 'once' : `${list.length} times`}, last on ${fmt(list[list.length - 1])}` : '';
+      undo.hidden = !list.length;
+    };
+    showCooked(cooked()[slug] ?? []);
+    k.querySelector('[data-cooked]')!.addEventListener('click', () => showCooked(addCooked(slug)));
+    undo.addEventListener('click', () => showCooked(undoCooked(slug)));
+    const ta = k.querySelector<HTMLTextAreaElement>('[data-note]')!;
+    const st = k.querySelector<HTMLElement>('[data-note-status]')!;
+    ta.value = notes()[slug] ?? '';
+    let t: number | undefined;
+    ta.addEventListener('input', () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => { setNote(slug, ta.value); st.textContent = ta.value.trim() ? 'Saved on this device.' : ''; }, 400);
+    });
+  });
+</script>
 
 <script>
   // Reader ratings: hidden until the ratings service is switched on; one vote per visitor (can be changed).
@@ -208,6 +286,22 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
   .cols :is(h2, h3) { margin-top: 0.5rem; font-size: var(--step-1); }
   .recipe > :is(h2, h3) { font-size: var(--step-1); }
   .ingredients { list-style: none; padding: 0; }
+  .ing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+  .wake { font: inherit; font-size: var(--step--1); font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; color: var(--ink); }
+  .wake[aria-pressed='true'] { background: var(--basil); border-color: var(--basil); color: var(--paper); }
+  .ingredients label { display: flex; gap: 0.55rem; align-items: baseline; cursor: pointer; }
+  .tick { width: 1.05rem; height: 1.05rem; accent-color: var(--basil); flex: none; transform: translateY(0.12rem); }
+  .ingredients li.got > label > span { text-decoration: line-through; color: var(--muted); }
+  .cook-hint { margin-top: 0.4rem; }
+  .steps li[data-step] { cursor: pointer; border-radius: 6px; transition: opacity 0.15s; }
+  .steps li.done { opacity: 0.45; text-decoration: line-through; }
+  .kitchen { margin-top: 2rem; padding: 1.1rem 1.25rem; border: 1px dashed var(--rule); border-radius: var(--leaf-sm); max-width: 40rem; }
+  .kitchen :is(h2, h3) { margin-top: 0; font-size: var(--step-1); }
+  .kitchen textarea { width: 100%; font: inherit; padding: 0.6rem 0.7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); margin-top: 0.3rem; resize: vertical; }
+  .cooked-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+  .btn-ghost { font: inherit; font-weight: 600; background: var(--paper); border: 1.5px solid var(--basil); color: var(--basil); border-radius: 999px; padding: 0.4rem 0.95rem; cursor: pointer; }
+  .btn-ghost:hover { background: var(--surface); }
+  .linkish { background: none; border: 0; padding: 0; color: var(--basil); text-decoration: underline; cursor: pointer; font: inherit; }
   .ingredients li { padding: 0.3rem 0; border-bottom: 1px dotted var(--rule); margin: 0; }
   .amt { font-family: var(--display); font-weight: 650; }
   .steps { padding-left: 1.3rem; }

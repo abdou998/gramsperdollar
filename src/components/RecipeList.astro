@@ -3,7 +3,9 @@
 // Each row: photo with the shelf tag pinned to it (like a price label on produce), then name and facts.
 import { Image } from 'astro:assets';
 import ShelfTag from './ShelfTag.astro';
+import SaveButton from './SaveButton.astro';
 import { getRecipe, storeStats, homeStore, storeShort, usd, num, type Recipe } from '../lib/data';
+import { tier } from '../lib/value';
 import { recipeImage } from '../lib/images';
 import { photoFor, type Unpriced } from '../lib/unpriced';
 
@@ -22,15 +24,19 @@ const H = `h${headingLevel}`;
     const my = store ? undefined : JSON.stringify(Object.fromEntries(Object.entries(r.stores as Record<string, any>)
       .map(([id, x]) => [id, [usd(x.cost_per_serving), x.protein_g_per_dollar, storeShort(id)]])));
     return (
-      <li data-my={my}>
-        <a class="thumb" href={`/recipes/${r.slug}`} tabindex="-1" aria-hidden="true">
-          {img ? <Image src={img} alt={r.image_alt ?? `${r.name}, ${r.protein_g_per_serving} g protein a serving`} widths={[240, 400]} sizes="9rem" /> : <span class="no-photo"></span>}
-          <span class="pin"><ShelfTag value={s?.protein_g_per_dollar} size="sm" /></span>
-        </a>
+      <li data-my={my} data-slug={r.slug}>
+        <div class="thumbwrap">
+          <a class="thumb" href={`/recipes/${r.slug}`} tabindex="-1" aria-hidden="true">
+            {img ? <Image src={img} alt={r.image_alt ?? `${r.name}, ${r.protein_g_per_serving} g protein a serving`} widths={[240, 400]} sizes="9rem" /> : <span class="no-photo"></span>}
+            <span class="pin"><ShelfTag value={s?.protein_g_per_dollar} size="sm" /></span>
+          </a>
+          <SaveButton slug={r.slug} name={r.name} compact />
+        </div>
         <div class="body">
           <H class="name"><a href={`/recipes/${r.slug}`}>{r.name}</a></H>
           {r.description && <p class="desc">{r.description}</p>}
           <p class="facts muted">
+            {s && <span class={`tier tier-${tier(s.protein_g_per_dollar).key}`} data-my-tier>{tier(s.protein_g_per_dollar).label}</span>}
             <span>{r.protein_g_per_serving} g protein</span>
             {s && home && <span data-my-line>{usd(s.cost_per_serving)} a serving at {storeShort(home)}</span>}
             <span>{num(r.kcal_per_serving)} kcal</span>
@@ -64,6 +70,7 @@ const H = `h${headingLevel}`;
 </ul>
 
 <script>
+  import { tier } from '../lib/mybox';
   function applyMyStore(id: string | null) {
     if (!id) return;
     document.querySelectorAll<HTMLElement>('.recipe-list li[data-my]').forEach((li) => {
@@ -73,6 +80,8 @@ const H = `h${headingLevel}`;
       if (line) line.textContent = `${m[0]} a serving at ${m[2]}`;
       const tag = li.querySelector<HTMLElement>('.tag');
       if (tag) { tag.querySelector('.tag-number')!.textContent = String(m[1]); tag.setAttribute('aria-label', `${m[1]} grams of protein per dollar`); }
+      const tw = li.querySelector<HTMLElement>('[data-my-tier]');
+      if (tw) { const t = tier(m[1]); tw.textContent = t.label; tw.className = `tier tier-${t.key}`; }
     });
   }
   try { applyMyStore(localStorage.getItem('gpd-store')); } catch {}
@@ -82,6 +91,8 @@ const H = `h${headingLevel}`;
 <style>
   .recipe-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; max-width: var(--wide); display: grid; gap: 1.75rem; }
   .recipe-list li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: start; margin: 0; }
+  .thumbwrap { position: relative; }
+  .thumbwrap :global(.save) { position: absolute; top: 0.4rem; right: 0.4rem; z-index: 1; }
   .thumb { position: relative; display: block; aspect-ratio: 1; }
   .thumb :global(img), .no-photo { width: 100%; height: 100%; object-fit: cover; border-radius: var(--leaf); display: block; background: var(--surface); }
   .pin { position: absolute; left: -0.4rem; bottom: -0.6rem; }
@@ -94,6 +105,6 @@ const H = `h${headingLevel}`;
   .name a { color: var(--ink); text-decoration: none; }
   .name a:hover { color: var(--basil); text-decoration: underline; }
   .desc { margin: 0.35rem 0 0.3rem; max-width: var(--measure); }
-  .facts { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; margin: 0; font-size: var(--step--1); }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.1rem; margin: 0; font-size: var(--step--1); }
   @media (max-width: 30rem) { .recipe-list li { grid-template-columns: 6.5rem 1fr; gap: 1rem; } .desc { display: none; } .pin { transform: scale(0.8); transform-origin: bottom left; } }
 </style>

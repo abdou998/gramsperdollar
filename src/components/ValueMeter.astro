@@ -1,0 +1,90 @@
+---
+// Makes the yellow number readable at a glance: a word (Top value / Good value / Pricier protein), a meter,
+// how it compares with our other recipes at the same store, and what 30 g of protein costs.
+// Follows the reader's store (gpd-store) like the rest of the recipe page.
+import { allRecipes, storeStats, storeShort, usd, type Recipe } from '../lib/data';
+import { tier, TIERS } from '../lib/value';
+
+interface Props { r: Recipe; store: string }
+const { r, store } = Astro.props;
+const others = allRecipes().filter((x) => x.slug !== r.slug);
+const all = allRecipes().flatMap((x) => Object.values(x.stores as Record<string, any>).map((s) => s.protein_g_per_dollar ?? 0));
+const max = Math.ceil(Math.max(30, ...all) / 5) * 5;
+const per = Object.fromEntries(Object.entries(r.stores as Record<string, any>).map(([id, s]) => {
+  const vals = others.map((x) => storeStats(x, id)?.protein_g_per_dollar).filter((v): v is number => v != null);
+  return [id, { v: s.protein_g_per_dollar, l: storeShort(id), b: vals.filter((v) => v < s.protein_g_per_dollar).length, n: vals.length }];
+}));
+const m = per[store];
+const t = m ? tier(m.v) : null;
+const pct = (v: number) => Math.min(100, (v / max) * 100);
+---
+{m && t && (
+  <div class="value" data-value>
+    <script type="application/json" data-v-stores set:html={JSON.stringify({ max, per })} />
+    <p class="value-top">
+      <span class:list={['tier', `tier-${t.key}`]} data-v-tier>{t.label}</span>
+      <span><strong data-v-num>{m.v}</strong> g of protein for every $1</span>
+    </p>
+    <div class="meter" aria-hidden="true">
+      <span class="zone z-pricier" style={`width:${pct(15)}%`}></span>
+      <span class="zone z-good" style={`left:${pct(15)}%;width:${pct(25) - pct(15)}%`}></span>
+      <span class="zone z-top" style={`left:${pct(25)}%;width:${100 - pct(25)}%`}></span>
+      <span class="marker" data-v-marker style={`left:${pct(m.v)}%`}></span>
+    </div>
+    <div class="scale small muted" aria-hidden="true">
+      <span style="left:0">0</span><span style={`left:${pct(15)}%`}>15</span><span style={`left:${pct(25)}%`}>25</span><span style="right:0">{max} g per $1</span>
+    </div>
+    <p class="small value-facts">
+      <span data-v-rank>{m.n > 0 ? `Better value than ${m.b} of our ${m.n} other recipes at ${m.l}` : ''}</span>
+      <span data-v-30>30 g of protein costs {usd(30 / m.v)} here</span>
+    </p>
+    <details class="small">
+      <summary>What does "g protein per $1" mean?</summary>
+      <p>It's the protein in one serving divided by what that serving costs. If a $2 bowl has 40 g of protein, that's 20 g for every $1.
+        Higher is better: you get more protein for your money.</p>
+      <ul>{TIERS.map((x) => <li><span class:list={['tier', `tier-${x.key}`]}>{x.label}</span> {x.blurb}</li>)}</ul>
+      <p>Why not just the price? A cheap meal can be low in protein, and a high-protein meal can cost a fortune. This one number shows both.</p>
+    </details>
+  </div>
+)}
+
+<script>
+  import { tier } from '../lib/mybox';
+  const usd = (x: number) => `$${x.toFixed(2)}`;
+  function apply(id: string | null) {
+    if (!id) return;
+    document.querySelectorAll<HTMLElement>('[data-value]').forEach((box) => {
+      const { max, per } = JSON.parse(box.querySelector('[data-v-stores]')!.textContent || '{}');
+      const m = per?.[id];
+      if (!m) return;
+      const t = tier(m.v);
+      const tg = box.querySelector<HTMLElement>('[data-v-tier]')!;
+      tg.textContent = t.label; tg.className = `tier tier-${t.key}`;
+      box.querySelector('[data-v-num]')!.textContent = String(m.v);
+      box.querySelector<HTMLElement>('[data-v-marker]')!.style.left = `${Math.min(100, (m.v / max) * 100)}%`;
+      box.querySelector('[data-v-rank]')!.textContent = m.n > 0 ? `Better value than ${m.b} of our ${m.n} other recipes at ${m.l}` : '';
+      box.querySelector('[data-v-30]')!.textContent = `30 g of protein costs ${usd(30 / m.v)} here`;
+    });
+  }
+  try { apply(localStorage.getItem('gpd-store')); } catch {}
+  window.addEventListener('gpd-store', (e) => apply((e as CustomEvent).detail));
+</script>
+
+<style>
+  .value { margin: 1rem 0 0.5rem; padding: 0.9rem 1rem 0.75rem; border: 1px solid var(--rule); border-radius: var(--leaf-sm); background: var(--paper); max-width: 40rem; }
+  .value-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin: 0 0 0.7rem; font-size: var(--step-0); }
+  .meter { position: relative; height: 0.7rem; border-radius: 999px; overflow: visible; background: var(--rule); }
+  .zone { position: absolute; top: 0; bottom: 0; }
+  .z-pricier { left: 0; background: #ead9b8; border-radius: 999px 0 0 999px; }
+  .z-good { background: #cfe2c2; }
+  .z-top { background: #9fca8a; border-radius: 0 999px 999px 0; }
+  .marker { position: absolute; top: 50%; width: 1.15rem; height: 1.15rem; transform: translate(-50%, -50%); background: var(--tag); border: 2.5px solid var(--ink); border-radius: 50%; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+  .scale { position: relative; height: 1.3rem; margin-top: 0.25rem; }
+  .scale span { position: absolute; top: 0; transform: translateX(-50%); }
+  .scale span:first-child { transform: none; }
+  .scale span:last-child { transform: none; }
+  .value-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; }
+  .value details summary { cursor: pointer; color: var(--basil); font-weight: 600; }
+  .value details ul { list-style: none; padding: 0; margin: 0.4rem 0; }
+  .value details li { margin: 0.25rem 0; }
+</style>

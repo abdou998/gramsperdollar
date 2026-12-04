@@ -30,7 +30,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' }, // /about instead of /about/ — one clean URL per page
   integrations: [mdx(), sitemap({
-    filter: (page) => !page.includes('/write') && !page.includes('/404'),
+    filter: (page) => !page.includes('/write') && !page.includes('/404') && !/\/my\/?$/.test(page),
     serialize(item) {
       const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
       const d = lastmod.get(path);

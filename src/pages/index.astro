@@ -1,4 +1,5 @@
 ---
+import TagKey from '../components/TagKey.astro';
 import { publishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import Leaderboard from '../components/Leaderboard.astro';
@@ -38,8 +39,8 @@ const jsonLd = [
       <h1>High-protein meal prep, priced by the gram</h1>
       <p class="lede">
         Recipes costed at real supermarkets, with the grams of protein each dollar buys.
-        Higher yellow number, better value.
       </p>
+      <TagKey />
       <div class="picker">
         <label for="shop">Where do you shop?</label>
         <select id="shop">

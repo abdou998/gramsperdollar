@@ -1,0 +1,146 @@
+---
+// "My recipes": the reader's personal space. Everything lives on their device (localStorage): saved recipes,
+// recently viewed, cooked log, private notes, their store and their week. No account, nothing sent to us.
+import Base from '../layouts/Base.astro';
+import RecipeList from '../components/RecipeList.astro';
+import { allRecipes, states, storeInfo, storeStats } from '../lib/data';
+
+const recipes = [...allRecipes()].sort((a, b) => (storeStats(b)?.protein_g_per_dollar ?? 0) - (storeStats(a)?.protein_g_per_dollar ?? 0));
+const names = Object.fromEntries(recipes.map((r) => [r.slug, { n: r.name, m: r.meal }]));
+const groups = states();
+---
+<Base title="My recipes" description="Your saved recipes, notes and cooking log, kept on this device." noindex>
+  <h1>My recipes</h1>
+  <p class="lede muted">Your own corner of Grams per Dollar: the recipes you've saved, what you've cooked, your notes and your store.
+    It's all kept <strong>on this device only</strong>. No account, and nothing is sent to us.</p>
+  <script type="application/json" id="my-names" set:html={JSON.stringify(names)} />
+
+  <section class="panel store" aria-labelledby="my-store">
+    <h2 id="my-store">Your store</h2>
+    <p class="small muted">Every price and yellow number on the site follows this store.</p>
+    <select id="store-pick" aria-labelledby="my-store">
+      <option value="">Best value anywhere (default)</option>
+      {groups.map((g) => (
+        <optgroup label={g.state}>
+          {g.ids.map((id) => <option value={id}>{storeInfo(id).store}, {storeInfo(id).city}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </section>
+
+  <section aria-labelledby="my-saved" class="block">
+    <h2 id="my-saved">Saved <span class="count" id="saved-n"></span></h2>
+    <p class="empty" id="saved-empty">Nothing saved yet. Tap <strong>Save</strong> (the bookmark) on any recipe and it lands here, ready for next time.
+      <a href="/recipes">Browse recipes</a>.</p>
+    <div data-list="saved"><RecipeList recipes={recipes} headingLevel={3} /></div>
+  </section>
+
+  <section aria-labelledby="my-week" class="block panel" id="week-box" hidden>
+    <h2 id="my-week">Your week</h2>
+    <p id="week-text"></p>
+    <p><a class="btn" href="/planner">Open the planner and shopping list</a></p>
+  </section>
+
+  <section aria-labelledby="my-cooked" class="block" id="cooked-box" hidden>
+    <h2 id="my-cooked">Cooked</h2>
+    <ul class="plain" id="cooked-list"></ul>
+  </section>
+
+  <section aria-labelledby="my-notes" class="block" id="notes-box" hidden>
+    <h2 id="my-notes">Your notes</h2>
+    <ul class="plain notes" id="notes-list"></ul>
+  </section>
+
+  <section aria-labelledby="my-recent" class="block" id="recent-box" hidden>
+    <h2 id="my-recent">Recently viewed</h2>
+    <div data-list="recent"><RecipeList recipes={recipes} headingLevel={3} /></div>
+  </section>
+
+  <section aria-labelledby="my-next" class="block" id="next-box">
+    <h2 id="my-next">You might like</h2>
+    <p class="small muted" id="next-why">Our best value recipes. Save a few and this will lean towards what you like.</p>
+    <div data-list="next"><RecipeList recipes={recipes} headingLevel={3} /></div>
+  </section>
+
+  <p class="small muted">Switching phone or browser? Your saves don't come with you (that's the trade-off for no account).
+    Clear them any time with your browser's "clear site data".</p>
+</Base>
+
+<script>
+  import { saved, recent, notes, cooked } from '../lib/mybox';
+  const names: Record<string, { n: string; m: string }> = JSON.parse(document.getElementById('my-names')!.textContent || '{}');
+  const $ = (id: string) => document.getElementById(id)!;
+  const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  // Show only the given slugs in a list, in that order.
+  function show(list: string, slugs: string[]) {
+    const ul = document.querySelector(`[data-list="${list}"] .recipe-list`)!;
+    const items = [...ul.querySelectorAll<HTMLElement>(':scope > li[data-slug]')];
+    items.forEach((li) => { li.hidden = !slugs.includes(li.dataset.slug!); });
+    slugs.forEach((s) => { const li = items.find((x) => x.dataset.slug === s); if (li) ul.appendChild(li); });
+  }
+
+  function render() {
+    const sv = saved();
+    const savedSlugs = Object.keys(sv).filter((s) => names[s]).sort((a, b) => sv[b] - sv[a]);
+    show('saved', savedSlugs);
+    $('saved-empty').hidden = savedSlugs.length > 0;
+    $('saved-n').textContent = savedSlugs.length ? String(savedSlugs.length) : '';
+
+    const rc = recent().filter((s) => names[s]).slice(0, 6);
+    show('recent', rc);
+    $('recent-box').hidden = rc.length === 0;
+
+    const ck = cooked();
+    const ckSlugs = Object.keys(ck).filter((s) => names[s] && ck[s].length).sort((a, b) => ck[b].at(-1)!.localeCompare(ck[a].at(-1)!));
+    $('cooked-box').hidden = ckSlugs.length === 0;
+    $('cooked-list').innerHTML = ckSlugs.map((s) => `<li><a href="/recipes/${s}">${esc(names[s].n)}</a> <span class="muted small">cooked ${ck[s].length === 1 ? 'once' : ck[s].length + ' times'}, last on ${fmt(ck[s].at(-1)!)}</span></li>`).join('');
+
+    const nt = notes();
+    const ntSlugs = Object.keys(nt).filter((s) => names[s]);
+    $('notes-box').hidden = ntSlugs.length === 0;
+    $('notes-list').innerHTML = ntSlugs.map((s) => `<li><a href="/recipes/${s}#${s}-notes">${esc(names[s].n)}</a><p class="small">${esc(nt[s]).replace(/\n/g, '<br>')}</p></li>`).join('');
+
+    // Suggestions: same meal types as what they saved/cooked, not already saved; otherwise best value first.
+    const liked = new Set([...savedSlugs, ...ckSlugs].map((s) => names[s].m));
+    const pool = Object.keys(names).filter((s) => !sv[s]);
+    const next = [...pool.filter((s) => liked.has(names[s].m)), ...pool.filter((s) => !liked.has(names[s].m))].slice(0, 3);
+    show('next', next);
+    $('next-why').textContent = liked.size ? 'More like the recipes you saved, best value first.' : 'Our best value recipes. Save a few and this will lean towards what you like.';
+
+    try {
+      const picks: Record<string, number> = (JSON.parse(localStorage.getItem('gpd-plan') || 'null') ?? {}).picks ?? {};
+      const n = Object.entries(picks).filter(([s, v]) => v > 0 && names[s]);
+      $('week-box').hidden = n.length === 0;
+      $('week-text').textContent = n.length ? `${n.length} recipe${n.length > 1 ? 's' : ''} in your week: ${n.map(([s]) => names[s].n).join(', ')}.` : '';
+    } catch {}
+  }
+
+  // Store picker
+  const pick = document.getElementById('store-pick') as HTMLSelectElement;
+  try { pick.value = localStorage.getItem('gpd-store') || ''; } catch {}
+  pick.addEventListener('change', () => {
+    try { if (pick.value) localStorage.setItem('gpd-store', pick.value); else localStorage.removeItem('gpd-store'); } catch {}
+    if (pick.value) window.dispatchEvent(new CustomEvent('gpd-store', { detail: pick.value }));
+    else location.reload();
+  });
+
+  window.addEventListener('gpd-mybox', render);
+  render();
+</script>
+
+<style>
+  .lede { max-width: var(--measure); }
+  .block { margin-top: 2.25rem; }
+  .panel { margin-top: 1.5rem; padding: 1.1rem 1.25rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
+  .panel h2, .block h2 { font-size: var(--step-1); margin-top: 0; }
+  #store-pick { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); max-width: 100%; }
+  .count { display: inline-block; min-width: 1.6rem; padding: 0 0.4rem; border-radius: 999px; background: var(--tag); font-size: 0.85rem; text-align: center; vertical-align: middle; }
+  .count:empty { display: none; }
+  .empty { padding: 1rem 1.1rem; border: 1px dashed var(--rule); border-radius: var(--leaf-sm); max-width: 40rem; }
+  .plain { list-style: none; padding: 0; max-width: 40rem; }
+  .plain li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .notes p { margin: 0.25rem 0 0; white-space: normal; }
+  :global(.recipe-list li[hidden]) { display: none; }
+</style>

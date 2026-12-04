@@ -1,0 +1,18 @@
+---
+// Key to the yellow number, shown where people first meet it (homepage, recipes list).
+import ShelfTag from './ShelfTag.astro';
+import { TIERS } from '../lib/value';
+---
+<div class="tagkey">
+  <div class="row">
+    <ShelfTag value={20} size="sm" />
+    <p class="small"><strong>How to read the yellow tag:</strong> $1 spent on the recipe buys you this many grams of protein. Higher is better.</p>
+  </div>
+  <p class="tiers small">{TIERS.map((t) => <span><span class:list={['tier', `tier-${t.key}`]}>{t.label}</span> <span class="muted">{t.blurb}</span></span>)}</p>
+</div>
+<style>
+  .tagkey { margin: 0.75rem 0 0.75rem; max-width: 40rem; }
+  .row { display: flex; align-items: center; gap: 0.8rem; }
+  .row p { margin: 0; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0.6rem 0 0; }
+</style>

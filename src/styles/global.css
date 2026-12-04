@@ -148,3 +148,10 @@ select:hover { border-color: var(--ink); }
   background: var(--basil); color: var(--paper); border: 0; border-radius: 999px; padding: 0.6rem 1.1rem;
 }
 .btn:hover { background: var(--ink); }
+
+/* Value words for grams of protein per $1 (see src/lib/value.ts) */
+.tier { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.01em; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; line-height: 1.4; }
+.tier-top { background: #2f6b2a; color: #fff; }
+.tier-good { background: #d7e8cc; color: #1f3d1c; }
+.tier-pricier { background: #f0e2c4; color: #5c4316; }
+.recipe-list > li[hidden] { display: none !important; }
