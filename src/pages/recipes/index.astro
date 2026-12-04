@@ -6,6 +6,8 @@ import RecipeList from '../../components/RecipeList.astro';
 import CategoryLinks from '../../components/CategoryLinks.astro';
 import { allRecipes, storeStats } from '../../lib/data';
 import { unpricedRecipes } from '../../lib/unpriced';
+import Icon from '../../components/Icon.astro';
+import { MEALS } from '../../lib/kinds';
 
 const drafts = await unpricedRecipes();
 
@@ -32,24 +34,34 @@ const itemList = {
   <Breadcrumbs trail={[{ name: 'Recipes', url: '/recipes' }]} />
   <h1 class="page-title">High-protein meal prep recipes</h1>
   <p class="lede">
-    Every recipe is costed at a real store. Within each meal, the best value (most protein per dollar) comes first. New recipes show up straight away and get their numbers once we've priced them.
+    Every recipe is costed at a real store. In each meal, the best value (most protein per dollar) comes first.
   </p>
+  <nav class="jumps" aria-label="Jump to a meal">
+    {groups.map((g) => <a href={`#m-${g.meal}`}><Icon name={MEALS[g.meal].icon} size={16} />{label[g.meal]}</a>)}
+    <a href="#browse">More ways to browse</a>
+  </nav>
   <TagKey />
-
-  <CategoryLinks />
 
   {groups.map((g) => (
     <section aria-labelledby={`m-${g.meal}`}>
-      <h2 id={`m-${g.meal}`}>{label[g.meal]}</h2>
-      <RecipeList recipes={g.recipes} unpriced={g.drafts} />
+      <h2 id={`m-${g.meal}`} class="meal-head"><span class="meal-ico"><Icon name={MEALS[g.meal].icon} size={22} /></span>{label[g.meal]}</h2>
+      <RecipeList recipes={g.recipes} unpriced={g.drafts} hideMeal />
     </section>
   ))}
   {other.length > 0 && (
     <section aria-labelledby="m-other"><h2 id="m-other">More</h2><RecipeList recipes={other} /></section>
   )}
+  <div id="browse"><CategoryLinks heading="More ways to browse" /></div>
 </Base>
 
 <style>
   .page-title { font-size: var(--step-3); }
   .lede { max-width: var(--measure); }
+  .jumps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1rem; }
+  .jumps a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.8rem 0.3rem 0.6rem; border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 650; font-size: var(--step--1); }
+  .jumps a:hover { text-decoration: underline; }
+  .jumps :global(.icon) { color: var(--basil); }
+  section[aria-labelledby] { scroll-margin-top: 1rem; }
+  .meal-head { display: flex; align-items: center; gap: 0.55rem; }
+  .meal-ico { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--surface); color: var(--basil); flex: none; }
 </style>

@@ -8,10 +8,11 @@
 // except store pages, which show that store's own prices and so are different pages.
 import { allRecipes, storeStats, type Recipe } from './data';
 import { storeInfo, slugify, storeSlug } from './stores';
+import { mainProtein, isVegetarian } from './kinds';
 
 export const MIN_RECIPES = 3;
 
-type Value = { value: string; label: string; title: string; description: string; store?: string };
+type Value = { value: string; label: string; title: string; description: string; store?: string; icon?: string };
 type Facet = {
   key: string;          // URL segment: /recipes/{key}/{value}
   name: string;         // shown in filters
@@ -19,6 +20,21 @@ type Facet = {
 };
 
 const meals: Record<string, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snack' };
+const mealIcons: Record<string, string> = { breakfast: 'sunrise', lunch: 'sun', dinner: 'moon', snack: 'apple' };
+
+// Main-protein pages, titled the way people search ("high protein chicken meal prep").
+const mainTitles: Record<string, [string, string]> = {
+  'chicken': ['High-Protein Chicken Meal Prep Recipes, Costed', 'Chicken meal prep recipes with protein per serving, cost per serving and protein per dollar.'],
+  'turkey': ['High-Protein Turkey Meal Prep Recipes', 'Turkey recipes for meal prep, each costed at a real store.'],
+  'beef': ['High-Protein Beef Meal Prep Recipes', 'Beef recipes for meal prep, each costed at a real store.'],
+  'pork': ['High-Protein Pork Meal Prep Recipes', 'Pork recipes for meal prep, each costed at a real store.'],
+  'shrimp': ['High-Protein Shrimp Meal Prep Recipes', 'Shrimp recipes for meal prep, each costed at a real store.'],
+  'fish': ['High-Protein Fish Meal Prep Recipes', 'Fish recipes for meal prep, each costed at a real store.'],
+  'protein-powder': ['Recipes With Protein Powder, Costed per Serving', 'Breakfasts and snacks made with whey protein powder, with cost per serving and protein per dollar.'],
+  'eggs': ['High-Protein Egg Recipes for Meal Prep', 'Egg-based recipes for meal prep, each costed at a real store.'],
+  'dairy': ['High-Protein Greek Yogurt and Dairy Recipes', 'Recipes where Greek yogurt, milk or cheese bring most of the protein, each costed at a real store.'],
+  'beans': ['High-Protein Bean and Lentil Recipes', 'Recipes where beans or lentils bring most of the protein, each costed at a real store.'],
+};
 
 export const tagNames: Record<string, string> = {
   'one-pot': 'One-pot', 'freezer-friendly': 'Freezer-friendly', 'no-cook': 'No-cook', 'vegetarian': 'Vegetarian',
@@ -43,7 +59,7 @@ export const FACETS: Facet[] = [
   {
     key: 'meal', name: 'Meal',
     values: (r) => r.meal ? [{
-      value: r.meal, label: meals[r.meal] ?? r.meal,
+      value: r.meal, label: meals[r.meal] ?? r.meal, icon: mealIcons[r.meal],
       title: `High-Protein ${meals[r.meal] ?? r.meal} Meal Prep Recipes`,
       description: `High-protein ${r.meal} recipes for meal prep, with protein per serving, cost per serving and protein per dollar.`,
     }] : [],
@@ -65,11 +81,23 @@ export const FACETS: Facet[] = [
     }),
   },
   {
+    key: 'main', name: 'Main protein',
+    values: (r) => {
+      const k = mainProtein(r);
+      if (!k) return [];
+      const [title, description] = mainTitles[k.key] ?? [`High-Protein ${k.label} Recipes`, `${k.label} recipes, each costed at a real store.`];
+      return [{ value: k.key, label: k.label, icon: k.icon, title, description }];
+    },
+  },
+  {
     key: 'style', name: 'Style',
-    values: (r) => ((r.tags as string[] | undefined) ?? []).map((t) => ({
-      value: t, label: tagLabel(t),
+    // Tags from the recipe file, plus "vegetarian" worked out from the ingredients.
+    values: (r) => [...new Set([...((r.tags as string[] | undefined) ?? []), ...(isVegetarian(r) ? ['vegetarian'] : [])])].map((t) => ({
+      value: t, label: tagLabel(t), icon: t === 'vegetarian' ? 'leaf' : undefined,
       title: `${tagLabel(t)} High-Protein Recipes`,
-      description: `${tagLabel(t)} high-protein recipes for meal prep, each with cost per serving and protein per dollar.`,
+      description: t === 'vegetarian'
+        ? 'Vegetarian high-protein recipes (no meat or fish; eggs, dairy and whey are in), each with cost per serving and protein per dollar.'
+        : `${tagLabel(t)} high-protein recipes for meal prep, each with cost per serving and protein per dollar.`,
     })),
   },
 ];

@@ -1,15 +1,19 @@
 ---
-// A full recipe (used on /recipes/[slug]): shelf tag, per-serving numbers, ingredients, method, storage, price basis.
-// Emits schema.org Recipe JSON-LD so Google can understand it.
-import { Image, getImage } from 'astro:assets';
+// A full recipe page (/recipes/[slug]). Order matters: a short top (what it is, the numbers, the photo),
+// then straight into ingredients and method. Value details, notes, suggestions and money tables come after.
+// The Recipe JSON-LD is added to <head> by the page (src/lib/recipeSchema.ts).
+import { Image } from 'astro:assets';
 import ShelfTag from './ShelfTag.astro';
 import MoneyBreakdown from './MoneyBreakdown.astro';
 import StoreCosts from './StoreCosts.astro';
-import { recipeSchema } from '../lib/recipeSchema';
 import { getRecipe, storeStats, homeStore, storeShort, usd, num, allRecipes } from '../lib/data';
 import RecipeList from './RecipeList.astro';
 import SaveButton from './SaveButton.astro';
 import ValueMeter from './ValueMeter.astro';
+import Icon from './Icon.astro';
+import { kindsOf } from '../lib/kinds';
+import { categoriesFor } from '../lib/taxonomy';
+import { tier } from '../lib/value';
 
 interface Props { slug: string; headingLevel?: 1 | 2 | 3 }
 const { slug, headingLevel = 2 } = Astro.props;
@@ -32,59 +36,82 @@ const img = r.image ? images[`../assets/images/${r.image}`]?.default : undefined
 const total = (r.prep_minutes ?? 0) + (r.cook_minutes ?? 0);
 const hasOptional = r.ingredients.some((i) => i.optional);
 
-const schema = isPage ? null : await recipeSchema(r, Astro.site!);
+const t = s?.protein_g_per_dollar ? tier(s.protein_g_per_dollar) : null;
+// Meal / main protein / vegetarian, each linking to its browse page when that page exists.
+const cats = categoriesFor(r);
+const facetOf: Record<string, string> = { breakfast: 'meal', lunch: 'meal', dinner: 'meal', snack: 'meal', vegetarian: 'style' };
+const kinds = kindsOf(r).map((k) => ({ ...k, url: cats.find((c) => c.facet === (facetOf[k.key] ?? 'main') && c.value === k.key)?.url }));
 ---
-<section class:list={["recipe", { page: headingLevel === 1 }]} id={slug} aria-labelledby={`${slug}-title`} data-recipe>
+<section class:list={["recipe", { page: isPage }]} id={slug} aria-labelledby={`${slug}-title`} data-recipe>
   {isPage && <script type="application/json" data-my-stores set:html={JSON.stringify(myStores)} />}
-  <header class="head">
-    <ShelfTag value={s?.protein_g_per_dollar} />
-    <div>
-      <H id={`${slug}-title`} class="title">{r.name}</H>
+
+  {/* Top: what it is, the numbers, the photo. Kept short so the ingredients are near the top of the screen. */}
+  <div class:list={['top', { 'no-photo': !img }]}>
+    <header class="intro-block">
+      {kinds.length > 0 && (
+        <p class="kinds">
+          {kinds.map((k) => k.url
+            ? <a class="kind" href={k.url}><Icon name={k.icon} size={16} />{k.label}</a>
+            : <span class="kind"><Icon name={k.icon} size={16} />{k.label}</span>)}
+          <a class="jump jump-top" href="#recipe"><Icon name="arrow-down" size={14} />Jump to recipe</a>
+        </p>
+      )}
+      <H id={`${slug}-title`} class:list={["title", { long: r.name.length > 42 }]}>{r.name}</H>
       {r.description && <p class="desc">{r.description}</p>}
       {r.author && <p class="byline small muted">By {r.author}</p>}
+      {!img && <ShelfTag value={s?.protein_g_per_dollar} />}
+    </header>
+
+    {img && (
+      <figure class="photo">
+        <Image src={img} alt={r.image_alt ?? r.name} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 28rem, 100vw" loading="eager" fetchpriority="high" />
+        <span class="photo-tag" data-main-tag><ShelfTag value={s?.protein_g_per_dollar} /></span>
+        {r.image_credit && <figcaption class="small muted">{r.image_credit}</figcaption>}
+      </figure>
+    )}
+
+    <div class="facts-block">
+      <dl class="stats">
+        <div><dt>Protein</dt><dd>{r.protein_g_per_serving} g</dd></div>
+        <div><dt>Calories</dt><dd>{num(r.kcal_per_serving)}</dd></div>
+        {s && home && <div><dt>Cost</dt><dd data-my-cost>{usd(s.cost_per_serving)}</dd></div>}
+        {total > 0 && <div><dt>Time</dt><dd>{total} min</dd></div>}
+      </dl>
+      <p class="per small muted">
+        Per serving{hasOptional ? ' (optional extras not included)' : ''}{s && home && <>, priced at <span data-my-label>{storeShort(home)}</span>{Object.keys(myStores).length > 1 && <> (<a class="chg" href={`#${slug}-money`}>change store</a>)</>}</>}.
+        Makes {r.servings} serving{r.servings > 1 ? 's' : ''}.
+      </p>
+      {s && t && (
+        <p class="valueline">
+          <span class:list={['tier', `tier-${t.key}`]} data-top-tier>{t.label}</span>
+          <span><strong data-top-num>{s.protein_g_per_dollar}</strong> g protein per $1</span>
+          <a class="small" href="#value">How good is that?</a>
+        </p>
+      )}
+      {s && (
+        <p class="add">
+          <SaveButton slug={r.slug} name={r.name} />
+          <button type="button" class="btn add-btn" data-add-slug={r.slug} data-add-n={r.servings}>Add to my week</button>
+          <a class="jump jump-add" href="#recipe"><Icon name="arrow-down" size={16} />Jump to recipe</a>
+          <span class="add-status small" aria-live="polite"></span>
+        </p>
+      )}
     </div>
-  </header>
+  </div>
 
-  <dl class="stats">
-    <div><dt>Protein</dt><dd>{r.protein_g_per_serving} g</dd></div>
-    <div><dt>Calories</dt><dd>{num(r.kcal_per_serving)}</dd></div>
-    {s && home && <div><dt>Cost at <span data-my-label>{storeShort(home)}</span>{isPage && Object.keys(myStores).length > 1 && <> <a class="chg" href={`#${slug}-money`}>change</a></>}</dt><dd data-my-cost>{usd(s.cost_per_serving)}</dd></div>}
-    <div><dt>Makes</dt><dd>{r.servings} serving{r.servings > 1 ? 's' : ''}</dd></div>
-    {total > 0 && <div><dt>Time</dt><dd>{total} min</dd></div>}
-  </dl>
-  {isPage && s && home && <ValueMeter r={r} store={home} />}
-  {s && (
-    <p class="add">
-      {isPage && <SaveButton slug={r.slug} name={r.name} />}
-      <button type="button" class="btn add-btn" data-add-slug={r.slug} data-add-n={r.servings}>Add to my week</button>
-      <span class="add-status small" aria-live="polite"></span>
-    </p>
-  )}
-  <p class="per small muted">Protein, calories and cost are per serving{hasOptional ? ', without the optional extras' : ''}.</p>
-
-  {img && (
-    <figure class="photo">
-      <Image src={img} alt={r.image_alt ?? r.name} widths={[480, 800, 1120]} sizes="(min-width: 56rem) 56rem, 100vw" loading={isPage ? 'eager' : 'lazy'} fetchpriority={isPage ? 'high' : 'auto'} />
-      {r.image_credit && <figcaption class="small muted">{r.image_credit}</figcaption>}
-    </figure>
-  )}
-
-  {r.intro && <p class="intro">{r.intro}</p>}
-
-  <div class="cols">
+  {/* The recipe itself. */}
+  <div class="cols" id="recipe">
     <div>
       <div class="ing-head">
         <Sub>Ingredients</Sub>
-        {isPage && <button type="button" class="wake" data-wake hidden aria-pressed="false">Keep screen on</button>}
+        <button type="button" class="wake" data-wake hidden aria-pressed="false">Keep screen on</button>
       </div>
       <ul class="ingredients">
         {r.ingredients.map((i) => (
-          isPage
-            ? <li><label><input type="checkbox" class="tick" /> <span><span class="amt">{i.amount}</span> {i.label}</span></label></li>
-            : <li><span class="amt">{i.amount}</span> {i.label}</li>
+          <li><label><input type="checkbox" class="tick" /> <span><span class="amt">{i.amount}</span> {i.label}</span></label></li>
         ))}
       </ul>
-      {isPage && <p class="small muted cook-hint">Tick things off as you go. Tap a step when it's done.</p>}
+      <p class="small muted cook-hint">Tick things off as you go. Tap a step when it's done.</p>
     </div>
     <div>
       <Sub>Method</Sub>
@@ -94,23 +121,35 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
     </div>
   </div>
 
-  {r.storage && (<><Sub>Storing it</Sub><p>{r.storage}</p></>)}
-  {r.tip && (<><Sub>Make it cheaper</Sub><p>{r.tip}</p></>)}
+  {(r.storage || r.tip) && (
+    <div class="tips">
+      {r.storage && <div><Sub>Storing it</Sub><p>{r.storage}</p></div>}
+      {r.tip && <div><Sub>Make it cheaper</Sub><p>{r.tip}</p></div>}
+    </div>
+  )}
 
-  {isPage && (
-    <section class="kitchen" data-kitchen={r.slug} aria-labelledby={`${r.slug}-notes`}>
-      <Sub id={`${r.slug}-notes`}>Your kitchen notes</Sub>
-      <p class="small muted">Private: saved on this device only, nobody else sees them. Find them again in <a href="/my">My recipes</a>.</p>
-      <p class="cooked-row">
-        <button type="button" class="btn-ghost" data-cooked>I cooked this</button>
-        <span class="small" data-cooked-sum aria-live="polite"></span>
-        <button type="button" class="linkish small" data-cooked-undo hidden>undo</button>
-      </p>
-      <label class="small muted" for={`${r.slug}-note`}>Notes for next time</label>
-      <textarea id={`${r.slug}-note`} data-note rows="3" placeholder="e.g. used thighs instead of breast, needed 5 more minutes, double the garlic"></textarea>
-      <p class="small muted" data-note-status aria-live="polite"></p>
+  {/* Everything else: below the recipe, for people who want more. */}
+  {r.intro && (<section class="about" aria-labelledby={`${slug}-about`}><Sub id={`${slug}-about`}>About this recipe</Sub><p>{r.intro}</p></section>)}
+
+  {s && home && (
+    <section class="value-sec" id="value" aria-labelledby={`${slug}-value`}>
+      <Sub id={`${slug}-value`}>How good value is it?</Sub>
+      <ValueMeter r={r} store={home} />
     </section>
   )}
+
+  <section class="kitchen" data-kitchen={r.slug} aria-labelledby={`${r.slug}-notes`}>
+    <Sub id={`${r.slug}-notes`}>Your kitchen notes</Sub>
+    <p class="small muted">Private: saved on this device only, nobody else sees them. Find them again in <a href="/my">My recipes</a>.</p>
+    <p class="cooked-row">
+      <button type="button" class="btn-ghost" data-cooked>I cooked this</button>
+      <span class="small" data-cooked-sum aria-live="polite"></span>
+      <button type="button" class="linkish small" data-cooked-undo hidden>undo</button>
+    </p>
+    <label class="small muted" for={`${r.slug}-note`}>Notes for next time</label>
+    <textarea id={`${r.slug}-note`} data-note rows="3" placeholder="e.g. used thighs instead of breast, needed 5 more minutes, double the garlic"></textarea>
+    <p class="small muted" data-note-status aria-live="polite"></p>
+  </section>
 
   {next.length > 0 && (
     <section class="next" aria-labelledby={`${r.slug}-next`}>
@@ -120,20 +159,16 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
     </section>
   )}
 
-  {isPage && (
-    <section class="rate" data-rate-slug={r.slug} hidden aria-labelledby={`${r.slug}-rate`}>
-      <Sub id={`${r.slug}-rate`}>Made it? Rate it</Sub>
-      <p class="rate-sum small" aria-live="polite"></p>
-      <div class="stars" role="group" aria-label="Your rating">
-        {[1, 2, 3, 4, 5].map((n) => <button type="button" data-stars={n} aria-label={`${n} star${n > 1 ? 's' : ''}`}>★</button>)}
-      </div>
-      <p class="rate-msg small muted" aria-live="polite"></p>
-    </section>
-  )}
+  <section class="rate" data-rate-slug={r.slug} hidden aria-labelledby={`${r.slug}-rate`}>
+    <Sub id={`${r.slug}-rate`}>Made it? Rate it</Sub>
+    <p class="rate-sum small" aria-live="polite"></p>
+    <div class="stars" role="group" aria-label="Your rating">
+      {[1, 2, 3, 4, 5].map((n) => <button type="button" data-stars={n} aria-label={`${n} star${n > 1 ? 's' : ''}`}>★</button>)}
+    </div>
+    <p class="rate-msg small muted" aria-live="polite"></p>
+  </section>
   <MoneyBreakdown r={r} level={headingLevel + 1} />
   <StoreCosts r={r} level={headingLevel + 1} />
-
-  {schema && <script type="application/ld+json" data-recipe-ld set:html={JSON.stringify(schema)} />}
 </section>
 
 <script>
@@ -190,6 +225,7 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
 </script>
 
 <script>
+  import { tier } from '../lib/mybox';
   // Reader ratings: hidden until the ratings service is switched on; one vote per visitor (can be changed).
   document.querySelectorAll<HTMLElement>('[data-rate-slug]').forEach(async (box) => {
     const slug = box.dataset.rateSlug!;
@@ -229,8 +265,12 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
       if (!m) return;
       sec.querySelector('[data-my-label]')!.textContent = m.l;
       sec.querySelector('[data-my-cost]')!.textContent = m.c;
-      const tag = sec.querySelector<HTMLElement>('.head .tag');
+      const tag = sec.querySelector<HTMLElement>('[data-main-tag] .tag') ?? sec.querySelector<HTMLElement>('.intro-block .tag');
       if (tag) { tag.querySelector('.tag-number')!.textContent = String(m.p); tag.setAttribute('aria-label', `${m.p} grams of protein per dollar`); }
+      const tt = sec.querySelector<HTMLElement>('[data-top-tier]');
+      if (tt && m.p) { const t = tier(m.p); tt.textContent = t.label; tt.className = `tier tier-${t.key}`; }
+      const tn = sec.querySelector('[data-top-num]');
+      if (tn && m.p) tn.textContent = String(m.p);
     });
   }
   try { applyStore(localStorage.getItem('gpd-store')); } catch {}
@@ -254,47 +294,81 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
 </script>
 
 <style>
-  .recipe {
-    max-width: var(--wide);
-    margin: 3rem 0;
-    padding: 1.5rem 0 0;
-    border-top: 2px solid var(--rule);
+  .recipe { max-width: var(--wide); margin: 0.5rem 0 3rem; }
+
+  /* Top block. Phone: kinds + title, photo, numbers. Wide screens: text left, photo right. */
+  .top { display: grid; grid-template-columns: 1fr; grid-template-areas: 'intro' 'photo' 'facts'; gap: 0 2rem; }
+  .intro-block { grid-area: intro; }
+  .photo { grid-area: photo; }
+  .facts-block { grid-area: facts; }
+  @media (min-width: 52rem) {
+    .top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: 'intro photo' 'facts photo'; grid-template-rows: auto 1fr; }
+    .top.no-photo { grid-template-columns: 1fr; grid-template-areas: 'intro' 'facts'; }
   }
-  .head { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: start; }
-  .title { margin: 0 0 0.35rem; font-size: var(--step-3); letter-spacing: -0.03em; }
-  .recipe.page { margin-top: 0.5rem; border-top: 0; padding-top: 0; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; margin: 0 0 0.6rem; }
+  .kind {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+    border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none;
+    font-size: var(--step--1); font-weight: 650; line-height: 1.4;
+  }
+  a.kind:hover { text-decoration: underline; }
+  .kind :global(.icon) { color: var(--basil); flex: none; }
+  .title { margin: 0 0 0.35rem; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.1; }
   .desc { margin: 0; color: var(--muted); max-width: var(--measure); }
-  .next { margin-top: 2.25rem; padding: 1.25rem 1.25rem 0.5rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
-  .next :is(h2, h3) { margin-top: 0; font-size: var(--step-1); }
-  .chg { font-weight: 400; font-size: var(--step--1); margin-left: 0.25rem; }
-  .byline { margin: 0.4rem 0 0; }
-  .intro { max-width: var(--measure); margin: 0 0 1.5rem; }
+  .byline { margin: 0.35rem 0 0; }
+
+  .photo { position: relative; margin: 1rem 0 0.25rem; }
+  .photo :global(img) { border-radius: var(--leaf); width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .photo-tag { position: absolute; left: 0.6rem; top: 0.6rem; }
+  .photo figcaption { margin-top: 0.3rem; }
+  @media (min-width: 52rem) { .photo { margin-top: 0; } .photo :global(img) { aspect-ratio: 4 / 3; } }
+
   .stats {
-    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
-    margin: 1.5rem 0 0.25rem; padding: 0.9rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem;
+    margin: 1rem 0 0; padding: 0.7rem 1rem;
     background: var(--surface); border-radius: var(--leaf-sm);
   }
-  .stats div { display: grid; }
+  .stats div { display: grid; align-content: start; }
   .stats dt { font-size: var(--step--1); color: var(--muted); }
   .stats dd { margin: 0; font-family: var(--display); font-weight: 750; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
-  .per { margin: 0.4rem 0 1.5rem; }
-  .add { margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; }
-  .photo { margin: 0 0 1.5rem; max-width: 40rem; }
-  .photo :global(img) { border-radius: var(--leaf); width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  .photo figcaption { margin-top: 0.4rem; }
-  .cols { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: 0 2.5rem; }
-  .cols :is(h2, h3) { margin-top: 0.5rem; font-size: var(--step-1); }
-  .recipe > :is(h2, h3) { font-size: var(--step-1); }
+  .chg { font-weight: 400; }
+  .title.long { font-size: var(--step-2); }
+  .per { margin: 0.3rem 0 0; }
+  .valueline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; margin: 0.7rem 0 0; }
+  .add { margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; }
+  .jump {
+    display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 650; text-decoration: none;
+    padding: 0.4rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--rule); color: var(--ink);
+  }
+  .jump:hover { border-color: var(--basil); color: var(--basil); }
+  .jump-top { display: none; }
+  .add-status { flex-basis: 100%; }
+  .add-status:empty { display: none; }
+
+  /* The recipe. */
+  .cols { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: 0 2.5rem; margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid var(--rule); scroll-margin-top: 1rem; }
+  .cols :is(h2, h3) { margin-top: 0.75rem; font-size: var(--step-1); }
   .ingredients { list-style: none; padding: 0; }
   .ing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
   .wake { font: inherit; font-size: var(--step--1); font-weight: 600; background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; color: var(--ink); }
   .wake[aria-pressed='true'] { background: var(--basil); border-color: var(--basil); color: var(--paper); }
+  .ingredients li { padding: 0.3rem 0; border-bottom: 1px dotted var(--rule); margin: 0; }
   .ingredients label { display: flex; gap: 0.55rem; align-items: baseline; cursor: pointer; }
   .tick { width: 1.05rem; height: 1.05rem; accent-color: var(--basil); flex: none; transform: translateY(0.12rem); }
   .ingredients li.got > label > span { text-decoration: line-through; color: var(--muted); }
+  .amt { font-family: var(--display); font-weight: 650; }
   .cook-hint { margin-top: 0.4rem; }
+  .steps { padding-left: 1.3rem; }
+  .steps li { padding-left: 0.3rem; margin-bottom: 0.7em; }
+  .steps li::marker { font-family: var(--display); font-weight: 800; color: var(--basil); }
   .steps li[data-step] { cursor: pointer; border-radius: 6px; transition: opacity 0.15s; }
   .steps li.done { opacity: 0.45; text-decoration: line-through; }
+  .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2.5rem; }
+  .tips :is(h2, h3), .about :is(h2, h3), .value-sec :is(h2, h3) { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .about p { max-width: var(--measure); }
+  .value-sec { margin-top: 2rem; max-width: 40rem; scroll-margin-top: 1rem; }
+
+  /* After the recipe. */
   .kitchen { margin-top: 2rem; padding: 1.1rem 1.25rem; border: 1px dashed var(--rule); border-radius: var(--leaf-sm); max-width: 40rem; }
   .kitchen :is(h2, h3) { margin-top: 0; font-size: var(--step-1); }
   .kitchen textarea { width: 100%; font: inherit; padding: 0.6rem 0.7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); margin-top: 0.3rem; resize: vertical; }
@@ -302,12 +376,8 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
   .btn-ghost { font: inherit; font-weight: 600; background: var(--paper); border: 1.5px solid var(--basil); color: var(--basil); border-radius: 999px; padding: 0.4rem 0.95rem; cursor: pointer; }
   .btn-ghost:hover { background: var(--surface); }
   .linkish { background: none; border: 0; padding: 0; color: var(--basil); text-decoration: underline; cursor: pointer; font: inherit; }
-  .ingredients li { padding: 0.3rem 0; border-bottom: 1px dotted var(--rule); margin: 0; }
-  .amt { font-family: var(--display); font-weight: 650; }
-  .steps { padding-left: 1.3rem; }
-  .steps li { padding-left: 0.3rem; margin-bottom: 0.7em; }
-  .steps li::marker { font-family: var(--display); font-weight: 800; color: var(--basil); }
-  .basis { margin-top: 1.5rem; }
+  .next { margin-top: 2.25rem; padding: 1.25rem 1.25rem 0.5rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
+  .next :is(h2, h3) { margin-top: 0; font-size: var(--step-1); }
   .rate { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
   .rate :is(h2, h3) { margin: 0 0 0.25rem; font-size: var(--step-1); }
   .rate-sum, .rate-msg { margin: 0.25rem 0; }
@@ -315,7 +385,18 @@ const schema = isPage ? null : await recipeSchema(r, Astro.site!);
   .stars button { font-size: 1.9rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--rule); padding: 0.1rem; }
   .stars button.on, .stars button:hover { color: #e0a400; }
   @media (max-width: 44rem) {
-    .cols { grid-template-columns: 1fr; }
-    .head { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; margin-top: 1.1rem; }
+    .title, .title.long { font-size: var(--step-2); }
+    .kinds { gap: 0.25rem 0.35rem; margin-bottom: 0.45rem; }
+    .kind { font-size: 0.8rem; padding: 0.12rem 0.5rem 0.12rem 0.4rem; }
+    .photo { margin-top: 0.8rem; }
+    .photo :global(img) { aspect-ratio: 16 / 9; }
+    .photo figcaption { font-size: 0.75rem; line-height: 1.35; }
+    .photo-tag { transform: scale(0.8); transform-origin: top left; left: 0.45rem; top: 0.45rem; }
+    .stats { gap: 0.3rem 1rem; margin-top: 0.7rem; padding: 0.55rem 0.8rem; }
+    .stats dd { font-size: var(--step-0, 1rem); }
+    .add { gap: 0.45rem 0.5rem; }
+    .jump-add { display: none; }
+    .jump-top { display: inline-flex; font-size: 0.8rem; padding: 0.1rem 0.55rem; border-width: 1px; margin-left: auto; }
   }
 </style>

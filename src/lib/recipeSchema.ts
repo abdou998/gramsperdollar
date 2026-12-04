@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { howToSteps, SITE_AUTHOR } from './schema';
 import type { Recipe } from './data';
+import { isVegetarian } from './kinds';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{jpg,jpeg,png,webp}', { eager: true });
 
@@ -30,6 +31,7 @@ export async function recipeSchema(r: Recipe, site: URL) {
     ...(r.cuisine ? { recipeCuisine: r.cuisine } : {}),
     author: r.author ? { '@type': 'Person', name: r.author } : SITE_AUTHOR,
     ...(r.meal ? { recipeCategory: r.meal } : {}),
+    ...(isVegetarian(r) ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
     keywords: ['high protein', 'meal prep', ...(r.meal ? [r.meal] : []), ...((r.tags as string[] | undefined) ?? [])].join(', '),
     nutrition: {
       '@type': 'NutritionInformation',

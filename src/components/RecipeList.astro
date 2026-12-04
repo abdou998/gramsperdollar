@@ -8,9 +8,11 @@ import { getRecipe, storeStats, homeStore, storeShort, usd, num, type Recipe } f
 import { tier } from '../lib/value';
 import { recipeImage } from '../lib/images';
 import { photoFor, type Unpriced } from '../lib/unpriced';
+import { kindsOf } from '../lib/kinds';
+import Icon from './Icon.astro';
 
-interface Props { slugs?: string[]; recipes?: Recipe[]; unpriced?: Unpriced[]; headingLevel?: 2 | 3; store?: string } // store: show that store's price
-const { slugs, recipes, unpriced = [], headingLevel = 3, store } = Astro.props;
+interface Props { slugs?: string[]; recipes?: Recipe[]; unpriced?: Unpriced[]; headingLevel?: 2 | 3; store?: string; hideMeal?: boolean } // store: show that store's price; hideMeal: in a list that's already one meal
+const { slugs, recipes, unpriced = [], headingLevel = 3, store, hideMeal = false } = Astro.props;
 const list = recipes ?? (slugs ?? []).map(getRecipe);
 const H = `h${headingLevel}`;
 ---
@@ -33,6 +35,7 @@ const H = `h${headingLevel}`;
           <SaveButton slug={r.slug} name={r.name} compact />
         </div>
         <div class="body">
+          <p class="kinds">{kindsOf(r).filter((k) => !(hideMeal && k.key === r.meal)).map((k) => <span class={`kind kind-${k.key}`}><Icon name={k.icon} size={15} />{k.label}</span>)}</p>
           <H class="name"><a href={`/recipes/${r.slug}`}>{r.name}</a></H>
           {r.description && <p class="desc">{r.description}</p>}
           <p class="facts muted">
@@ -101,6 +104,9 @@ const H = `h${headingLevel}`;
     display: inline-block; font-family: var(--display); font-weight: 650; color: var(--ink); background: var(--paper);
     border: 1px dashed var(--muted); border-radius: var(--leaf-sm); padding: 0.3rem 0.5rem; line-height: 1.2;
   }
+  .kinds { display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; margin: 0 0 0.3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .kind { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .kind :global(.icon) { color: var(--basil); flex: none; }
   .name { margin: 0; font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
   .name a { color: var(--ink); text-decoration: none; }
   .name a:hover { color: var(--basil); text-decoration: underline; }

@@ -38,7 +38,7 @@ const path = cleanPath;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="max-image-preview:large" /></>}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />

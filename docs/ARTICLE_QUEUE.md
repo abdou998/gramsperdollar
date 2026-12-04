@@ -15,11 +15,12 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 
 ## Queue
 - [x] Cheapest Protein at Walmart: 21 foods ranked (2 Dec 2026) → /cheapest-protein-at-walmart
+- [x] Cheapest grocery store for protein, state by state (4 Dec 2026) → /cheapest-grocery-store-for-protein-by-state (updates itself as states are added)
 - [ ] Aldi vs Walmart: where is protein cheaper? (Houston: aldi-tx vs walmart-tx, food by food + a week of meals)
 - [ ] Kroger vs Walmart for protein (Houston: kroger-tx vs walmart-tx)
 - [ ] Cheapest protein at Aldi: foods ranked (aldi-tx)
 - [ ] Cheapest protein at H-E-B: foods ranked (heb-tx) ("heb high protein" is a Texas search)
-- [ ] Cheapest protein at Kroger (Kroger-family stores across states: Kroger, Ralphs, King Soopers, Fry's, Fred Meyer, Harris Teeter)
+- [ ] Cheapest protein at Kroger (Kroger-family stores across states: Kroger, Ralphs, King Soopers, Fry's, Fred Meyer, Harris Teeter). Angle: does the same company charge different prices by state/banner? Don't repeat the state-by-state article; link to it.
 - [ ] Harris Teeter vs the rest: how much more you pay for protein in Charlotte
 - [ ] Cheapest lean protein: 30 g of protein for under $1 (all stores)
 - [ ] Is chicken breast still the cheapest lean protein? (chicken breast vs thighs vs turkey vs tuna vs Greek yogurt, every store)

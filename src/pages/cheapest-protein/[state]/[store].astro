@@ -32,7 +32,7 @@ const groups = [...new Set(rows.map((r) => r.group))];
 const clean = (n: string) => n.replace(/\s*\((?!dry\)|frozen\)|\d+ g drained\))[^)]*\)/gi, '').replace(/\s+/g, ' ').trim();
 const pct = (x: number | null) => (x == null ? '' : `${Math.round(x * 100)}%`);
 const url = rankUrl(id);
-const title = `Cheapest Protein at ${store} (${info.market}): ${rows.length} Foods Ranked, ${month.slice(0, 3)} ${month.split(' ')[1]}`;
+const title = `Cheapest Protein at ${store}, ${info.state}: ${rows.length} Foods Ranked (${month.slice(0, 3)} ${month.split(' ')[1]})`;
 const description = `${top.name}: ${top.protein_per_dollar.toFixed(1)} g protein per $1, best of ${rows.length} ${store} staples ranked in ${info.city} (${month.slice(0, 3)} ${month.split(' ')[1]}).${lean[0] ? ` Cheapest lean protein: ${lean[0].name.toLowerCase()}.` : ''}`;
 
 const recipes = allRecipes().filter((r) => storeStats(r, id)).sort((a, b) => (storeStats(b, id)!.protein_g_per_dollar ?? 0) - (storeStats(a, id)!.protein_g_per_dollar ?? 0)).slice(0, 4);
@@ -59,13 +59,16 @@ const indexOf = (sid: string) => {
 };
 const myIndex = indexOf(id);
 const ranked = all.map((x) => ({ x, i: indexOf(x) })).filter((x) => x.i).sort((a, b) => b.i!.idx - a.i!.idx);
-const place = ranked.findIndex((x) => x.x === id) + 1;
+// Stores with the same rounded index share a place ("joint #5"), so equal stores don't look ranked apart.
+const r2 = (v: number) => Math.round(v * 100);
+const place = myIndex ? 1 + ranked.filter((x) => r2(x.i!.idx) > r2(myIndex.idx)).length : 0;
+const placeTxt = `${myIndex && ranked.filter((x) => r2(x.i!.idx) === r2(myIndex.idx)).length > 1 ? 'joint ' : ''}#${place}`;
 const pctDiff = myIndex ? Math.round((myIndex.idx - 1) * 100) : 0;
 const bestMeal = recipes[0];
 const bestMealStats = bestMeal ? storeStats(bestMeal, id) : undefined;
 const verdict = !myIndex ? '' : pctDiff >= 8 ? 'cheap' : pctDiff <= -8 ? 'expensive' : 'about average';
 const metaDesc = myIndex
-  ? `${top.name} is the best buy at ${top.protein_per_dollar.toFixed(1)} g protein per $1. ${store} ${info.city} ranks #${place} of ${ranked.length} US stores we track (${month.slice(0, 3)} ${month.split(' ')[1]}).`
+  ? `${top.name} is the best buy at ${top.protein_per_dollar.toFixed(1)} g protein per $1. ${store} ${info.city} ranks ${placeTxt} of ${ranked.length} US stores we track (${month.slice(0, 3)} ${month.split(' ')[1]}).`
   : description;
 const plain = (n: string) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
 const city = (sid: string) => `${storeInfo(sid).store} (${storeInfo(sid).city})`;
@@ -124,8 +127,9 @@ const article = {
         {verdict === 'about average' ? <>About average.</> : verdict === 'cheap' ? <>Yes, it's one of the cheaper stores we track.</> : <>It's one of the dearer stores we track.</>}{' '}
         Across the {myIndex.n} foods almost every store sells, {store} in {info.city} gets you{' '}
         <strong>{pctDiff === 0 ? 'the same protein per dollar' : `${Math.abs(pctDiff)}% ${pctDiff > 0 ? 'more' : 'less'} protein per dollar`}</strong> {pctDiff === 0 ? 'as' : 'than'} the typical store on our list,
-        which puts it <strong>#{place} of the {ranked.length} stores</strong> we price (each in its own city, so local prices play a part).
+        which puts it <strong>{placeTxt} of the {ranked.length} stores</strong> we price (each in its own city, so local prices play a part).
         {ranked[0] && ranked[0].x !== id && <> The cheapest overall right now is <a href={rankUrl(ranked[0].x)}>{city(ranked[0].x)}</a>.</>}
+        {' '}See <a href="/cheapest-grocery-store-for-protein-by-state">every state side by side</a>.
       </p>
       {bargains.length > 0 && (
         <p><strong>Where {store} beats other stores:</strong>{' '}

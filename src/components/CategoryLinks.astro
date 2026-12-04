@@ -1,6 +1,7 @@
 ---
 // Links to published category pages, grouped by facet. Renders nothing until categories exist.
 import { publishedCategories, duplicatesAll, FACETS, type Category } from '../lib/taxonomy';
+import Icon from './Icon.astro';
 
 interface Props { categories?: Category[]; heading?: string }
 const { categories: cats = publishedCategories(), heading = 'Browse by' } = Astro.props;
@@ -14,7 +15,7 @@ const groups = FACETS.map((f) => ({ name: f.name, items: categories.filter((c) =
       <div class="group">
         <span class="gname muted small">{g.name}</span>
         <ul>
-          {g.items.map((c) => <li><a href={c.url}>{c.label}</a> <span class="muted small">({c.recipes.length})</span></li>)}
+          {g.items.map((c) => <li><a href={c.url}>{c.icon && <Icon name={c.icon} size={16} />}{c.label}</a> <span class="muted small">({c.recipes.length})</span></li>)}
         </ul>
       </div>
     ))}
@@ -27,6 +28,7 @@ const groups = FACETS.map((f) => ({ name: f.name, items: categories.filter((c) =
   .group { display: grid; grid-template-columns: 10rem 1fr; gap: 0.5rem 1rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); }
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   li { margin: 0; }
-  a { font-family: var(--display); font-weight: 650; }
+  a { font-family: var(--display); font-weight: 650; display: inline-flex; align-items: center; gap: 0.3rem; }
+  a :global(.icon) { color: var(--basil); flex: none; }
   @media (max-width: 30rem) { .group { grid-template-columns: 1fr; } }
 </style>

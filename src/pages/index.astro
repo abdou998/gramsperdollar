@@ -4,7 +4,7 @@ import { publishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import Leaderboard from '../components/Leaderboard.astro';
 import RecipeList from '../components/RecipeList.astro';
-import { formatDate, leanness, usd, storeInfo, rankUrl, storeViews, bestFoods, states, storeRank, monthLabel, stateUrl } from '../lib/data';
+import { formatDate, leanness, usd, storeInfo, rankUrl, storeViews, bestFoods, states, storeRank, monthLabel, stateUrl, statePages, compareTally } from '../lib/data';
 import { unpricedRecipes } from '../lib/unpriced';
 
 const views = storeViews().map((v) => {
@@ -15,7 +15,18 @@ const nStores = views[0].ids.length;
 const groups = [...new Set(views.map((v) => v.group).filter(Boolean))] as string[];
 const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
 const checked = views[0].ids.flatMap((id) => storeRank(id).map((r) => r.checked)).sort()[0];
-const stateCards = states().map((st) => ({ ...st, ids: st.ids.filter((id) => storeRank(id).length >= 10) })).filter((st) => st.ids.length);
+// One card per state we price. 2+ stores: links to the state's head-to-head page. 1 store: links to that store's ranking
+// (a separate state page would only repeat it), until a second store is added.
+const hasPage = new Set(statePages().map((s) => s.slug));
+const stateCards = states().map((st) => ({ ...st, ids: st.ids.filter((id) => storeRank(id).length >= 10) })).filter((st) => st.ids.length)
+  .map((st) => {
+    const multi = hasPage.has(st.slug);
+    const t = multi ? compareTally(st.ids) : null;
+    const top = bestFoods(st.ids)[0];
+    const cities = [...new Set(st.ids.map((id) => storeInfo(id).city))].join(', ');
+    return { ...st, multi, t, top, cities, url: multi ? stateUrl(st.slug) : rankUrl(st.ids[0]) };
+  })
+  .sort((a, b) => Number(b.multi) - Number(a.multi) || b.ids.length - a.ids.length || a.state.localeCompare(b.state));
 
 const fresh = (await unpricedRecipes()).slice(0, 4);
 const posts = await publishedPosts();
@@ -109,16 +120,27 @@ const jsonLd = [
   )}
 
   <section aria-labelledby="by-state">
-    <h2 id="by-state">Compare stores in your state</h2>
+    <h2 id="by-state">Cheapest protein in your state</h2>
     <ul class="states">
       {stateCards.map((st) => (
         <li class="panel">
-          <a class="state-name" href={stateUrl(st.slug)}>{st.state}</a>
-          <p class="small">{st.ids.map((id) => storeInfo(id).store).join(', ')} in {[...new Set(st.ids.map((id) => storeInfo(id).city))].join(', ')}</p>
+          <a class="state-name" href={st.url}>Cheapest protein in {st.state}</a>
+          {st.t ? (
+            <>
+              <p class="small">{st.ids.length} stores compared in {st.cities}: {st.ids.map((id) => storeInfo(id).store).join(', ')}</p>
+              <p class="small"><strong>{storeInfo(st.t.wins[0].id).store} wins</strong> on {st.t.wins[0].n} of {st.t.rows.length} foods</p>
+            </>
+          ) : (
+            <>
+              <p class="small">{storeInfo(st.ids[0]).store}, {st.cities}: {storeRank(st.ids[0]).length} foods ranked</p>
+              <p class="small">Best buy: <strong>{st.top.name.replace(/\s*\([^)]*\)/g, '').toLowerCase()}</strong>, {st.top.protein_per_dollar.toFixed(1)} g protein per $1</p>
+            </>
+          )}
         </li>
       ))}
     </ul>
-    <p class="small muted">We only compare stores in the same state. More states and chains are on the way.</p>
+    <p class="small"><a href="/cheapest-grocery-store-for-protein-by-state">Every state side by side: the cheapest grocery store for protein, state by state</a></p>
+    <p class="small muted">We only call a winner between stores in the same state. One store so far? That state gets a comparison as soon as we price a second one.</p>
   </section>
 
   {fresh.length > 0 && (
@@ -189,6 +211,7 @@ const jsonLd = [
   .states { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
   .states li { margin: 0; padding: 1.1rem 1.25rem; }
   .states p { margin: 0.3rem 0 0; }
+  .states .state-name { display: block; line-height: 1.2; }
   .state-name { font-family: var(--display); font-weight: 750; font-size: var(--step-1); color: var(--ink); }
   .how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 1rem; }
   .how dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }

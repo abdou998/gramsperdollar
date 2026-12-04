@@ -1,0 +1,134 @@
+---
+title: "Cheapest Grocery Store for Protein, State by State"
+description: "Which grocery store gives the most protein per dollar in each state we track? Real shelf prices for the same everyday foods, compared store by store."
+published: 2026-12-04
+recipes: []
+listRecipesAtEnd: false
+---
+import RecipeList from '../../components/RecipeList.astro';
+import { states, storeRank, storeInfo, rankUrl, stateUrl, statePages, compareTally, storeIndex, bestFoods, bestRecipes, leanness, usd, monthLabel } from '../../lib/data';
+
+export const ranked = (id) => storeRank(id).length >= 10;
+export const ST = states().map((s) => ({ ...s, ids: s.ids.filter(ranked) })).filter((s) => s.ids.length);
+export const LEAGUE = storeIndex();
+export const r2 = (x) => Math.round(x * 100);
+export const place = (id) => 1 + LEAGUE.filter((x) => r2(x.idx) > r2(idxOf(id))).length;
+export const placeTxt = (id) => `${LEAGUE.filter((x) => r2(x.idx) === r2(idxOf(id))).length > 1 ? 'joint ' : ''}#${place(id)}`;
+export const idxOf = (id) => LEAGUE.find((x) => x.id === id)?.idx;
+export const name = (id) => storeInfo(id).store;
+export const where = (id) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
+export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+export const f1 = (x) => x.toFixed(1);
+export const pct = (x) => Math.round(Math.abs(x - 1) * 100);
+export const vsTypical = (x) => (r2(x) === 100 ? 'about the same protein per $1 as a typical store' : `${pct(x)}% ${x > 1 ? 'more' : 'less'} protein per $1 than a typical store`);
+export const vsShort = (x) => (r2(x) === 100 ? 'about the same' : `${pct(x)}% ${x > 1 ? 'more' : 'less'}`);
+export const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const yms = [...new Set(ST.flatMap((s) => s.ids.flatMap((id) => storeRank(id).map((r) => r.checked))))].sort();
+export const span = (() => { const a = monthLabel(yms[0]).split(' '), b = monthLabel(yms.at(-1)).split(' ');
+  return yms.length === 1 ? `in ${a.join(' ')}` : a[1] === b[1] ? `between ${a[0]} and ${b.join(' ')}` : `between ${a.join(' ')} and ${b.join(' ')}`; })();
+export const allIds = ST.flatMap((s) => s.ids);
+export const multi = new Set(statePages().map((s) => s.slug));
+
+export const info = ST.map((s) => {
+  const t = s.ids.length > 1 ? compareTally(s.ids) : null;
+  const winner = t ? t.wins[0].id : s.ids[0];
+  const foods = bestFoods(s.ids);
+  const lean = foods.find((r) => leanness(r.protein_share).key === 'lean');
+  const meal = bestRecipes(s.ids)[0];
+  return { ...s, t, winner, top: foods[0], lean, meal, cities: [...new Set(s.ids.map((id) => storeInfo(id).city))] };
+});
+export const best = LEAGUE[0];
+export const ex = info.find((s) => s.t);
+export const big = [...info].filter((s) => s.ids.filter((id) => idxOf(id) != null).length >= 3).sort((a, b) => b.ids.length - a.ids.length)[0];
+export const spread = (ids) => { const v = ids.map(idxOf).filter((x) => x != null); return Math.round((Math.max(...v) / Math.min(...v) - 1) * 100); };
+export const worst = LEAGUE.at(-1);
+
+The short answer: of the {allIds.length} stores we price in {ST.length} states, **{where(best.id)}** gives the most protein for
+your money, {vsTypical(best.idx)} on the same foods, and **{where(worst.id)}** gives the least ({pct(worst.idx)}% less).
+Within a state, the winners are {joinAnd(info.filter((s) => s.t).map((s) => `${name(s.winner)} in ${s.state}`))}.
+
+Everything below comes from real shelf prices for the same list of everyday protein foods (chicken, eggs, Greek yogurt, tuna,
+beans, lentils, peanut butter and more), checked {span}. For each food we work out how many grams of protein $1 buys.
+
+## The short answer, state by state
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>State</th><th>Stores we price</th><th>Most protein per $1</th><th>Best buy there</th><th>Cheapest lean protein</th></tr></thead>
+  <tbody>
+    {info.map((s) => (
+      <tr>
+        <td><a href={multi.has(s.slug) ? stateUrl(s.slug) : rankUrl(s.ids[0])}>{s.state}</a></td>
+        <td>{s.ids.map(name).join(', ')} ({s.cities.join(', ')})</td>
+        <td>{s.t ? <><strong>{name(s.winner)}</strong>, best on {s.t.wins[0].n} of {s.t.rows.length} foods</> : <>Only {name(s.winner)} so far ({placeTxt(s.winner)} of {LEAGUE.length} overall)</>}</td>
+        <td>{low(s.top.name)}, {f1(s.top.protein_per_dollar)} g per $1</td>
+        <td>{s.lean ? <>{low(s.lean.name)}: 30 g for {usd(s.lean.cost_per_30g)}</> : '–'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+
+{ex && <p>"Best on {ex.t.wins[0].n} of {ex.t.rows.length} foods" means: of the foods sold at more than one {ex.state} store we price, {name(ex.winner)} gave the most protein per dollar on {ex.t.wins[0].n}.
+The overall place (#1 is best) compares every store we track on the foods nearly all of them sell.</p>}
+
+{info.map((s) => (
+  <section class="state-sec" aria-labelledby={`st-${s.slug}`}>
+    <h2 id={`st-${s.slug}`}>Cheapest protein in {s.state}</h2>
+    {s.t ? (
+      <p>
+        We compared {joinAnd(s.ids.map(name))} in {joinAnd(s.cities)}. <strong>{name(s.winner)} gives the most protein per dollar on {s.t.wins[0].n} of {s.t.rows.length} foods</strong>
+        {s.t.wins.slice(1).map((w) => <>, {name(w.id)} on {w.n}</>)}{s.t.ties > 0 && <>, with {s.t.ties} {s.t.ties === 1 ? 'tie' : 'ties'}</>}.
+        Against every store we track: {joinAnd(s.ids.filter((id) => idxOf(id) != null).sort((a, b) => idxOf(b) - idxOf(a)).map((id, i) => i === 0 ? `${name(id)} gives ${vsTypical(idxOf(id))}` : `${name(id)} ${vsShort(idxOf(id))}`))}.
+      </p>
+    ) : (
+      <p>
+        <strong>{where(s.winner)}</strong> is the only {s.state} store we price so far, so we can't name the cheapest {s.state} store yet.
+        What we can say: compared with the other stores we track, it gives {vsTypical(idxOf(s.winner))} and
+        ranks <strong>{placeTxt(s.winner)} of {LEAGUE.length}</strong>.
+      </p>
+    )}
+    <ul>
+      <li><strong>Most protein per $1:</strong> {low(s.top.name)} at {name(s.top.store)}, {f1(s.top.protein_per_dollar)} g per $1.</li>
+      {s.lean && <li><strong>Cheapest lean protein:</strong> {low(s.lean.name)} at {name(s.lean.store)}, 30 g of protein for {usd(s.lean.cost_per_30g)}.</li>}
+      {s.meal && <li><strong>Best-value recipe:</strong> <a href={`/recipes/${s.meal.r.slug}`}>{s.meal.r.name.toLowerCase()}</a> at {name(s.meal.store)}, {usd(s.meal.s.cost_per_serving)} a serving for {Math.round(s.meal.r.protein_g_per_serving)} g of protein.</li>}
+    </ul>
+    <p class="small">
+      {multi.has(s.slug) && <><a href={stateUrl(s.slug)}>Full {s.state} comparison, food by food</a> · </>}
+      {s.ids.map((id, i) => <>{i > 0 && ' · '}<a href={rankUrl(id)}>{name(id)} ranking</a></>)}
+    </p>
+  </section>
+))}
+
+## Every store, ranked
+
+Same foods, same method. The percentage is how much more (or less) protein each dollar buys than at a typical store we track.
+
+<ol>
+  {LEAGUE.map((x) => <li><a href={rankUrl(x.id)}>{where(x.id)}</a> ({storeInfo(x.id).state}): {vsTypical(x.idx)}</li>)}
+</ol>
+
+The league table with filters lives on <a href="/cheapest-protein">our cheapest protein page</a>.
+
+## Is protein cheaper in some states?
+
+The store you pick matters at least as much as the state you live in.
+{big && <>In {big.state} alone, protein per dollar varies by <strong>{spread(big.ids)}%</strong> between the {big.ids.length} stores we price; </>}
+across every store we track, the gap between best and worst is {spread(allIds)}%.
+We price one real store per chain in each state, so read a state's result as "this store, in this city", not an average
+for the whole state.
+
+## What to cook with the cheapest protein
+
+The best-value recipes across all these stores, each shown at the store where it costs least:
+
+<RecipeList recipes={bestRecipes(allIds).slice(0, 4).map((x) => x.r)} />
+
+## How we compared
+
+- **The same foods everywhere:** about 20 everyday protein foods, each store's own everyday brand where it has one, regular
+  shelf prices (not sales), whole packs.
+- **Real stores:** {joinAnd(allIds.map((id) => `${name(id)} (${storeInfo(id).city})`))}. Prices checked {span}.
+- **Protein per dollar** = protein in the pack ÷ the pack price. Protein from USDA FoodData Central or the label.
+- **More states are coming.** When we add a second store in a state, it gets a full head-to-head comparison.
+  <a href="/about">More on our method</a>.
