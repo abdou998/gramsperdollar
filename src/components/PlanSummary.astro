@@ -1,15 +1,15 @@
 ---
 // A multi-day plan: what to eat when, daily totals, and the shopping list grouped by aisle.
-import { getPlan, getRecipe, storeStats, usd, num, monthLabel, STORE, PRICE_BASIS } from '../lib/data';
+import { getPlan, getRecipe, storeStats, usd, num, monthLabel, STORE, priceBasis } from '../lib/data';
 
-interface Props { slug: string; part: 'week' | 'shopping' }
-const { slug, part } = Astro.props;
+interface Props { slug: string; part: 'week' | 'shopping'; store?: string } // store: price the plan there (default: the site's default store)
+const { slug, part, store = STORE } = Astro.props;
 const plan = getPlan(slug);
-const st = (plan.stores as Record<string, any>)[STORE];
+const st = (plan.stores as Record<string, any>)[store];
 
 const meals = plan.meals.map((m) => {
   const r = getRecipe(m.recipe);
-  return { ...m, r, s: storeStats(r, STORE) };
+  return { ...m, r, s: storeStats(r, store) };
 });
 const checked = meals.map((m) => m.s?.prices_checked).filter(Boolean).sort()[0];
 
@@ -80,7 +80,7 @@ for (const row of st?.buy ?? []) {
       </table>
     </div>
     <p class="small"><strong>Already in most kitchens:</strong> {st.pantry.map((p: any) => p.item.replace(/ ground| salted/, '')).join(', ')}.</p>
-    <p class="small muted">{PRICE_BASIS}, checked {monthLabel(checked)}. Your store's prices will differ.</p>
+    <p class="small muted">{priceBasis(store)}, checked {monthLabel(checked)}. Your store's prices will differ.</p>
   </div>
 )}
 

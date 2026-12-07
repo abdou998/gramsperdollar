@@ -1,0 +1,34 @@
+# A 7-day lean, high-protein plan for one (January cut article).
+# Two prep sessions, because cooked chicken and rice keep 3-4 days in the fridge.
+name = "7-day high-protein meal plan for one"
+days = 7
+
+[[meals]]
+slot = "Breakfast (days 1-4)"
+recipe = "protein-pancake"
+servings = 4
+note = "Made fresh each morning"
+
+[[meals]]
+slot = "Breakfast (days 5-7)"
+recipe = "banana-oat-greek-yogurt-protein-bowl"
+servings = 3
+note = "Mix the yogurt and whey the night before, top in the morning"
+
+[[meals]]
+slot = "Lunch (days 1-4)"
+recipe = "lemon-rosemary-chicken-veg"
+servings = 4
+note = "Cook on prep day 1 (double the recipe)"
+
+[[meals]]
+slot = "Lunch (days 5-7)"
+recipe = "creamy-chicken-stuffed-sweet-potato"
+servings = 3
+note = "Cook on prep day 2 (1.5x the recipe)"
+
+[[meals]]
+slot = "Dinner (every day)"
+recipe = "chicken-lentil-rice-pot"
+servings = 7
+note = "One pot on each prep day"

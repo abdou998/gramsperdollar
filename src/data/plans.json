@@ -1,5 +1,2888 @@
 [
   {
+    "name": "7-day high-protein meal plan for one",
+    "slug": "january-cut",
+    "days": 7,
+    "meals": [
+      {
+        "slot": "Breakfast (days 1-4)",
+        "recipe": "protein-pancake",
+        "name": "High-protein whey pancake",
+        "servings": 4,
+        "note": "Made fresh each morning"
+      },
+      {
+        "slot": "Breakfast (days 5-7)",
+        "recipe": "banana-oat-greek-yogurt-protein-bowl",
+        "name": "Honeyed Banana Oat Greek Yogurt Protein Bowl",
+        "servings": 3,
+        "note": "Mix the yogurt and whey the night before, top in the morning"
+      },
+      {
+        "slot": "Lunch (days 1-4)",
+        "recipe": "lemon-rosemary-chicken-veg",
+        "name": "Lemon-rosemary chicken with grilled squash",
+        "servings": 4,
+        "note": "Cook on prep day 1 (double the recipe)"
+      },
+      {
+        "slot": "Lunch (days 5-7)",
+        "recipe": "creamy-chicken-stuffed-sweet-potato",
+        "name": "Creamy Chicken Stuffed Sweet Potatoes",
+        "servings": 3,
+        "note": "Cook on prep day 2 (1.5x the recipe)"
+      },
+      {
+        "slot": "Dinner (every day)",
+        "recipe": "chicken-lentil-rice-pot",
+        "name": "One-pot spiced chicken, red lentils and rice",
+        "servings": 7,
+        "note": "One pot on each prep day"
+      }
+    ],
+    "per_day": {
+      "protein_g": 137,
+      "kcal": 1531
+    },
+    "stores": {
+      "fredmeyer-or": {
+        "cost_per_day": 8.17,
+        "cost_total_used": 57.19,
+        "checkout_total": 145.47,
+        "buy": [
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Aura Cacia Rosemary Mint Aromatherapy Mist 4 fl oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 11.99,
+            "url": "https://www.kroger.com/p/x/0005138192158"
+          },
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.59,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Idahoan Roasted Garlic Mashed Potatoes pouch 4 oz",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0002970000147"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.29,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Red Sweet Potato (sold by weight, per lb)",
+            "grams_needed": 600,
+            "packs": 2,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004074"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "grams_needed": 2255,
+            "packs": 5,
+            "pack_price": 2.59,
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Fred Meyer Vitamin D Whole Milk Gallon 1 gal",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 4.29,
+            "url": "https://www.kroger.com/p/x/0001111040190"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111090406"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 7.29,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111010760"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Petite Diced Tomatoes 4 ct / 14.5 oz",
+            "grams_needed": 719,
+            "packs": 1,
+            "pack_price": 3.79,
+            "url": "https://www.kroger.com/p/x/0001111012669"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Royal Massor Dal Split Red Lentils 2 lb",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0074504200074"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 4.79,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 49.99,
+            "url": "https://www.kroger.com/p/x/0505628117902"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111078773"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 5.79,
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 25.36 fl oz (regular price - on sale at $8.99)",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 9.49,
+            "url": "https://www.kroger.com/p/x/0001111015145"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Paprika Shaker 3.75 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068309"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "McCormick Smoked Paprika 1.75 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 4.39,
+            "url": "https://www.kroger.com/p/x/0005210002276"
+          }
+        ]
+      },
+      "frys-az": {
+        "cost_per_day": 8.69,
+        "cost_total_used": 60.83,
+        "checkout_total": 133.86,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.55,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004088"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb (regular price - on sale at $2.99)",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 5.0,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Kroger Sweet Potato 3 lb",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.29,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.49,
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "grams_needed": 2255,
+            "packs": 5,
+            "pack_price": 2.59,
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Fry's Vitamin D Whole Milk Gallon 1 gal",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111042010"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0001111060903"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 7.29,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 4.69,
+            "url": "https://www.kroger.com/p/x/0001111010760"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Petite Diced Tomatoes 4 ct / 14.5 oz",
+            "grams_needed": 719,
+            "packs": 1,
+            "pack_price": 3.89,
+            "url": "https://www.kroger.com/p/x/0001111012669"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0001111089816"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 4.69,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Isopure Zero Carb 100% Whey Protein Isolate Powder Unflavored 14.32 oz",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 49.99,
+            "url": "https://www.kroger.com/p/x/0008909402629"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.29,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111089301"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 3.49,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 35.99,
+            "url": "https://www.kroger.com/p/x/0001111087882"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Paprika 2 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Chiquilín Smoked Paprika 2.64 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0841362601024"
+          }
+        ]
+      },
+      "heb-tx": {
+        "cost_per_day": 6.89,
+        "cost_total_used": 48.24,
+        "checkout_total": 112.78,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bananas (sold by the bunch; $0.49/lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.49,
+            "url": "https://www.heb.com/product-detail/x/377497"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Fresh Garlic bulb each (~40 g)",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 0.33,
+            "url": "https://www.heb.com/product-detail/x/325168"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Bell Pepper each",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.38,
+            "url": "https://www.heb.com/product-detail/x/325164"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Fresh Small Lemon each (~50 g used)",
+            "grams_needed": 100,
+            "packs": 2,
+            "pack_price": 0.5,
+            "url": "https://www.heb.com/product-detail/x/375185"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Steamable Green Beans 12 oz",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.24,
+            "url": "https://www.heb.com/product-detail/x/768344"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Fresh Sweet Potatoes (sold by weight; $1.14/lb)",
+            "grams_needed": 600,
+            "packs": 2,
+            "pack_price": 1.14,
+            "url": "https://www.heb.com/product-detail/x/318978"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper each",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.38,
+            "url": "https://www.heb.com/product-detail/x/318717"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Onions 3 lb bag",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 2.38,
+            "url": "https://www.heb.com/product-detail/x/449732"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Squash (sold by weight; $1.38/lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.38,
+            "url": "https://www.heb.com/product-detail/x/374745"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Goodness Gardens Fresh Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.78,
+            "url": "https://www.heb.com/product-detail/x/16845512"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "H-E-B Fresh Whole Carrots 2 lb bag",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.heb.com/product-detail/x/4833553"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Fresh Boneless Skinless Chicken Breasts Value Pack (avg 4.85 lb; $2.23/lb)",
+            "grams_needed": 2255,
+            "packs": 2,
+            "pack_price": 10.82,
+            "url": "https://www.heb.com/product-detail/x/372565"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "H-E-B Mild Cheddar Shredded Cheese 16 oz (regular price - was on sale at $3.99)",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 4.97,
+            "url": "https://www.heb.com/product-detail/x/947305"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Hill Country Fare Blended Nonfat Plain Greek Yogurt 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 3.28,
+            "url": "https://www.heb.com/product-detail/x/2262571"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Hill Country Fare Grade A Large White Eggs 12 ct (12 x 50 g edible)",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.heb.com/product-detail/x/313762"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Hill Country Fare Whole Milk 1 gal (~3900 g)",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 3.18,
+            "url": "https://www.heb.com/product-detail/x/314124"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "H-E-B Frozen Green Peas 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 1.38,
+            "url": "https://www.heb.com/product-detail/x/125656"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "H-E-B Enriched Long Grain White Rice 2 lb",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.62,
+            "url": "https://www.heb.com/product-detail/x/127178"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "H-E-B Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.18,
+            "url": "https://www.heb.com/product-detail/x/1527031"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "H-E-B Organics Chia Seeds 1 lb",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 3.44,
+            "url": "https://www.heb.com/product-detail/x/2160763"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "H-E-B Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 2.02,
+            "url": "https://www.heb.com/product-detail/x/15968546"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Hill Country Fare Diced Tomatoes 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 0.96,
+            "url": "https://www.heb.com/product-detail/x/15749043"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Hill Country Fare Walnut Halves & Pieces 6 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 3.88,
+            "url": "https://www.heb.com/product-detail/x/978122"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Dymatize ISO100 Hydrolyzed Whey Isolate Gourmet Vanilla 1.3 lb (~590 g)",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 42.48,
+            "url": "https://www.heb.com/product-detail/x/1565432"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Hill Country Fare Double Acting Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.08,
+            "url": "https://www.heb.com/product-detail/x/2657518"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Pure Ground Black Pepper 4 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 3.68,
+            "url": "https://www.heb.com/product-detail/x/125167"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Hill Country Fare Salted Butter Sticks 4 ct 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 2.98,
+            "url": "https://www.heb.com/product-detail/x/3539033"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Hill Country Fare Ground Cinnamon 1 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 0.53,
+            "url": "https://www.heb.com/product-detail/x/607760"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Hill Country Fare Ground Comino (cumin) 1.25 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.heb.com/product-detail/x/607761"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Italian Seasoning 0.75 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.08,
+            "url": "https://www.heb.com/product-detail/x/5156568"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Coarse Kosher Salt 4.4 lb",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 2.64,
+            "url": "https://www.heb.com/product-detail/x/1917502"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Extra Virgin Olive Oil 17 oz (~457 g)",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 8.28,
+            "url": "https://www.heb.com/product-detail/x/127074"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Hungarian Paprika 1.9 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.98,
+            "url": "https://www.heb.com/product-detail/x/8709502"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "H-E-B Smoked Paprika 1.9 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.48,
+            "url": "https://www.heb.com/product-detail/x/4384567"
+          }
+        ]
+      },
+      "kingsoopers-co": {
+        "cost_per_day": 7.56,
+        "cost_total_used": 52.95,
+        "checkout_total": 123.65,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.55,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.49,
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Kroger Sweet Potato 3 lb",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.29,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 2.89,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.49,
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "grams_needed": 2255,
+            "packs": 5,
+            "pack_price": 2.59,
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "King Soopers City Market Vitamin D Whole Milk Gallon 1 gal",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 3.69,
+            "url": "https://www.kroger.com/p/x/0001111050240"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0001111090406"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 4.29,
+            "url": "https://www.kroger.com/p/x/0001111010717"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 7.29,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011975"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.59,
+            "url": "https://www.kroger.com/p/x/0001111089816"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 4.79,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 39.99,
+            "url": "https://www.kroger.com/p/x/0505628117902"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111089301"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Italian Seasoning 0.60 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011751"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 3.49,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 24.99,
+            "url": "https://www.kroger.com/p/x/0001111009670"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Paprika 2 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Spicely Organics Smoked Paprika 16 oz (regular price - on sale at $25.49)",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 27.99,
+            "url": "https://www.kroger.com/p/x/0082699808012"
+          }
+        ]
+      },
+      "kroger-oh": {
+        "cost_per_day": 7.91,
+        "cost_total_used": 55.35,
+        "checkout_total": 123.76,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.69,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0000000004680"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Kroger Sweet Potato 3 lb",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.29,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 3.39,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "grams_needed": 2255,
+            "packs": 5,
+            "pack_price": 2.59,
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 2.09,
+            "url": "https://www.kroger.com/p/x/0001111060903"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 4.29,
+            "url": "https://www.kroger.com/p/x/0001111010717"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 7.29,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111040101"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011612"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.59,
+            "url": "https://www.kroger.com/p/x/0001111089816"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 4.79,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 39.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111089301"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Italian Seasoning 0.60 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011751"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 25.4 fl oz",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 9.49,
+            "url": "https://www.kroger.com/p/x/0001111004415"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Paprika 2 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Badia Smoked Paprika 2 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0003384400213"
+          }
+        ]
+      },
+      "kroger-tx": {
+        "cost_per_day": 7.98,
+        "cost_total_used": 55.86,
+        "checkout_total": 124.23,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.49,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $3.29)",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 3.89,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Squash Yellow (sold by weight, per lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.39,
+            "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Sweet Potato (sold by weight, per lb)",
+            "grams_needed": 600,
+            "packs": 2,
+            "pack_price": 1.29,
+            "url": "https://www.kroger.com/p/x/0000000004816"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "grams_needed": 2255,
+            "packs": 5,
+            "pack_price": 2.59,
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.79,
+            "url": "https://www.kroger.com/p/x/0001111060903"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 4.29,
+            "url": "https://www.kroger.com/p/x/0001111010717"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 7.29,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Vitamin D Whole Milk Gallon 1 gal",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111040101"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.19,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.49,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 1.0,
+            "url": "https://www.kroger.com/p/x/0001111011612"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.89,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.59,
+            "url": "https://www.kroger.com/p/x/0001111089816"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 4.79,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 42.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111089301"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 3.29,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 67.6 fl oz",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 24.99,
+            "url": "https://www.kroger.com/p/x/0001111016425"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Paprika 2 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.25,
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Badia Smoked Paprika 2 oz (regular price - on sale at $1.99)",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 2.19,
+            "url": "https://www.kroger.com/p/x/0003384400213"
+          }
+        ]
+      },
+      "ralphs-ca": {
+        "cost_per_day": 10.84,
+        "cost_total_used": 75.85,
+        "checkout_total": 162.05,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.69,
+            "url": "https://www.kroger.com/p/x/0000000004011"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0000000004066"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Bell Pepper 1 ct",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.kroger.com/p/x/0000000004689"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Kroger Fresh Lemons Bag 2 lb",
+            "grams_needed": 100,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111091188"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Kroger Garlic Bulbs 5 ct",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Kroger Sweet Potato 3 lb",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111022299"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Kroger Whole Carrots 2 lb",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111091622"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 3.49,
+            "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111001886"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Yellow Squash Tray 3 ct",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 2.5,
+            "url": "https://www.kroger.com/p/x/0085007650319"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
+            "grams_needed": 2255,
+            "packs": 3,
+            "pack_price": 10.0,
+            "url": "https://www.kroger.com/p/x/0001111070286"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111090406"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Sharp Cheddar Shredded Cheese Family Size 32 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 8.99,
+            "url": "https://www.kroger.com/p/x/0001111015120"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Ralphs Vitamin D Whole Milk Gallon 1 gal (regular price - on sale at $4.79)",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 4.99,
+            "url": "https://www.kroger.com/p/x/0001111040119"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 5.29,
+            "url": "https://www.kroger.com/p/x/0001111010760"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Kroger Frozen Sweet Green Peas 32 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.69,
+            "url": "https://www.kroger.com/p/x/0001111081918"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 5.29,
+            "url": "https://www.kroger.com/p/x/0001111076655"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Enriched Long Grain White Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.99,
+            "url": "https://www.kroger.com/p/x/0001111089875"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Petite Diced Tomatoes 4 ct / 14.5 oz",
+            "grams_needed": 719,
+            "packs": 1,
+            "pack_price": 4.19,
+            "url": "https://www.kroger.com/p/x/0001111012669"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Kroger Red Lentils 16 oz",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 3.69,
+            "url": "https://www.kroger.com/p/x/0001111089816"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Halves & Pieces Walnuts 9 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000703"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 6.99,
+            "url": "https://www.kroger.com/p/x/0001111008452"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Isopure Zero Carb 100% Whey Protein Isolate Powder Unflavored 14.32 oz",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 48.99,
+            "url": "https://www.kroger.com/p/x/0008909402629"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Kroger Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0001111090765"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 4.29,
+            "url": "https://www.kroger.com/p/x/0001111078773"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Cinnamon 1.94 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0001111011748"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Kroger Ground Cumin Shaker 1.62 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 3.99,
+            "url": "https://www.kroger.com/p/x/0001111068304"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Kroger Italian Seasoning Shaker 3 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 5.99,
+            "url": "https://www.kroger.com/p/x/0001111000317"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 4.19,
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 26.99,
+            "url": "https://www.kroger.com/p/x/0001111009670"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Smart Way Ground Paprika 2 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.5,
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "McCormick Smoked Paprika 1.75 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 5.49,
+            "url": "https://www.kroger.com/p/x/0005210002276"
+          }
+        ]
+      },
+      "walmart-ca": {
+        "cost_per_day": 7.35,
+        "cost_total_used": 51.48,
+        "checkout_total": 116.47,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Banana sold by weight ($0.50/lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.5,
+            "url": "https://www.walmart.com/search?q=fresh+bananas"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Bell Peppers 3 count ($2.97; ~119 g each)",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 0.99,
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Fresh Bulk Yellow Lemon each (regular price - on sale at $0.33; ~50 g juice + zest per lemon)",
+            "grams_needed": 100,
+            "packs": 2,
+            "pack_price": 0.68,
+            "url": "https://www.walmart.com/search?q=fresh+lemon+each"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Bell Pepper each (~119 g)",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.27,
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Fresh Rosemary 0.5 oz Clamshell",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.92,
+            "url": "https://www.walmart.com/search?q=fresh+rosemary"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Fresh Whole Carrots 2 lb Bag",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.26,
+            "url": "https://www.walmart.com/search?q=fresh+whole+carrots+2+lb"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 2.54,
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Squash sold by weight ($1.42/lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.42,
+            "url": "https://www.walmart.com/search?q=yellow+squash+fresh"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 0.64,
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Marketside Fresh Green Beans 12 oz",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.68,
+            "url": "https://www.walmart.com/search?q=fresh+green+beans"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Sweet Potatoes Whole Fresh 3 lb Bag",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 2.88,
+            "url": "https://www.walmart.com/ip/132720824"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Great Value All Natural Boneless Skinless Chicken Breasts 5 lb (Frozen)",
+            "grams_needed": 2255,
+            "packs": 1,
+            "pack_price": 14.94,
+            "url": "https://www.walmart.com/search?q=great+value+boneless+skinless+chicken+breasts"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Cage-Free Large White Eggs 12 count (12 x 50 g edible)",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.walmart.com/search?q=great+value+large+white+eggs"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 3.28,
+            "url": "https://www.walmart.com/search?q=great+value+plain+nonfat+greek+yogurt+32+oz"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Mild Cheddar Finely Shredded Cheese 16 oz",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 3.58,
+            "url": "https://www.walmart.com/ip/22057338"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Whole Vitamin D Milk 1 gallon (~3900 g)",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 3.68,
+            "url": "https://www.walmart.com/search?q=great+value+whole+milk+gallon"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Great Value Sweet Peas 12 oz (Frozen)",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 0.98,
+            "url": "https://www.walmart.com/search?q=great+value+frozen+sweet+peas"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.38,
+            "url": "https://www.walmart.com/search?q=great+value+old+fashioned+oats+42+oz"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Long Grain Enriched Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.82,
+            "url": "https://www.walmart.com/search?q=great+value+long+grain+white+rice"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Organic Chia Seeds 32 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 11.32,
+            "url": "https://www.walmart.com/search?q=great+value+chia+seeds"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Petite Diced Tomatoes in Tomato Juice 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 0.96,
+            "url": "https://www.walmart.com/search?q=great+value+diced+tomatoes+14.5+oz"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Red Lentils 1 lb",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 2.18,
+            "url": "https://www.walmart.com/search?q=red+lentils"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Walnuts Halves & Pieces 8 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.28,
+            "url": "https://www.walmart.com/search?q=great+value+walnut+halves+and+pieces"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Dymatize ISO100 Hydrolyzed Whey Isolate Gourmet Vanilla 20 servings (20 x 30 g; regular price - was on sale at $40.00)",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 42.48,
+            "url": "https://www.walmart.com/ip/189797385"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Great Value Double Acting Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.18,
+            "url": "https://www.walmart.com/search?q=great+value+baking+powder"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 3.58,
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Sweet Cream Salted Butter 4 sticks 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 3.06,
+            "url": "https://www.walmart.com/search?q=great+value+salted+butter+sticks"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Great Value Kosher Ground Cinnamon 2.5 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.27,
+            "url": "https://www.walmart.com/search?q=great+value+ground+cinnamon"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 4.37,
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.13,
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 2.97,
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g)",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 6.12,
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Great Value Paprika 2.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.13,
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Great Value Smoked Paprika 2 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 2.14,
+            "url": "https://www.walmart.com/search?q=great+value+smoked+paprika"
+          }
+        ]
+      },
+      "walmart-tx": {
+        "cost_per_day": 7.38,
+        "cost_total_used": 51.65,
+        "checkout_total": 115.99,
+        "buy": [
+          {
+            "item": "banana",
+            "aisle": "Produce",
+            "product": "Fresh Banana (sold by weight; regular price $0.50/lb - was on sale at $0.40/lb)",
+            "grams_needed": 590,
+            "packs": 2,
+            "pack_price": 0.5,
+            "url": "https://www.walmart.com/search?q=fresh+bananas"
+          },
+          {
+            "item": "yellow bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Bell Peppers 3 count ($2.97; price per pepper)",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 0.99,
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "item": "lemon juice and zest",
+            "aisle": "Produce",
+            "product": "Fresh Bulk Yellow Lemon each (regular price - on Rollback at $0.50; ~50 g used)",
+            "grams_needed": 100,
+            "packs": 2,
+            "pack_price": 0.74,
+            "url": "https://www.walmart.com/search?q=fresh+lemon+each"
+          },
+          {
+            "item": "red bell pepper",
+            "aisle": "Produce",
+            "product": "Fresh Red Bell Pepper each (regular price - was on sale at $1.42)",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 1.52,
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Fresh Rosemary 0.5 oz Clamshell",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.92,
+            "url": "https://www.walmart.com/search?q=fresh+rosemary"
+          },
+          {
+            "item": "carrots",
+            "aisle": "Produce",
+            "product": "Fresh Whole Carrots 2 lb Bag",
+            "grams_needed": 244,
+            "packs": 1,
+            "pack_price": 2.26,
+            "url": "https://www.walmart.com/search?q=fresh+whole+carrots+2+lb"
+          },
+          {
+            "item": "onion",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "grams_needed": 298,
+            "packs": 1,
+            "pack_price": 3.66,
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "item": "yellow squash",
+            "aisle": "Produce",
+            "product": "Fresh Yellow Squash (sold by weight; regular price $1.41/lb)",
+            "grams_needed": 392,
+            "packs": 1,
+            "pack_price": 1.41,
+            "url": "https://www.walmart.com/search?q=yellow+squash+fresh"
+          },
+          {
+            "item": "garlic",
+            "aisle": "Produce",
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "grams_needed": 37,
+            "packs": 1,
+            "pack_price": 0.42,
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "item": "green beans",
+            "aisle": "Produce",
+            "product": "Marketside Fresh Green Beans 12 oz",
+            "grams_needed": 220,
+            "packs": 1,
+            "pack_price": 2.58,
+            "url": "https://www.walmart.com/search?q=fresh+green+beans"
+          },
+          {
+            "item": "sweet potato",
+            "aisle": "Produce",
+            "product": "Sweet Potatoes Whole Fresh 3 lb Bag",
+            "grams_needed": 600,
+            "packs": 1,
+            "pack_price": 2.88,
+            "url": "https://www.walmart.com/ip/132720824"
+          },
+          {
+            "item": "chicken breast",
+            "aisle": "Meat",
+            "product": "Great Value All Natural Boneless Skinless Chicken Breasts 5 lb (Frozen)",
+            "grams_needed": 2255,
+            "packs": 1,
+            "pack_price": 14.94,
+            "url": "https://www.walmart.com/search?q=great+value+boneless+skinless+chicken+breasts"
+          },
+          {
+            "item": "greek yogurt plain nonfat",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+            "grams_needed": 681,
+            "packs": 1,
+            "pack_price": 3.28,
+            "url": "https://www.walmart.com/search?q=great+value+plain+nonfat+greek+yogurt+32+oz"
+          },
+          {
+            "item": "egg whole",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Large White Eggs 12 count (12 x 50 g edible) (regular price - on Rollback at $1.22)",
+            "grams_needed": 200,
+            "packs": 1,
+            "pack_price": 1.67,
+            "url": "https://www.walmart.com/search?q=great+value+large+white+eggs"
+          },
+          {
+            "item": "cheddar cheese",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Mild Cheddar Block Cheese 16 oz (grate it yourself)",
+            "grams_needed": 75,
+            "packs": 1,
+            "pack_price": 3.58,
+            "url": "https://www.walmart.com/ip/10452376"
+          },
+          {
+            "item": "milk whole",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Whole Vitamin D Milk 1 gallon (~3900 g)",
+            "grams_needed": 488,
+            "packs": 1,
+            "pack_price": 2.78,
+            "url": "https://www.walmart.com/search?q=great+value+whole+milk+gallon"
+          },
+          {
+            "item": "frozen peas",
+            "aisle": "Frozen",
+            "product": "Great Value Sweet Peas 12 oz (Frozen)",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 0.98,
+            "url": "https://www.walmart.com/search?q=great+value+frozen+sweet+peas"
+          },
+          {
+            "item": "rolled oats",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value 100% Whole Grain Old Fashioned Oats 42 oz",
+            "grams_needed": 120,
+            "packs": 1,
+            "pack_price": 4.18,
+            "url": "https://www.walmart.com/search?q=great+value+old+fashioned+oats+42+oz"
+          },
+          {
+            "item": "white rice",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Long Grain Enriched Rice 32 oz",
+            "grams_needed": 350,
+            "packs": 1,
+            "pack_price": 1.82,
+            "url": "https://www.walmart.com/search?q=great+value+long+grain+white+rice"
+          },
+          {
+            "item": "chia seeds",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Organic Chia Seeds 32 oz",
+            "grams_needed": 12,
+            "packs": 1,
+            "pack_price": 10.78,
+            "url": "https://www.walmart.com/search?q=great+value+chia+seeds"
+          },
+          {
+            "item": "diced tomatoes canned",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Petite Diced Tomatoes in Tomato Juice 14.5 oz",
+            "grams_needed": 719,
+            "packs": 2,
+            "pack_price": 0.96,
+            "url": "https://www.walmart.com/search?q=great+value+diced+tomatoes+14.5+oz"
+          },
+          {
+            "item": "red lentils",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Red Lentils 1 lb",
+            "grams_needed": 262,
+            "packs": 1,
+            "pack_price": 2.18,
+            "url": "https://www.walmart.com/search?q=red+lentils"
+          },
+          {
+            "item": "walnuts",
+            "aisle": "Dry goods and cans",
+            "product": "Great Value Walnuts Halves & Pieces 8 oz",
+            "grams_needed": 33,
+            "packs": 1,
+            "pack_price": 5.28,
+            "url": "https://www.walmart.com/search?q=great+value+walnut+halves+and+pieces"
+          },
+          {
+            "item": "whey protein isolate",
+            "aisle": "Protein powder",
+            "product": "Dymatize ISO100 Hydrolyzed Whey Isolate Gourmet Vanilla 20 servings (20 x 30 g; regular price - was on sale at $40.00)",
+            "grams_needed": 190,
+            "packs": 1,
+            "pack_price": 42.48,
+            "url": "https://www.walmart.com/ip/189797385"
+          }
+        ],
+        "pantry": [
+          {
+            "item": "baking powder",
+            "aisle": "Baking",
+            "product": "Great Value Double Acting Baking Powder 8.1 oz",
+            "grams_needed": 18,
+            "packs": 1,
+            "pack_price": 2.08,
+            "url": "https://www.walmart.com/search?q=great+value+baking+powder"
+          },
+          {
+            "item": "black pepper",
+            "aisle": "Oils and spices",
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "grams_needed": 6,
+            "packs": 1,
+            "pack_price": 3.58,
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "item": "butter salted",
+            "aisle": "Dairy and eggs",
+            "product": "Great Value Sweet Cream Salted Butter 4 sticks 16 oz",
+            "grams_needed": 16,
+            "packs": 1,
+            "pack_price": 2.74,
+            "url": "https://www.walmart.com/search?q=great+value+salted+butter+sticks"
+          },
+          {
+            "item": "cinnamon ground",
+            "aisle": "Oils and spices",
+            "product": "Great Value Kosher Ground Cinnamon 2.5 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.27,
+            "url": "https://www.walmart.com/search?q=great+value+ground+cinnamon"
+          },
+          {
+            "item": "cumin ground",
+            "aisle": "Oils and spices",
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 4.37,
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "item": "italian seasoning",
+            "aisle": "Oils and spices",
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "grams_needed": 2,
+            "packs": 1,
+            "pack_price": 1.08,
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "item": "kosher salt",
+            "aisle": "Oils and spices",
+            "product": "Great Value Coarse Kosher Salt 48 oz (sold as 3-pack $8.91; per box)",
+            "grams_needed": 26,
+            "packs": 1,
+            "pack_price": 2.97,
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          },
+          {
+            "item": "olive oil",
+            "aisle": "Oils and spices",
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g) (regular price - on Rollback at $5.48)",
+            "grams_needed": 118,
+            "packs": 1,
+            "pack_price": 6.12,
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "item": "paprika",
+            "aisle": "Oils and spices",
+            "product": "Great Value Paprika 2.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 1.08,
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "item": "smoked paprika",
+            "aisle": "Oils and spices",
+            "product": "Great Value Smoked Paprika 2 oz",
+            "grams_needed": 4,
+            "packs": 1,
+            "pack_price": 2.14,
+            "url": "https://www.walmart.com/search?q=great+value+smoked+paprika"
+          }
+        ]
+      }
+    }
+  },
+  {
     "name": "4-day high-protein meal prep for one",
     "slug": "meal-prep-for-one",
     "days": 4,

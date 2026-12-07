@@ -1,0 +1,148 @@
+---
+title: "Cheap High-Protein Meal Plan for Cutting: 7 Days"
+description: "A 7-day high-protein meal prep plan for a January cut, priced at real US supermarkets: cost per day, the shopping list at the cheapest store, lean picks."
+published: 2026-12-07
+recipes: ["protein-pancake", "banana-oat-greek-yogurt-protein-bowl", "lemon-rosemary-chicken-veg", "creamy-chicken-stuffed-sweet-potato", "chicken-lentil-rice-pot"]
+listRecipesAtEnd: false
+liveData: true
+---
+import PlanSummary from '../../components/PlanSummary.astro';
+import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { getPlan, getRecipe, storeRank, storeInfo, storeShort, rankUrl, usd, num, leanness, monthLabel, rankStores, bestFoods, allStoreIds, states } from '../../lib/data';
+
+export const P = 'january-cut';
+export const plan = getPlan(P);
+export const ps = plan.stores;
+export const ranked = Object.keys(ps).sort((a, b) => ps[a].cost_per_day - ps[b].cost_per_day);
+export const C = ranked[0];
+export const X = ranked[ranked.length - 1];
+export const cs = ps[C];
+export const missing = allStoreIds().filter((id) => !ps[id]);
+export const shortName = (id) => `${storeInfo(id).store} (${storeInfo(id).city})`;
+export const list = (a) => a.map((x, i) => <>{i > 0 && (i === a.length - 1 ? ' and ' : ', ')}{x}</>);
+export const share = Math.round((plan.per_day.protein_g * 4 / plan.per_day.kcal) * 100);
+export const slugs = [...new Set(plan.meals.map((m) => m.recipe))];
+export const meals = slugs.map(getRecipe);
+export const planMonths = [...new Set(ranked.flatMap((id) => meals.map((r) => r.stores[id]?.prices_checked)).filter(Boolean))].sort().map(monthLabel);
+export const cMonth = monthLabel([...meals.map((r) => r.stores[C]?.prices_checked).filter(Boolean)].sort().at(-1));
+export const perMeal = (id) => meals.map((r) => r.stores[id]);
+
+export const stateRows = states().map((s) => ({ ...s, ids: s.ids.filter((id) => ps[id]).sort((a, b) => ps[a].cost_per_day - ps[b].cost_per_day) })).filter((s) => s.ids.length >= 2);
+
+export const rankIds = rankStores().filter((id) => storeRank(id).length >= 10);
+export const leanAll = bestFoods(rankIds).filter((r) => leanness(r.protein_share).key === 'lean').slice(0, 5);
+export const leanC = storeRank(C).filter((r) => leanness(r.protein_share).key === 'lean');
+export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
+export const f1 = (x) => x.toFixed(1);
+
+A week of high-protein meal prep for a January cut costs about **{usd(cs.cost_per_day)} a day** in ingredients at the
+cheapest store we price, **{shortName(C)}**, for roughly **{plan.per_day.protein_g} g of protein** and {num(plan.per_day.kcal)} calories a day
+from three meals. The same week costs {usd(ps[X].cost_per_day)} a day at the priciest store we checked, {shortName(X)}.
+
+We built the plan from our own recipes, then priced every ingredient at {ranked.length} real US supermarkets.
+Prices were checked {list(planMonths)}.
+
+## The short answer
+
+- **Cost:** {usd(cs.cost_per_day)} a day, or {usd(cs.cost_total_used)} for the week, at {shortName(C)}. The first checkout is bigger
+  ({usd(cs.checkout_total)}) because you buy whole packs, and plenty carries over to the next week.
+- **Protein:** about {plan.per_day.protein_g} g a day, with {share}% of the calories coming from protein.
+- **Prep:** two short cook-ups, one before day 1 and one before day 5, because cooked chicken and rice keep 3 to 4 days in the fridge.
+- **Cheapest lean protein we've found:** {low(leanAll[0].name)} at {shortName(leanAll[0].store)}, {usd(leanAll[0].cost_per_30g)} for 30 g of protein.
+
+This is a set of recipes with honest numbers, not a diet. How much you should eat depends on you, so treat these three meals
+as the protein backbone of your day and add fruit, vegetables or extra portions as you need.
+
+## The week at a glance
+
+Breakfast changes halfway through so you're not eating the same thing seven days running. Lunch switches on prep day 2.
+Dinner is the same one-pot meal every day: one pot makes 4 portions, so it's two cook-ups for the whole week.
+
+<PlanSummary slug={P} part="week" store={C} />
+
+Costs in the table are per serving at {shortName(C)}.
+
+## What it costs at each store
+
+Same plan, same quantities, priced at each store. Cost per day counts only what the week actually uses; the checkout total is
+the first shop, whole packs included.
+
+<div class="scroll">
+<table>
+  <thead><tr><th>Store</th><th class="num">Per day</th><th class="num">Week</th><th class="num">First checkout</th></tr></thead>
+  <tbody>
+    {ranked.map((id) => (
+      <tr>
+        <td><a href={rankUrl(id)}>{storeInfo(id).store}</a> <span class="muted">{storeInfo(id).city}, {storeInfo(id).market}</span></td>
+        <td class="num">{usd(ps[id].cost_per_day)}</td>
+        <td class="num">{usd(ps[id].cost_total_used)}</td>
+        <td class="num">{usd(ps[id].checkout_total)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+
+Each store is one real store in one city, so this doesn't mean {storeInfo(X).store} is always pricier than {storeInfo(C).store}. Prices change between cities and states.
+The fair comparison is between stores in the same state:
+
+<ul>
+  {stateRows.map((s) => (
+    <li><strong>{s.state}:</strong> {list(s.ids.map((id) => <>{storeInfo(id).store} {usd(ps[id].cost_per_day)}</>))} a day
+      ({usd(ps[s.ids[s.ids.length - 1]].cost_total_used - ps[s.ids[0]].cost_total_used)} a week between the cheapest and priciest).</li>
+  ))}
+</ul>
+
+{missing.length > 0 && <p>We couldn't price the full plan at {list(missing.map(shortName))}, because we haven't priced every ingredient there yet.</p>}
+
+## Shopping list at {storeInfo(C).store}
+
+Everything for the seven days, at {shortName(C)}, grouped by aisle:
+
+<PlanSummary slug={P} part="shopping" store={C} />
+
+## The two prep sessions
+
+**Prep day 1 (covers days 1 to 4)**
+
+1. Start the dinner: <a href="/recipes/chicken-lentil-rice-pot">one-pot spiced chicken, red lentils and rice</a>. One pot makes 4 dinners.
+2. While it simmers, make a double batch of the <a href="/recipes/lemon-rosemary-chicken-veg">lemon-rosemary chicken with grilled squash</a>: 4 lunches.
+3. Portion everything into 8 containers.
+4. Breakfast is the <a href="/recipes/protein-pancake">high-protein whey pancake</a>, made fresh each morning. It takes a few minutes.
+
+**Prep day 2 (covers days 5 to 7)**
+
+1. Make the dinner pot again. You need 3 portions, so scale it down or make the full pot and freeze the spare.
+2. Bake the sweet potatoes and make the filling for the <a href="/recipes/creamy-chicken-stuffed-sweet-potato">creamy chicken stuffed sweet potatoes</a>: 3 lunches (1.5 times the recipe).
+3. Breakfast switches to the <a href="/recipes/banana-oat-greek-yogurt-protein-bowl">banana oat Greek yogurt protein bowl</a>. Mix the yogurt and whey the night before, add the toppings in the morning.
+
+## The cheapest lean proteins, if you want to swap
+
+Lean here means at least half the calories come from protein. These are the cheapest lean foods across every store we price,
+each at the store where it's cheapest:
+
+<ol>
+  {leanAll.map((r) => <li><strong>{r.name}</strong>: {f1(r.protein_per_dollar)} g of protein per $1, {usd(r.cost_per_30g)} for 30 g ({storeShort(r.store)})</li>)}
+</ol>
+
+{leanC.length > 0 && <p>At {shortName(C)} itself, the cheapest lean protein is <strong>{low(leanC[0].name)}</strong> ({usd(leanC[0].cost_per_30g)} for 30 g of protein){leanC.length > 1 && <>, then {low(leanC[1].name)} ({usd(leanC[1].cost_per_30g)})</>}. The full list is on our <a href={rankUrl(C)}>{storeInfo(C).store} {storeInfo(C).city} protein ranking</a>.</p>}
+
+Want to check a food we don't list? Put the price and pack size into the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.
+To see how protein prices are moving month to month, there's the <a href="/protein-price-index">Protein Price Index</a>, and the
+<a href="/cheapest-protein">league table of every store we price</a>.
+
+## The recipes
+
+Priced at {shortName(C)}, in the order they appear in the week:
+
+<RecipeList recipes={meals} store={C} />
+
+## How we priced it
+
+- **Real stores, regular prices.** One store per city, regular shelf prices (not sales), checked {list(planMonths)}. At {shortName(C)}, the newest prices are from {cMonth}.
+- **Cost per day** is what the week uses, worked out from the pack price. Pantry basics you probably already have (listed under the shopping list) count toward the cost per day but not the checkout total.
+- **Protein and calories** come from USDA FoodData Central or the product label, for the amounts in each recipe.
+- Prices change, and your store may differ. We recheck regularly and date every number.
+
+<CiteThis title="Cheap High-Protein Meal Plan for Cutting: 7 Days" path="/cheap-high-protein-meal-plan-for-cutting" />

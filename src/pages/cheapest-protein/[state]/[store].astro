@@ -6,7 +6,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CiteThis from '../../../components/CiteThis.astro';
 import { ogCard, OG_SIZE } from '../../../lib/og';
 import RecipeList from '../../../components/RecipeList.astro';
-import { rankStores, storeRank, leanness, usd, num, monthLabel, allRecipes, storeStats, storeInfo, rankUrl, stateSlug, states, stateUrl } from '../../../lib/data';
+import { rankStores, storeRank, leanness, usd, num, monthLabel, allRecipes, storeStats, storeInfo, rankUrl, stateSlug, states, stateUrl, getPlan } from '../../../lib/data';
 import { storeSlug } from '../../../lib/stores';
 
 
@@ -28,6 +28,7 @@ const meat = firstOf('Meat and fish');
 const dairy = firstOf('Dairy and eggs');
 const plant = firstOf('Plant');
 const priciest = rows.at(-1)!;
+const cutPlan = (getPlan('january-cut').stores as Record<string, { cost_per_day: number }>)[id];
 const max = top.protein_per_dollar;
 const groups = [...new Set(rows.map((r) => r.group))];
 // Shop-friendly product names: drop our notes in brackets.
@@ -92,6 +93,7 @@ const article = {
       Prices from {info.location}, checked {month}.
     </p>
     {store === 'Walmart' && <p class="small">Guide: <a href="/cheapest-protein-at-walmart">the cheapest protein at Walmart, and what to buy elsewhere</a></p>}
+    {cutPlan && <p class="small">Meal plan: <a href="/cheap-high-protein-meal-plan-for-cutting">a 7-day high-protein meal plan</a> costs {usd(cutPlan.cost_per_day)} a day here</p>}
     {siblings.length > 0 && (
       <p class="small">Also in {info.state}: {siblings.map((x, i) => <>{i > 0 && ', '}<a href={rankUrl(x)}>{storeInfo(x).store}</a></>)} · <a href={stateUrl(stateSlug(id))}>compare stores in {info.state}</a></p>
     )}
