@@ -17,7 +17,7 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] Cheapest Protein at Walmart: 21 foods ranked (2 Dec 2026) → /cheapest-protein-at-walmart
 - [x] Cheapest grocery store for protein, state by state (4 Dec 2026) → /cheapest-grocery-store-for-protein-by-state (updates itself as states are added)
 - [x] Cheap high-protein meal plan for a January cut: 7 days, cost per day at every store, shopping list at the cheapest store, cheapest lean proteins (7 Dec 2026) → /cheap-high-protein-meal-plan-for-cutting (plan: data/plans/january-cut.toml)
-- [ ] Cheapest high-protein grocery list: the 10 best-value protein foods at each store we price, cost of 30 g each, lean ones marked (live). Link store pages and the index.
+- [x] Cheapest high-protein grocery list: the 10 best-value protein foods at each store we price, cost of 30 g each, lean ones marked (14 Dec 2026) → /cheap-high-protein-grocery-list (every store ranking page links to its section)
 - [ ] Aldi vs Walmart: where is protein cheaper? (Houston: aldi-tx vs walmart-tx, food by food + a week of meals)
 - [ ] Kroger vs Walmart for protein (Houston: kroger-tx vs walmart-tx)
 - [ ] Cheapest protein at Aldi: foods ranked (aldi-tx)

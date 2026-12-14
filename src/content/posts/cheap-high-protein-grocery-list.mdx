@@ -1,0 +1,146 @@
+---
+title: "Cheap High-Protein Grocery List: Top 10 Foods by Store"
+description: "The 10 best-value protein foods at each US supermarket we price, with what 30 g of protein costs and the lean picks marked. Real shelf prices."
+published: 2026-12-14
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+---
+import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { rankStores, storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, bestFoods, storeIndex, storeStats, allRecipes } from '../../lib/data';
+
+export const IDX = storeIndex();
+export const IDS = [...IDX.map((x) => x.id), ...rankStores().filter((id) => storeRank(id).length >= 10 && !IDX.some((x) => x.id === id))];
+export const top10 = (id) => storeRank(id).slice(0, 10);
+export const isLean = (r) => leanness(r.protein_share).key === 'lean';
+export const low = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
+export const f1 = (x) => x.toFixed(1);
+export const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const at = (id) => `${storeInfo(id).store} in ${storeInfo(id).city}`;
+export const where = (id) => `${storeInfo(id).store} (${storeInfo(id).city})`;
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+export const yms = [...new Set(IDS.flatMap((id) => top10(id).map((r) => r.checked)))].sort();
+export const span = (() => { const a = monthLabel(yms[0]).split(' '), b = monthLabel(yms.at(-1)).split(' ');
+  return yms.length === 1 ? `in ${a.join(' ')}` : a[1] === b[1] ? `between ${a[0]} and ${b.join(' ')}` : `between ${a.join(' ')} and ${b.join(' ')}`; })();
+
+export const count = (() => { const m = new Map(); for (const id of IDS) for (const r of top10(id)) { const c = m.get(r.item) ?? { item: r.item, name: r.name, share: r.protein_share, protein_share: r.protein_share, n: 0 }; c.n++; m.set(r.item, c); } return [...m.values()]; })();
+export const everywhere = count.filter((c) => c.n === IDS.length);
+export const nearly = count.filter((c) => c.n < IDS.length && c.n >= IDS.length - 2).sort((a, b) => b.n - a.n);
+export const core = [...everywhere, ...nearly];
+export const cost30 = (item) => IDS.map((id) => storeRank(id).find((r) => r.item === item)).filter(Boolean).map((r) => r.cost_per_30g);
+export const best = bestFoods(IDS);
+export const bestOf = (item) => best.find((r) => r.item === item);
+export const leanBest = best.filter(isLean);
+export const cheapest = best[0];
+export const firsts = IDS.filter((id) => storeRank(id)[0].item === cheapest.item);
+export const stocked = IDS.filter((id) => storeRank(id).some((r) => r.item === cheapest.item));
+
+export const carbfat = core.filter((c) => leanness(c.share).key === 'carbfat');
+export const balanced = core.filter((c) => leanness(c.share).key === 'balanced');
+export const leanCount = (id) => top10(id).filter(isLean).length;
+export const lo = Math.min(...IDS.map((id) => top10(id).filter(isLean).length));
+export const hi = Math.max(...IDS.map((id) => top10(id).filter(isLean).length));
+export const leanStore = (id) => storeRank(id).find(isLean);
+export const leanRank = IDS.map((id) => ({ id, r: leanStore(id) })).filter((x) => x.r).sort((a, b) => a.r.cost_per_30g - b.r.cost_per_30g);
+export const haul = (id) => ({ cost: top10(id).reduce((a, r) => a + r.price, 0), protein: Math.round(top10(id).reduce((a, r) => a + r.protein_per_pack, 0)) });
+
+export const LEAD = IDX[0].id;
+export const meals = allRecipes().filter((r) => storeStats(r, LEAD)?.protein_g_per_dollar).sort((a, b) => storeStats(b, LEAD).protein_g_per_dollar - storeStats(a, LEAD).protein_g_per_dollar).slice(0, 4);
+
+The cheapest high-protein grocery list is almost the same at every supermarket we price:
+**{joinAnd(everywhere.map((c) => low(c.name)))}** make the top 10 at all {IDS.length} stores, and {joinAnd(nearly.map((c) => low(c.name)))} at nearly all of them.
+The single cheapest protein we've found is **{low(cheapest.name)} at {where(cheapest.store)}: 30 g of protein for {usd(cheapest.cost_per_30g)}**.
+
+Below is the top 10 for each store, with what 30 g of protein costs and the lean ones marked. Every number comes from real shelf
+prices at one named store per chain, checked {span}.
+
+## The short answer
+
+- **Your core list, wherever you shop:** {joinAnd(core.map((c) => low(c.name)))}.
+- **Cheapest protein of all:** {low(cheapest.name)}, {f1(cheapest.protein_per_dollar)} g of protein per $1 at {where(cheapest.store)}.
+  {firsts.length === stocked.length && stocked.length > 1 ? <>It's number one at every store where we have a price for it ({stocked.length} of {IDS.length}), so add it to the core list if your store sells it.</> : <>It's number one at {plural(firsts.length, 'store')} of the {IDS.length} we price.</>}
+- **Cheapest lean protein** (at least half the calories from protein): **{low(leanBest[0].name)}**, 30 g for {usd(leanBest[0].cost_per_30g)} at {where(leanBest[0].store)}.
+  {leanBest[1] && <>Next is {low(leanBest[1].name)} at {usd(leanBest[1].cost_per_30g)} at {at(leanBest[1].store)}.</>}
+- **The catch:** most of the cheapest foods aren't lean. Only {lo === hi ? lo : `${lo} ${hi - lo === 1 ? 'or' : 'to'} ${hi}`} of each store's top 10 get half their calories from protein.
+
+## The core list: what 30 g of protein costs
+
+These foods make the top 10 at {everywhere.length === core.length ? 'every store' : 'every store, or nearly every store,'} we price. The range is the cheapest and
+dearest store for 30 g of protein.
+
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Food</th><th class="num">30 g of protein costs</th><th>Cheapest at</th><th>Lean?</th></tr></thead>
+  <tbody>
+    {core.map((c) => { const v = cost30(c.item); const b = bestOf(c.item); return (
+      <tr>
+        <td>{c.name}</td>
+        <td class="num">{Math.min(...v) === Math.max(...v) ? usd(v[0]) : `${usd(Math.min(...v))} to ${usd(Math.max(...v))}`}</td>
+        <td>{where(b.store)}</td>
+        <td>{isLean(c) ? 'Yes' : 'No'}</td>
+      </tr>
+    ); })}
+  </tbody>
+</table>
+</div>
+
+{carbfat.length > 0 && <p>{joinAnd(carbfat.map((c) => low(c.name)))[0].toUpperCase() + joinAnd(carbfat.map((c) => low(c.name))).slice(1)} {carbfat.length === 1 ? 'makes' : 'make'} the list because {carbfat.length === 1 ? 'it is' : 'they are'} so cheap, not because {carbfat.length === 1 ? 'it is' : 'they are'} mostly protein: under a quarter of the calories come from protein. {carbfat.length === 1 ? 'It earns its' : 'They earn their'} place as the base of a meal.</p>}
+{balanced.length > 0 && <p>{joinAnd(balanced.map((c) => low(c.name)))[0].toUpperCase() + joinAnd(balanced.map((c) => low(c.name))).slice(1)} {balanced.length === 1 ? 'sits' : 'sit'} in the middle, with a quarter to half of the calories from protein.</p>}
+For protein without many extra calories, the cheap lean options are {joinAnd([...new Set(leanBest.map((r) => low(r.name)))].slice(0, 3))}.
+
+## Cheapest lean protein at each store
+
+Lean here means at least half the calories come from protein. This is the cheapest lean food at each store, cheapest first:
+
+<ol>
+  {leanRank.map((x) => <li><a href={rankUrl(x.id)}>{where(x.id)}</a>: {low(x.r.name)}, 30 g of protein for {usd(x.r.cost_per_30g)}</li>)}
+</ol>
+
+## The top 10 at each store
+
+Stores are in order of overall value (best first), from <a href="/cheapest-protein">our league table</a>. "Lean" marks foods where at least half
+the calories come from protein. The "one of each" total is a single pack of all 10 foods at that store, which is a fair way to see
+how much protein a basic shop buys, but pack sizes differ between stores, so compare totals within a store, not across them.
+
+{IDS.map((id) => { const h = haul(id); return (
+  <section aria-labelledby={`gl-${id}`}>
+    <h3 id={`gl-${id}`}>{storeInfo(id).store}, {storeInfo(id).city} ({storeInfo(id).market})</h3>
+    <ol>
+      {top10(id).map((r) => (
+        <li>
+          <strong>{r.name}</strong>: 30 g of protein for {usd(r.cost_per_30g)}
+          <span class="muted"> · {f1(r.protein_per_dollar)} g per $1{isLean(r) && <> · <strong>lean</strong></>}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="small">One of each: {usd(h.cost)} for about {h.protein.toLocaleString('en-US')} g of protein, {plural(leanCount(id), 'lean food')}. Prices checked {[...new Set(top10(id).map((r) => monthLabel(r.checked)))].join(' and ')}. <a href={rankUrl(id)}>Full {storeInfo(id).store} ranking</a></p>
+  </section>
+); })}
+
+## How to use the list
+
+- **Start with the core list.** It's cheap at every store, so you don't need to shop around to eat well on protein.
+- **Add one or two lean foods** if you're cutting or want fewer calories per gram of protein. The lean list above shows where
+  they're cheapest.
+- **Compare stores within your city.** We price one store per chain in each state, so a store in another city isn't a fair
+  comparison. In Houston we price several chains side by side: see the <a href="/cheapest-protein/texas">Texas comparison</a> and
+  the <a href="/cheapest-grocery-store-for-protein-by-state">state-by-state guide</a>.
+
+## What to cook with it
+
+The best-value recipes at {where(LEAD)}, the store at the top of our league table, best protein per dollar first:
+
+<RecipeList recipes={meals} store={LEAD} />
+
+## How we priced it
+
+- **Real stores:** {joinAnd(IDS.map(where))}. Prices checked {span}.
+- **Everyday brands, regular prices.** The store's own brand where it has one, shelf price rather than sales, whole pack as sold.
+- **Cost of 30 g of protein** = pack price ÷ protein in the pack × 30. Beans, lentils, rice, oats and meat are counted raw or dry.
+  Protein from USDA FoodData Central or the product label.
+- **One store per chain per state.** Your local store may differ a little. Full tables, pack sizes and product links are on each
+  store's ranking page.
+
+<CiteThis title="Cheap High-Protein Grocery List: Top 10 Foods by Store" path="/cheap-high-protein-grocery-list" />
