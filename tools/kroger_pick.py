@@ -17,7 +17,7 @@ OWN = {'kroger', 'simple truth', 'smart way', 'heritage farm', 'harris teeter', 
 OZ, LB = 28.35, 453.6
 PRODUCE = {'banana', 'lemon juice and zest', 'garlic', 'rosemary fresh', 'mint fresh', 'parsley fresh', 'yellow squash', 'green beans', 'carrots',
            'red bell pepper', 'yellow bell pepper', 'green bell pepper', 'onion', 'romaine lettuce', 'spinach fresh', 'avocado', 'tomato',
-           'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet', 'whole fish', 'cilantro fresh'}
+           'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet', 'whole fish', 'cilantro fresh', 'cherry tomatoes'}
 SKIP = ['sparkling', 'seltzer', 'water,', 'beverage', 'drink', 'toddler', 'baby food', 'puffs', 'dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing']
 # item: (words that must all appear in the description, extra words that rule a product out)
 MATCH = {
@@ -53,10 +53,10 @@ MATCH = {
  'chocolate chips': ('chocolate chips', ['cookie']),
  'whole fish': ('whole branzino|whole tilapia|whole red snapper|whole snapper|whole sea bream|whole porgy|whole sea bass|whole striped bass|whole fish',
                 ['fillet', 'smoked', 'canned', 'steak', 'catfish', 'cat food', 'dog', 'nugget', 'shrimp', 'whole foods']),
- 'cilantro fresh': ('cilantro', ['dried', 'flakes', 'lime', 'rice', 'salsa', 'paste', 'seasoning', 'chutney', 'hummus', 'dip']),
+ 'cilantro fresh': ('cilantro', ['dried', 'flakes', 'lime', 'rice', 'salsa', 'paste', 'seasoning', 'chutney', 'hummus', 'dip', 'recaito', 'cooking base', 'queso', 'verde', 'cheese', 'goya', 'chopped', 'freeze']),
  'spaghetti': ('spaghetti', ['squash', 'rings', 'canned', 'meatball', 'gluten', 'whole wheat', 'protein', 'thin', 'angel', 'organic', 'kit', 'dinner']),
- 'cherry tomatoes': ('cherry tomatoes|grape tomatoes', ['canned', 'organic', 'dried', 'sun', 'roasted', 'heirloom']),
- 'parmesan grated': ('grated parmesan|parmesan grated', ['shredded', 'romano', 'blend', 'organic', 'crisps', 'plant', 'vegan', 'garlic', 'bread', 'fresh']),
+ 'cherry tomatoes': ('cherry tomatoes|grape tomatoes', ['canned', 'organic', 'dried', 'sun', 'roasted', 'heirloom', 'mutti', 'ciliegini', 'cento', 'san marzano', 'sauce', 'can ']),
+ 'parmesan grated': ('grated parmesan|parmesan grated', ['shredded', 'romano', 'blend', 'organic', 'crisps', 'plant', 'vegan', 'garlic', 'bread', 'fresh', 'pepper', 'flakes', 'herb']),
  'tomato paste': ('tomato paste', ['organic', 'tube', 'double', 'basil', 'garlic', 'italian']),
  'garlic powder': ('garlic powder', ['salt', 'pepper', 'onion', 'parsley', 'organic']),
 }
