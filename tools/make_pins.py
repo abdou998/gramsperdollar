@@ -1,6 +1,7 @@
 # Pinterest pin images (1000x1500) for every priced recipe -> public/pins/<slug>.jpg.
 # Run after mealmath: python3 tools/make_pins.py  (needs Python Playwright + Chromium and node_modules for the fonts).
-# Two designs: <slug>.jpg (A: photo + tag + name) and <slug>-b.jpg (B: big price headline), so a recipe can get a fresh Pin later.
+# Three designs: <slug>.jpg (A: photo + tag + name), <slug>-b.jpg (B: big price headline) and <slug>-c.jpg (C: what it costs
+# at different stores), so a recipe can get fresh Pins over time (Pinterest favours new images).
 # Stock photos are labelled "stock photo" on the pin; Sanae's are not.
 import json, sys, pathlib, html
 from playwright.sync_api import sync_playwright
@@ -71,6 +72,40 @@ h2 {{ margin-top: 22px; font-family: S; font-weight: 500; font-size: 44px; line-
 <div class="foot"><span>Priced at {stores[sid]['store']}, {stores[sid]['city']}{'' if 'Sanae' in (r.get('image_credit') or '') else ' · stock photo'}</span><strong>gramsperdollar.com</strong></div>
 </body></html>'''
 
+def page_c(r):
+    st = sorted(((k, v) for k, v in r['stores'].items() if v.get('cost_per_serving')), key=lambda kv: kv[1]['cost_per_serving'])
+    rows = st[:3] + ([st[-1]] if len(st) > 3 else [])
+    name = r.get('seo_name') or r['name']
+    img = (ROOT / 'src/assets/images' / r['image']).as_uri()
+    trs = ''.join(f"<tr class='{'win' if i == 0 else ''}'><td>{stores[k]['store']}, {stores[k]['city']}</td><td>${v['cost_per_serving']:.2f}</td></tr>"
+                  + ("<tr class='gap'><td>…</td><td></td></tr>" if len(st) > 4 and i == 2 else '') for i, (k, v) in enumerate(rows))
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: B; src: url({(F/'bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2').as_uri()}) format('woff2'); font-weight: 200 800; }}
+@font-face {{ font-family: S; src: url({(F/'source-serif-4/files/source-serif-4-latin-opsz-normal.woff2').as_uri()}) format('woff2'); font-weight: 200 900; }}
+* {{ box-sizing: border-box; margin: 0; }}
+body {{ width: 1000px; height: 1500px; background: #f2f4ec; font-family: B; color: #1d2b20; overflow: hidden; }}
+.ph {{ position: absolute; left: 0; top: 0; width: 1000px; height: 780px; overflow: hidden; }}
+.ph img {{ width: 100%; height: 100%; object-fit: cover; }}
+.box {{ position: absolute; left: 50px; right: 50px; top: 700px; background: #fff; border-radius: 28px; padding: 44px 50px 36px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }}
+.kick {{ font-size: 30px; font-weight: 700; color: #3d6b35; letter-spacing: 1px; }}
+h1 {{ margin-top: 10px; font-size: {68 if len(name) < 32 else 56}px; line-height: 1.02; letter-spacing: -2px; font-weight: 800; }}
+h2 {{ margin-top: 18px; font-size: 36px; font-weight: 650; }}
+table {{ margin-top: 22px; width: 100%; border-collapse: collapse; font-size: 36px; }}
+td {{ padding: 14px 6px; border-top: 2px solid #e4ead8; }}
+td:last-child {{ text-align: right; font-weight: 800; }}
+tr.win td {{ background: #ffd23f; }}
+tr.win td:first-child {{ border-radius: 12px 0 0 12px; padding-left: 16px; }} tr.win td:last-child {{ border-radius: 0 12px 12px 0; padding-right: 16px; }}
+tr.gap td {{ color: #566454; padding: 2px 6px; border: 0; }}
+.foot {{ position: absolute; left: 70px; right: 70px; bottom: 44px; font-family: S; font-size: 30px; color: #566454; display: flex; justify-content: space-between; }}
+.foot strong {{ font-family: B; color: #1d2b20; }}
+</style></head><body>
+<div class="ph"><img src="{img}"></div>
+<div class="box"><div class="kick">SAME RECIPE, DIFFERENT STORES</div><h1>{html.escape(name)}</h1>
+<h2>{round(r['protein_g_per_serving'])} g protein a serving. What it costs:</h2>
+<table>{trs}</table></div>
+<div class="foot"><span>Real shelf prices, {len(st)} stores{'' if 'Sanae' in (r.get('image_credit') or '') else ' · stock photo'}</span><strong>gramsperdollar.com</strong></div>
+</body></html>'''
+
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1000, 'height': 1500})
     for r in recipes:
@@ -79,5 +114,7 @@ with sync_playwright() as p:
         pg.screenshot(path=str(OUT / f"{r['slug']}.jpg"), type='jpeg', quality=86)
         f.write_text(page_b(r)); pg.goto(f.as_uri()); pg.wait_for_timeout(400)
         pg.screenshot(path=str(OUT / f"{r['slug']}-b.jpg"), type='jpeg', quality=86)
+        f.write_text(page_c(r)); pg.goto(f.as_uri()); pg.wait_for_timeout(400)
+        pg.screenshot(path=str(OUT / f"{r['slug']}-c.jpg"), type='jpeg', quality=86)
         print(r['slug'])
     b.close()

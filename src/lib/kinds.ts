@@ -19,7 +19,7 @@ const PROTEINS: (Kind & { match: RegExp })[] = [
   { key: 'pork', label: 'Pork', icon: 'ham', match: /pork|\bham\b|bacon|sausage/ },
   { key: 'shrimp', label: 'Shrimp', icon: 'shrimp', match: /shrimp|prawn/ },
   { key: 'fish', label: 'Fish', icon: 'fish', match: /salmon|tuna|\bcod\b|tilapia|pollock|sardine|fish/ },
-  { key: 'protein-powder', label: 'Protein powder', icon: 'dumbbell', match: /whey|casein|protein powder/ },
+  { key: 'whey-protein', label: 'Whey protein', icon: 'dumbbell', match: /whey|casein|protein powder/ },
   { key: 'eggs', label: 'Eggs', icon: 'egg', match: /\begg/ },
   { key: 'dairy', label: 'Dairy', icon: 'milk', match: /yogurt|cottage|skyr|quark|milk|cheese/ },
   { key: 'beans', label: 'Beans & lentils', icon: 'bean', match: /lentil|bean|chickpea|tofu|tempeh|edamame|seitan|pea protein/ },

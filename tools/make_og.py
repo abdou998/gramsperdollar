@@ -58,29 +58,33 @@ def wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
     return lines + [cur] if cur else lines
 
 
-def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]], unit_note: str, best: str = "max") -> None:
-    """bars: (label, value, value text). best: which bar is highlighted yellow ('max' or 'min')."""
+def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]], unit_note: str, best: str = "max", size: tuple[int, int] = (1200, 675), out: Path | None = None) -> None:
+    """bars: (label, value, value text). best: which bar is highlighted yellow ('max' or 'min').
+    size: (1200, 675) share card, or (1000, 1500) for a Pinterest pin; out: folder (default public/og)."""
+    W, H = size
+    tall = H > W
     im = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(im)
     x0 = 64
-    d.text((x0, 48), kicker.upper(), font=font(24), fill=BASIL)
-    tf = font(54)
+    d.text((x0, 48), kicker.upper(), font=font(34 if tall else 24), fill=BASIL)
+    tf = font(74 if tall else 54)
     lines = wrap(d, title, tf, W - 2 * x0)
     if len(lines) > 2:
-        tf = font(44)
+        tf = font(60 if tall else 44)
         lines = wrap(d, title, tf, W - 2 * x0)[:3]
-    y = 86
+    y = 104 if tall else 86
     for ln in lines:
         d.text((x0, y), ln, font=tf, fill=INK)
         y += int(tf.size * 1.08)
     # chart
     top, bottom = y + 22, H - 78
     n = max(1, len(bars))
-    row = min(52, (bottom - top) / n)
+    row = min(110 if tall else 52, (bottom - top) / n)
     bh = row * 0.68
-    lf, vf = font(int(min(26, row * 0.55)), False), font(int(min(26, row * 0.55)))
+    fs = 36 if tall else 26
+    lf, vf = font(int(min(fs, row * 0.55)), False), font(int(min(fs, row * 0.55)))
     label_w = max(d.textlength(b[0], font=lf) for b in bars) + 18 if bars else 0
-    label_w = min(label_w, 430)
+    label_w = min(label_w, 470 if tall else 430)
     vmax = max(b[1] for b in bars) or 1
     pick = max(bars, key=lambda b: b[1]) if best == "max" else min(bars, key=lambda b: b[1])
     span = W - x0 - label_w - x0 - 120
@@ -98,10 +102,11 @@ def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]],
     d.line((x0, H - 62, W - x0, H - 62), fill=RULE, width=2)
     d.rounded_rectangle((x0, H - 50, x0 + 58, H - 16), radius=8, fill=TAG)
     d.text((x0 + 29, H - 33), "g/$", font=font(22), fill=INK, anchor="mm")
-    d.text((x0 + 72, H - 33), "gramsperdollar.com", font=font(26), fill=INK, anchor="lm")
-    d.text((W - x0, H - 33), unit_note, font=font(22, False), fill=MUTED, anchor="rm")
-    OUT.mkdir(parents=True, exist_ok=True)
-    im.save(OUT / f"{name}.png", optimize=True)
+    d.text((x0 + 72, H - 33), "gramsperdollar.com", font=font(30 if tall else 26), fill=INK, anchor="lm")
+    d.text((W - x0, H - 33), unit_note, font=font(26 if tall else 22, False), fill=MUTED, anchor="rm")
+    dest = out or OUT
+    dest.mkdir(parents=True, exist_ok=True)
+    im.save(dest / f"{name}.png")
 
 
 def main() -> None:
@@ -166,7 +171,27 @@ def main() -> None:
     tb = sorted(best.values(), reverse=True)[:6]
     card("protein-per-dollar-calculator", "Free calculator", "How much protein does $1 buy? Check any food in seconds",
          [(n, v, f"{v:.1f} g") for v, n in tb], "Best prices we've found, g protein per $1")
-    print(f"wrote {len(list(OUT.glob('*.png')))} images to {OUT.relative_to(ROOT)}")
+    # Tall versions for Pinterest (public/pins/data-*.png).
+    PINS = ROOT / "public" / "pins"
+    tall = dict(size=(1000, 1500), out=PINS)
+    card("data-protein-price-index", f"Protein Price Index · {mon}", f"What 300 g of protein costs at {len(basket)} US supermarkets",
+         bars, "30 g protein from each of 10 foods", best="min", **tall)
+    card("data-cheapest-store-by-state", f"State by state · {mon}", "The cheapest grocery store for protein in every state we track",
+         [(l, c, f"${c:.2f}") for l, c in st_bars], "Cost of 300 g of protein", best="min", **tall)
+    cheap30 = {}
+    for i, rows in rank.items():
+        for r in rows:
+            c30 = 30 / r["protein_per_dollar"]
+            if (r.get("protein_share") or 0) < 0.15:
+                continue  # rice, oats etc. are cheap but mostly carbs
+            if r["item"] not in cheap30 or c30 < cheap30[r["item"]][0]:
+                cheap30[r["item"]] = (c30, plain(r["name"]))
+    cb = sorted(cheap30.values())[:8]
+    card("data-cheapest-protein-foods", f"Cheap high-protein grocery list · {mon}", "The cheapest ways to buy 30g of protein in the US right now",
+         [(n, c, f"${c:.2f}") for c, n in cb], "Cost of 30 g protein, best store", best="min", **tall)
+    card("data-protein-calculator", "Free calculator", "How much protein does $1 buy? Check any food in seconds",
+         [(n, v, f"{v:.1f} g") for v, n in tb], "Best price found, g protein per $1", **tall)
+    print(f"wrote {len(list(OUT.glob('*.png')))} images to {OUT.relative_to(ROOT)} + 4 tall pins")
 
 
 if __name__ == "__main__":

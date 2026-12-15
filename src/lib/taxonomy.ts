@@ -34,7 +34,7 @@ const mainTitles: Record<string, [string, string]> = {
   'pork': ['High-Protein Pork Meal Prep Recipes', 'Pork recipes for meal prep, each costed at a real store.'],
   'shrimp': ['High-Protein Shrimp Meal Prep Recipes', 'Shrimp recipes for meal prep, each costed at a real store.'],
   'fish': ['High-Protein Fish Meal Prep Recipes', 'Fish recipes for meal prep, each costed at a real store.'],
-  'protein-powder': ['Recipes With Protein Powder, Costed per Serving', 'Breakfasts and snacks made with whey protein powder, with cost per serving and protein per dollar.'],
+  'whey-protein': ['Whey Protein Recipes, Costed per Serving', 'High-protein breakfasts and snacks made with whey protein powder, with cost per serving and protein per dollar at real stores.'],
   'eggs': ['High-Protein Egg Recipes for Meal Prep', 'Egg-based recipes for meal prep, each costed at a real store.'],
   'dairy': ['High-Protein Greek Yogurt and Dairy Recipes', 'Recipes where Greek yogurt, milk or cheese bring most of the protein, each costed at a real store.'],
   'beans': ['High-Protein Bean and Lentil Recipes', 'Recipes where beans or lentils bring most of the protein, each costed at a real store.'],

@@ -46,19 +46,10 @@
     },
     "stores": {
       "fredmeyer-or": {
-        "cost_per_day": 8.21,
-        "cost_total_used": 57.5,
-        "checkout_total": 144.07,
+        "cost_per_day": 8.54,
+        "cost_total_used": 59.8,
+        "checkout_total": 134.06,
         "buy": [
-          {
-            "item": "rosemary fresh",
-            "aisle": "Produce",
-            "product": "Aura Cacia Rosemary Mint Aromatherapy Mist 4 fl oz",
-            "grams_needed": 3,
-            "packs": 1,
-            "pack_price": 11.99,
-            "url": "https://www.kroger.com/p/x/0005138192158"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -98,11 +89,11 @@
           {
             "item": "garlic",
             "aisle": "Produce",
-            "product": "Idahoan Roasted Garlic Mashed Potatoes pouch 4 oz",
+            "product": "Kroger Garlic Bulbs 5 ct",
             "grams_needed": 37,
             "packs": 1,
-            "pack_price": 1.5,
-            "url": "https://www.kroger.com/p/x/0002970000147"
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0001111002824"
           },
           {
             "item": "carrots",
@@ -130,6 +121,15 @@
             "packs": 2,
             "pack_price": 1.99,
             "url": "https://www.kroger.com/p/x/0000000004074"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
           },
           {
             "item": "yellow squash",
@@ -260,11 +260,11 @@
           {
             "item": "whey protein isolate",
             "aisle": "Protein powder",
-            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "grams_needed": 190,
             "packs": 1,
-            "pack_price": 49.99,
-            "url": "https://www.kroger.com/p/x/0505628117902"
+            "pack_price": 47.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
           }
         ],
         "pantry": [
@@ -991,9 +991,9 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_day": 7.58,
-        "cost_total_used": 53.09,
-        "checkout_total": 120.14,
+        "cost_per_day": 8.22,
+        "cost_total_used": 57.57,
+        "checkout_total": 125.14,
         "buy": [
           {
             "item": "banana",
@@ -1205,11 +1205,11 @@
           {
             "item": "whey protein isolate",
             "aisle": "Protein powder",
-            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "grams_needed": 190,
             "packs": 1,
-            "pack_price": 39.99,
-            "url": "https://www.kroger.com/p/x/0505628117902"
+            "pack_price": 44.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
           }
         ],
         "pantry": [
@@ -1936,9 +1936,9 @@
         ]
       },
       "ralphs-ca": {
-        "cost_per_day": 10.81,
-        "cost_total_used": 75.68,
-        "checkout_total": 162.35,
+        "cost_per_day": 10.84,
+        "cost_total_used": 75.85,
+        "checkout_total": 162.05,
         "buy": [
           {
             "item": "banana",
@@ -1988,11 +1988,11 @@
           {
             "item": "garlic",
             "aisle": "Produce",
-            "product": "Kroger Herb and Garlic Marinade 12 fl oz",
+            "product": "Kroger Garlic Bulbs 5 ct",
             "grams_needed": 37,
             "packs": 1,
-            "pack_price": 2.79,
-            "url": "https://www.kroger.com/p/x/0001111072841"
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
           },
           {
             "item": "sweet potato",
@@ -2915,19 +2915,10 @@
     },
     "stores": {
       "fredmeyer-or": {
-        "cost_per_day": 7.92,
-        "cost_total_used": 31.69,
-        "checkout_total": 109.86,
+        "cost_per_day": 8.26,
+        "cost_total_used": 33.03,
+        "checkout_total": 99.85,
         "buy": [
-          {
-            "item": "rosemary fresh",
-            "aisle": "Produce",
-            "product": "Aura Cacia Rosemary Mint Aromatherapy Mist 4 fl oz",
-            "grams_needed": 3,
-            "packs": 1,
-            "pack_price": 11.99,
-            "url": "https://www.kroger.com/p/x/0005138192158"
-          },
           {
             "item": "banana",
             "aisle": "Produce",
@@ -2967,11 +2958,11 @@
           {
             "item": "garlic",
             "aisle": "Produce",
-            "product": "Idahoan Roasted Garlic Mashed Potatoes pouch 4 oz",
+            "product": "Kroger Garlic Bulbs 5 ct",
             "grams_needed": 21,
             "packs": 1,
-            "pack_price": 1.5,
-            "url": "https://www.kroger.com/p/x/0002970000147"
+            "pack_price": 2.99,
+            "url": "https://www.kroger.com/p/x/0001111002824"
           },
           {
             "item": "carrots",
@@ -2990,6 +2981,15 @@
             "packs": 1,
             "pack_price": 2.19,
             "url": "https://www.kroger.com/p/x/0001111091682"
+          },
+          {
+            "item": "rosemary fresh",
+            "aisle": "Produce",
+            "product": "Simple Truth Organic Rosemary 0.5 oz",
+            "grams_needed": 3,
+            "packs": 1,
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111001886"
           },
           {
             "item": "yellow squash",
@@ -3075,11 +3075,11 @@
           {
             "item": "whey protein isolate",
             "aisle": "Protein powder",
-            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "grams_needed": 100,
             "packs": 1,
-            "pack_price": 49.99,
-            "url": "https://www.kroger.com/p/x/0505628117902"
+            "pack_price": 47.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
           }
         ],
         "pantry": [
@@ -3644,9 +3644,9 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_day": 7.37,
-        "cost_total_used": 29.48,
-        "checkout_total": 85.97,
+        "cost_per_day": 7.96,
+        "cost_total_used": 31.83,
+        "checkout_total": 90.97,
         "buy": [
           {
             "item": "banana",
@@ -3804,11 +3804,11 @@
           {
             "item": "whey protein isolate",
             "aisle": "Protein powder",
-            "product": "Myprotein Clear Whey Isolate Lemonade 1.1 lb",
+            "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "grams_needed": 100,
             "packs": 1,
-            "pack_price": 39.99,
-            "url": "https://www.kroger.com/p/x/0505628117902"
+            "pack_price": 44.99,
+            "url": "https://www.kroger.com/p/x/0008909402626"
           }
         ],
         "pantry": [
@@ -4373,9 +4373,9 @@
         ]
       },
       "ralphs-ca": {
-        "cost_per_day": 10.7,
-        "cost_total_used": 42.8,
-        "checkout_total": 115.12,
+        "cost_per_day": 10.72,
+        "cost_total_used": 42.9,
+        "checkout_total": 114.82,
         "buy": [
           {
             "item": "banana",
@@ -4425,11 +4425,11 @@
           {
             "item": "garlic",
             "aisle": "Produce",
-            "product": "Kroger Herb and Garlic Marinade 12 fl oz",
+            "product": "Kroger Garlic Bulbs 5 ct",
             "grams_needed": 21,
             "packs": 1,
-            "pack_price": 2.79,
-            "url": "https://www.kroger.com/p/x/0001111072841"
+            "pack_price": 2.49,
+            "url": "https://www.kroger.com/p/x/0001111002824"
           },
           {
             "item": "carrots",

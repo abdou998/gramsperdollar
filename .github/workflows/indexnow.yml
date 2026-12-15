@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: 'npm' }
       - name: Build (for the sitemap)
-        run: npm ci && npx astro build
+        run: npm ci && npx astro build && python3 tools/check_redirects.py
       - name: Wait for the Cloudflare deploy
         run: sleep 90
       - name: Submit

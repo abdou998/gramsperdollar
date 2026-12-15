@@ -18,14 +18,16 @@ OZ, LB = 28.35, 453.6
 PRODUCE = {'banana', 'lemon juice and zest', 'garlic', 'rosemary fresh', 'mint fresh', 'parsley fresh', 'yellow squash', 'green beans', 'carrots',
            'red bell pepper', 'yellow bell pepper', 'green bell pepper', 'onion', 'romaine lettuce', 'spinach fresh', 'avocado', 'tomato',
            'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet', 'whole fish', 'cilantro fresh', 'cherry tomatoes'}
-SKIP = ['sparkling', 'seltzer', 'water,', 'beverage', 'drink', 'toddler', 'baby food', 'puffs', 'dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing']
+SKIP = ['sparkling', 'seltzer', 'water,', 'beverage', 'drink', 'toddler', 'baby food', 'puffs', 'dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing',
+        'dishwashing', 'dish soap', 'detergent', 'cleaner', 'scent', 'aromatherapy', 'mist', 'essential oil', 'air freshener', 'salsa', 'marinade', 'gerber', '2nd foods', 'stage 2', 'pouch', 'happy baby', 'months', 'puree', 'toddler']
 # item: (words that must all appear in the description, extra words that rule a product out)
 MATCH = {
- 'whey protein isolate': ('whey', []), 'egg whole': ('large egg', []), 'milk whole': ('whole milk gallon', ['buttermilk', 'cultured', 'chocolate', 'strawberry', 'lactose', 'ultra', 'a2', 'goat']),
+ 'whey protein isolate': ('whey', ['clear whey', 'lemonade', 'dragonfruit', 'fruit', 'juice', 'bar', 'drink', 'shake']), 'egg whole': ('large egg', []), 'milk whole': ('whole milk gallon', ['buttermilk', 'cultured', 'chocolate', 'strawberry', 'lactose', 'ultra', 'a2', 'goat']),
  'banana': ('banana', ['organic', 'red', 'plantain', 'chips']), 'butter salted': ('salted butter', ['unsalted']),
  'baking powder': ('baking powder', []), 'cinnamon ground': ('ground cinnamon', []),
  'chicken breast': ('boneless skinless chicken breast', ['frozen', 'tenderloin', 'thin']), 'olive oil': ('extra virgin olive oil', ['spray']),
- 'lemon juice and zest': ('lemon', ['juice', 'organic', 'lime', 'soda', 'tea', 'pepper']), 'garlic': ('garlic', ['minced', 'powder', 'salt', 'peeled', 'organic', 'toast', 'bread', 'supplement', 'supports', 'capsule', 'frozen', 'butter', 'sauce', 'cheese', 'chicken', 'pork']),
+ 'lemon juice and zest': ('lemon', ['juice', 'organic', 'lime', 'soda', 'tea', 'pepper', 'snaps', 'cookie', 'wafer', 'cake', 'curd', 'candy', 'drop', 'yogurt', 'bar']), 'garlic': ('garlic', ['minced', 'powder', 'salt', 'peeled', 'organic', 'toast', 'bread', 'supplement', 'supports', 'capsule', 'frozen', 'butter', 'sauce', 'cheese', 'chicken', 'pork',
+                                      'potato', 'mashed', 'knots', 'texas', 'paste', 'diced', 'chopped', 'elephant', 'tube', 'onion', 'herb']),
  'rosemary fresh': ('rosemary', ['ground', 'leaves', 'dried', 'pork', 'chicken', 'roast', 'turkey', 'bread', 'crackers', 'oil', 'cheese', 'wine', 'salt']), 'kosher salt': ('kosher salt', []),
  'black pepper': ('ground black pepper', []), 'yellow squash': ('squash', ['butternut', 'spaghetti', 'acorn', 'organic', 'zucchini']),
  'green beans': ('green beans', ['canned', 'french style', 'frozen', 'cut green']), 'carrots': ('carrots', ['baby', 'shredded', 'chips', 'organic']),
@@ -43,13 +45,13 @@ MATCH = {
  'chicken thigh boneless': ('boneless skinless chicken thigh', []), 'pork loin': ('pork loin', ['tenderloin', 'marinated', 'ribs', 'filet', 'seasoned', 'garlic', 'lemon']),
  'tofu firm': ('firm tofu', []), 'cottage cheese': ('cottage cheese', []), 'peanut butter': ('creamy peanut butter', ['reduced', 'natural']),
  'quinoa': ('quinoa', ['protein', 'rice', 'blend', 'microwav']), 'romaine lettuce': ('romaine', ['salad kit', 'caesar']),
- 'spinach fresh': ('spinach', ['frozen', 'blend', 'kale', 'dip', 'wheels', 'pasta', 'wrap', 'artichoke']), 'avocado': ('avocado', ['organic', 'oil', 'guacamole', 'mini']),
+ 'spinach fresh': ('spinach', ['frozen', 'blend', 'kale', 'dip', 'wheels', 'pasta', 'wrap', 'artichoke']), 'avocado': ('avocado', ['organic', 'oil', 'guacamole', 'mini', 'frozen', 'diced', 'squeeze', 'tray', 'dressing', 'chips', 'straws', 'kettle', 'salad', 'ranch', 'verde', 'dip']),
  'tomato': ('roma tomato', ['crushed', 'canned', 'paste', 'diced', 'can']), 'cucumber': ('cucumber', ['organic', 'mini', 'english', 'baby', 'water', 'lacroix', 'sparkling', 'salad', 'yogurt', 'lotion']), 'feta cheese': ('feta', ['dairy free', 'vegan', 'plant']),
  'mustard yellow': ('yellow mustard', []), 'blueberries': ('blueberries', ['frozen', 'dried', 'organic']),
  'blackberries': ('blackberries', ['frozen', 'organic', 'strawberr']), 'pumpkin seeds': ('pepitas|pumpkin seeds', []),
  'granola': ('granola', ['bar', 'bites']), 'sweet potato': ('sweet potato', ['cut', 'fries', 'chips', 'organic', 'mashed', 'frozen', 'wedge', 'maple', 'pecan']),
  'cheddar cheese': ('cheddar', ['cracker', 'crackers', 'popcorn']), 'potatoes russet': ('russet potato', ['shredded', 'organic', 'mashed']),
- 'green bell pepper': ('green bell pepper', ['organic']), 'parsley fresh': ('parsley', ['flakes', 'dried']),
+ 'green bell pepper': ('green bell pepper', ['organic']), 'parsley fresh': ('parsley', ['flakes', 'dried', 'potato', 'mashed', 'butter', 'pasta', 'seasoning', 'soup', 'rice', 'noodle', 'salt', 'garlic', 'chicken', 'cheese', 'bread']),
  'chocolate chips': ('chocolate chips', ['cookie']),
  'whole fish': ('whole branzino|whole tilapia|whole red snapper|whole snapper|whole sea bream|whole porgy|whole sea bass|whole striped bass|whole fish',
                 ['fillet', 'smoked', 'canned', 'steak', 'catfish', 'cat food', 'dog', 'nugget', 'shrimp', 'whole foods']),

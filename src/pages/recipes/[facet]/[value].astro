@@ -8,6 +8,7 @@ import CategoryLinks from '../../../components/CategoryLinks.astro';
 import { publishedCategories, duplicatesAll, type Category } from '../../../lib/taxonomy';
 import { storeStats, homeStore, storeShort, storeInfo, usd, allRecipes } from '../../../lib/data';
 import { STORE_LISTS_INDEXED_FROM } from '../../../lib/taxonomy';
+import { rankStores, storeRank, rankUrl } from '../../../lib/data';
 
 export function getStaticPaths() {
   return publishedCategories().map((c) => {
@@ -36,6 +37,12 @@ const intro = `${recipes.length} recipes, ${Math.min(...prot)} to ${Math.max(...
   + `Best value right now: ${/\s[A-Z]/.test(best.name) ? best.name : best.name.charAt(0).toLowerCase() + best.name.slice(1)}, ${bestS.protein_g_per_dollar} g of protein per $1${c.store ? '' : ` at ${storeShort(at(best))}`}.`;
 const description = `${recipes.length} ${c.description.charAt(0).toLowerCase() + c.description.slice(1).replace(/\.$/, '')}, from ${usd(Math.min(...costs))} a serving.`.slice(0, 158);
 const siblings = publishedCategories().filter((x) => x.facet === c.facet && x.url !== c.url);
+// Whey page: what whey costs per 30 g of protein (live), next to the cheapest chicken breast.
+const isWhey = c.facet === 'main' && c.value === 'whey-protein';
+const cheapest = (item: string) => rankStores().flatMap((id) => storeRank(id).filter((r) => r.item === item).map((r) => ({ id, r })))
+  .sort((a, b) => (a.r.cost_per_30g ?? 99) - (b.r.cost_per_30g ?? 99))[0];
+const whey = isWhey ? cheapest('whey protein isolate') : undefined;
+const chicken = isWhey ? cheapest('chicken breast') : undefined;
 ---
 <Base title={c.title} description={description} jsonLd={[itemList]} canonical={duplicatesAll(c) ? '/recipes' : undefined}
   noindexFollow={c.facet === 'store' && allRecipes().length < STORE_LISTS_INDEXED_FROM}>
@@ -43,10 +50,27 @@ const siblings = publishedCategories().filter((x) => x.facet === c.facet && x.ur
   <h1 class="page-title">{c.title}</h1>
   <p class="lede">{c.description} {intro} Listed best value first.</p>
   <RecipeList recipes={recipes} store={c.store} hideMeal={c.facet === 'meal'} />
+  {isWhey && whey && (
+    <section class="guide" aria-labelledby="whey-tips">
+      <h2 id="whey-tips">Cooking with whey protein</h2>
+      <ul>
+        <li><strong>Heat is fine.</strong> Cooking changes whey's texture, not how much protein it has, so pancakes, oats and cookies keep their protein.</li>
+        <li><strong>Use vanilla or unflavored powder.</strong> "Clear" juice-style wheys don't work in batters or yogurt.</li>
+        <li><strong>Don't overdo it in batters.</strong> As a rule of thumb, swap no more than about a third of the flour for whey, or pancakes turn rubbery.</li>
+        <li><strong>No clumps:</strong> stir whey into oats or yogurt after they've cooked or cooled, a spoonful at a time.</li>
+        <li><strong>Is it good value?</strong> Of the whey isolates we track, the cheapest gives 30 g of protein for {usd(whey.r.cost_per_30g!)} ({whey.r.product.replace(/\s*\([^)]*\)/g, '')} at <a href={rankUrl(whey.id)}>{storeInfo(whey.id).store}, {storeInfo(whey.id).city}</a>).
+          {chicken && <> The cheapest chicken breast does it for {usd(chicken.r.cost_per_30g!)}, so whey is the convenient choice, not the cheapest.</>}
+          Cheaper whey blends exist (Aldi's Elevation, for one), but we haven't checked their labels, so they're not in these numbers.
+          Check any tub yourself with the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.</li>
+      </ul>
+    </section>
+  )}
   <CategoryLinks categories={siblings} heading={`Other ${c.facetName.toLowerCase()} options`} />
 </Base>
 
 <style>
   .page-title { font-size: var(--step-3); }
   .lede { max-width: var(--measure); }
+  .guide { max-width: var(--measure); margin-top: 2rem; }
+  .guide li { margin: 0.4rem 0; }
 </style>
