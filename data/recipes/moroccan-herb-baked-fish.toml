@@ -1,0 +1,114 @@
+# By Sanae (submitted via /write, 14 Dec 2026). Whole fish: she uses sea bream / sea bass; we price the cheapest whole
+# fish each store sells (named in the price list). Fish size isn't in the submission: 3 small fish of about 350 g
+# (3/4 lb) each, like the photo; protein uses the edible part only (see data/nutrition.csv "whole fish").
+# Red onions are priced as yellow onions. Prep time includes the 30 minutes in the fridge.
+seo_name = "Moroccan Chermoula Baked Fish"
+name = "Moroccan Herb Baked Fish (Chermoula)"
+published = "2026-12-14"
+cuisine = "Moroccan"
+description = "Whole fish baked on a bed of peppers and red onion with a lemony, garlicky chermoula. Fifteen minutes of work, then the fridge and the oven do the rest."
+author = "Sanae"
+intro = "I make this chermoula baked fish because it's easy, healthy and always a family favourite: no frying, no mess, just fresh fish, peppers, onion and homemade chermoula. It tastes fresh, lemony and garlicky with a little kick from paprika and chilli. The fish is soft inside with a golden top, and the peppers and onions soak up all the sauce, which is honestly the best part."
+servings = 2
+meal = "lunch"
+tags = []
+prep_minutes = 45
+cook_minutes = 30
+image = "moroccan-herb-baked-fish-1.jpg"
+image_alt = "Three whole fish covered in green chermoula on a bed of red onion and green, red and orange pepper rings in a glass baking dish"
+image_credit = "Photo by Sanae."
+storage = "Keep leftovers in an airtight box in the fridge for up to 2 days. Reheat in the oven for about 5 minutes, not the microwave, and don't freeze it: the fish dries out."
+tip = "Use white fish fillets (tilapia is usually cheapest) instead of whole fish. Only about 40% of a whole fish is meat, so fillets give roughly twice the fish for your money: use about 1 lb (450 g) and bake for 15 to 20 minutes. Sanae's own tweak for next time: a little more lemon, and marinate for an hour."
+steps = [
+  "Prep the fish: wash it well and pat dry. Cut 2 or 3 diagonal slashes on each side so the marinade gets in.",
+  "Make the chermoula: mix the parsley, cilantro, garlic, paprika, cumin, black pepper, chili flakes if using, salt, 3 tbsp olive oil and the juice of 1 lemon.",
+  "Rub the chermoula all over the fish, inside and out and into the cuts. Drizzle with 2 tbsp olive oil and the juice of the second lemon, cover and leave in the fridge for at least 30 minutes (1 hour is even better).",
+  "Heat the oven to 200°C (400°F). Toss the onion and pepper rings with 2 tbsp olive oil and a pinch of salt and spread them in a baking dish as a bed.",
+  "Lay the fish on the vegetables and spoon any leftover marinade over the top.",
+  "Bake for 25 to 30 minutes, until the fish is golden and cooked through and the peppers are soft. For extra colour, grill the top for the last 3 minutes.",
+  "Serve hot from the dish with lemon slices and fresh parsley. Good with bread, rice or a salad.",
+]
+
+[[ingredients]]
+item = "whole fish"
+grams = 1050
+amount = "3 small (about 2¼ lb)"
+label = "whole fish, cleaned (sea bream, sea bass or similar)"
+
+[[ingredients]]
+item = "olive oil"
+grams = 94.5
+amount = "7 tbsp"
+label = "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)"
+
+[[ingredients]]
+item = "lemon juice and zest"
+grams = 100
+amount = "2"
+label = "lemons, juiced"
+
+[[ingredients]]
+item = "parsley fresh"
+grams = 60
+amount = "1 bunch"
+label = "fresh parsley, finely chopped (plus a little to serve)"
+
+[[ingredients]]
+item = "cilantro fresh"
+grams = 60
+amount = "1 bunch"
+label = "fresh cilantro, finely chopped"
+
+[[ingredients]]
+item = "garlic"
+grams = 12
+amount = "4 cloves"
+label = "garlic, crushed"
+
+[[ingredients]]
+item = "paprika"
+grams = 6.9
+amount = "1 tbsp"
+label = "paprika"
+
+[[ingredients]]
+item = "cumin ground"
+grams = 2.1
+amount = "1 tsp"
+label = "ground cumin"
+
+[[ingredients]]
+item = "black pepper"
+grams = 1.2
+amount = "½ tsp"
+label = "black pepper (and ½ tsp chili flakes, if you like)"
+
+[[ingredients]]
+item = "kosher salt"
+grams = 4
+amount = "about 1 tsp"
+label = "salt"
+
+[[ingredients]]
+item = "onion"
+grams = 300
+amount = "2"
+label = "red onions, sliced into rings (we price yellow onions)"
+
+[[ingredients]]
+item = "green bell pepper"
+grams = 164
+amount = "1"
+label = "green bell pepper, sliced into rings"
+
+[[ingredients]]
+item = "red bell pepper"
+grams = 164
+amount = "1"
+label = "red bell pepper, sliced into rings"
+
+[[ingredients]]
+item = "yellow bell pepper"
+grams = 164
+amount = "1"
+label = "orange or yellow bell pepper, sliced into rings"

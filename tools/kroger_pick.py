@@ -17,7 +17,7 @@ OWN = {'kroger', 'simple truth', 'smart way', 'heritage farm', 'harris teeter', 
 OZ, LB = 28.35, 453.6
 PRODUCE = {'banana', 'lemon juice and zest', 'garlic', 'rosemary fresh', 'mint fresh', 'parsley fresh', 'yellow squash', 'green beans', 'carrots',
            'red bell pepper', 'yellow bell pepper', 'green bell pepper', 'onion', 'romaine lettuce', 'spinach fresh', 'avocado', 'tomato',
-           'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet'}
+           'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet', 'whole fish', 'cilantro fresh'}
 SKIP = ['sparkling', 'seltzer', 'water,', 'beverage', 'drink', 'toddler', 'baby food', 'puffs', 'dental', 'cleanser', 'rinse', 'antiseptic', 'dog', 'cat food', 'wipe', 'body wash', 'shampoo', 'lotion', 'soap', 'deodorant', 'toothpaste', 'mouthwash', 'face', 'candle', 'big deal', 'trail mix', 'sauce', 'coffee', 'burger', 'patties', 'chops', 'crumbs', 'syrup', 'ice cream', 'dressing']
 # item: (words that must all appear in the description, extra words that rule a product out)
 MATCH = {
@@ -51,6 +51,14 @@ MATCH = {
  'cheddar cheese': ('cheddar', ['cracker', 'crackers', 'popcorn']), 'potatoes russet': ('russet potato', ['shredded', 'organic', 'mashed']),
  'green bell pepper': ('green bell pepper', ['organic']), 'parsley fresh': ('parsley', ['flakes', 'dried']),
  'chocolate chips': ('chocolate chips', ['cookie']),
+ 'whole fish': ('whole branzino|whole tilapia|whole red snapper|whole snapper|whole sea bream|whole porgy|whole sea bass|whole striped bass|whole fish',
+                ['fillet', 'smoked', 'canned', 'steak', 'catfish', 'cat food', 'dog', 'nugget', 'shrimp', 'whole foods']),
+ 'cilantro fresh': ('cilantro', ['dried', 'flakes', 'lime', 'rice', 'salsa', 'paste', 'seasoning', 'chutney', 'hummus', 'dip']),
+ 'spaghetti': ('spaghetti', ['squash', 'rings', 'canned', 'meatball', 'gluten', 'whole wheat', 'protein', 'thin', 'angel', 'organic', 'kit', 'dinner']),
+ 'cherry tomatoes': ('cherry tomatoes|grape tomatoes', ['canned', 'organic', 'dried', 'sun', 'roasted', 'heirloom']),
+ 'parmesan grated': ('grated parmesan|parmesan grated', ['shredded', 'romano', 'blend', 'organic', 'crisps', 'plant', 'vegan', 'garlic', 'bread', 'fresh']),
+ 'tomato paste': ('tomato paste', ['organic', 'tube', 'double', 'basil', 'garlic', 'italian']),
+ 'garlic powder': ('garlic powder', ['salt', 'pepper', 'onion', 'parsley', 'organic']),
 }
 
 
@@ -65,7 +73,8 @@ def relevant(item, desc):
 
 EACH_G = {'lemon juice and zest': 50, 'garlic': 40, 'cucumber': 300, 'avocado': 150, 'red bell pepper': 164, 'yellow bell pepper': 164,
           'green bell pepper': 164, 'parsley fresh': 60, 'mint fresh': 30, 'rosemary fresh': 15, 'romaine lettuce': 170, 'onion': 150,
-          'sweet potato': 200, 'potatoes russet': 250, 'tomato': 100, 'banana': 120, 'yellow squash': 200, 'tofu firm': 397}
+          'sweet potato': 200, 'potatoes russet': 250, 'tomato': 100, 'banana': 120, 'yellow squash': 200, 'tofu firm': 397,
+          'cilantro fresh': 60}
 
 
 def ref_pack(item):

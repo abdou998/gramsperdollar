@@ -4988,6 +4988,524 @@
     "image_credit": "Photo by Sanae."
   },
   {
+    "name": "Creamy Garlic Shrimp Spaghetti",
+    "slug": "high-protein-creamy-garlic-shrimp-spaghetti",
+    "servings": 2,
+    "protein_g_per_serving": 47.1,
+    "kcal_per_serving": 702,
+    "with_optional": {
+      "protein_g_per_serving": 48.6,
+      "kcal_per_serving": 724
+    },
+    "stores": {
+      "aldi-tx": {
+        "cost_per_serving": 4.33,
+        "protein_g_per_dollar": 10.9,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "raw shrimp, peeled and cleaned",
+            "item": "shrimp raw",
+            "cost": 2.86,
+            "share": 0.662,
+            "protein": 20.4,
+            "product": "Fremont Fish Market Medium Raw Peeled Shrimp 12 oz (frozen)",
+            "url": "https://www.aldi.us/store/aldi/s?k=frozen%20raw%20shrimp%20peeled"
+          },
+          {
+            "label": "cherry tomatoes, halved",
+            "item": "cherry tomatoes",
+            "cost": 0.58,
+            "share": 0.134,
+            "protein": 0.7,
+            "product": "Grape Tomatoes 10 oz (no cherry tomatoes at this store: grape tomatoes)",
+            "url": "https://www.aldi.us/store/aldi/s?k=grape%20tomatoes"
+          },
+          {
+            "label": "grated parmesan",
+            "item": "parmesan grated",
+            "cost": 0.29,
+            "share": 0.068,
+            "protein": 7.1,
+            "product": "Reggano Grated Parmesan Cheese 8 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=grated%20parmesan"
+          },
+          {
+            "label": "spaghetti (or high-protein pasta)",
+            "item": "spaghetti",
+            "cost": 0.21,
+            "share": 0.048,
+            "protein": 13.0,
+            "product": "Reggano Spaghetti 32 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=spaghetti"
+          },
+          {
+            "label": "plain Greek yogurt (or light cream cheese)",
+            "item": "greek yogurt plain nonfat",
+            "cost": 0.16,
+            "share": 0.038,
+            "protein": 5.1,
+            "product": "Friendly Farms Nonfat Plain Greek Yogurt 32 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=plain%20nonfat%20greek%20yogurt"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.09,
+            "share": 0.02,
+            "protein": 0.0,
+            "product": "Priano Extra Virgin Olive Oil 16.9 fl oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=extra%20virgin%20olive%20oil"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.04,
+            "share": 0.009,
+            "protein": 0.2,
+            "product": "Garlic 3 count (~120 g)",
+            "url": "https://www.aldi.us/store/aldi/s?k=garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.03,
+            "share": 0.006,
+            "protein": 0.1,
+            "product": "Simply Nature Organic Smoked Paprika 1.6 oz (swap for regular paprika)",
+            "url": "https://www.aldi.us/store/aldi/s?k=paprika"
+          },
+          {
+            "label": "tomato paste",
+            "item": "tomato paste",
+            "cost": 0.03,
+            "share": 0.008,
+            "protein": 0.3,
+            "product": "Happy Harvest Tomato Paste 6 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=tomato%20paste"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.0,
+            "product": "Stonemill Ground Black Pepper 2.12 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=ground%20black%20pepper"
+          },
+          {
+            "label": "garlic powder",
+            "item": "garlic powder",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Stonemill Garlic Powder 3.17 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=garlic%20powder"
+          },
+          {
+            "label": "Italian herbs or dried oregano",
+            "item": "italian seasoning",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Stonemill Italian Herb Blend Seasoning 0.75 oz",
+            "url": "https://www.aldi.us/store/aldi/s?k=italian%20seasoning"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "Stonemill Iodized Salt 26 oz (swap for kosher salt)",
+            "url": "https://www.aldi.us/store/aldi/s?k=kosher%20salt"
+          }
+        ]
+      },
+      "walmart-ca": {
+        "cost_per_serving": 4.77,
+        "protein_g_per_dollar": 9.9,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "raw shrimp, peeled and cleaned",
+            "item": "shrimp raw",
+            "cost": 2.98,
+            "share": 0.625,
+            "protein": 20.4,
+            "product": "Great Value Frozen Raw Small Peeled & Deveined Tail-off Shrimp 12 oz Bag (60-80 per lb)",
+            "url": "https://www.walmart.com/search?q=great+value+frozen+raw+peeled+deveined+shrimp"
+          },
+          {
+            "label": "cherry tomatoes, halved",
+            "item": "cherry tomatoes",
+            "cost": 0.73,
+            "share": 0.154,
+            "protein": 0.7,
+            "product": "NatureSweet Cherubs Grape Tomatoes, 15 oz (no store brand; grape tomatoes, cheapest per oz)",
+            "url": "https://www.walmart.com/ip/45619133"
+          },
+          {
+            "label": "grated parmesan",
+            "item": "parmesan grated",
+            "cost": 0.35,
+            "share": 0.073,
+            "protein": 7.1,
+            "product": "Great Value Grated Parmesan Cheese, 8 oz Shaker (regular price - on sale at $3.00)",
+            "url": "https://www.walmart.com/ip/10315402"
+          },
+          {
+            "label": "spaghetti (or high-protein pasta)",
+            "item": "spaghetti",
+            "cost": 0.3,
+            "share": 0.063,
+            "protein": 13.0,
+            "product": "Great Value Spaghetti, 16 oz (regular price - on sale at $1.00)",
+            "url": "https://www.walmart.com/ip/10534115"
+          },
+          {
+            "label": "plain Greek yogurt (or light cream cheese)",
+            "item": "greek yogurt plain nonfat",
+            "cost": 0.18,
+            "share": 0.038,
+            "protein": 5.1,
+            "product": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+            "url": "https://www.walmart.com/search?q=great+value+plain+nonfat+greek+yogurt+32+oz"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.09,
+            "share": 0.019,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.05,
+            "share": 0.01,
+            "protein": 0.2,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "tomato paste",
+            "item": "tomato paste",
+            "cost": 0.04,
+            "share": 0.009,
+            "protein": 0.3,
+            "product": "Great Value Tomato Paste, 6 oz",
+            "url": "https://www.walmart.com/ip/10415519"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "garlic powder",
+            "item": "garlic powder",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Great Value Garlic Powder, 3.4 oz",
+            "url": "https://www.walmart.com/ip/676979470"
+          },
+          {
+            "label": "Italian herbs or dried oregano",
+            "item": "italian seasoning",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.0,
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      },
+      "walmart-tx": {
+        "cost_per_serving": 4.76,
+        "protein_g_per_dollar": 9.9,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "raw shrimp, peeled and cleaned",
+            "item": "shrimp raw",
+            "cost": 2.98,
+            "share": 0.627,
+            "protein": 20.4,
+            "product": "Great Value Frozen Raw Small Peeled & Deveined Tail-off Shrimp 12 oz Bag (60-80 per lb)",
+            "url": "https://www.walmart.com/search?q=great+value+frozen+raw+peeled+deveined+shrimp"
+          },
+          {
+            "label": "cherry tomatoes, halved",
+            "item": "cherry tomatoes",
+            "cost": 0.73,
+            "share": 0.154,
+            "protein": 0.7,
+            "product": "NatureSweet Cherubs Grape Tomatoes, 15 oz (no store brand; grape tomatoes, cheapest per oz)",
+            "url": "https://www.walmart.com/ip/45619133"
+          },
+          {
+            "label": "grated parmesan",
+            "item": "parmesan grated",
+            "cost": 0.35,
+            "share": 0.074,
+            "protein": 7.1,
+            "product": "Great Value Grated Parmesan Cheese, 8 oz Shaker (regular price - on sale at $2.78)",
+            "url": "https://www.walmart.com/ip/10315402"
+          },
+          {
+            "label": "spaghetti (or high-protein pasta)",
+            "item": "spaghetti",
+            "cost": 0.3,
+            "share": 0.063,
+            "protein": 13.0,
+            "product": "Great Value Spaghetti, 16 oz (regular price - on sale at $0.97)",
+            "url": "https://www.walmart.com/ip/10534115"
+          },
+          {
+            "label": "plain Greek yogurt (or light cream cheese)",
+            "item": "greek yogurt plain nonfat",
+            "cost": 0.18,
+            "share": 0.038,
+            "protein": 5.1,
+            "product": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+            "url": "https://www.walmart.com/search?q=great+value+plain+nonfat+greek+yogurt+32+oz"
+          },
+          {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.09,
+            "share": 0.019,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g) (regular price - on Rollback at $5.48)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "tomato paste",
+            "item": "tomato paste",
+            "cost": 0.04,
+            "share": 0.009,
+            "protein": 0.3,
+            "product": "Great Value Tomato Paste, 6 oz (regular price - on sale at $0.82)",
+            "url": "https://www.walmart.com/ip/10415519"
+          },
+          {
+            "label": "garlic, minced",
+            "item": "garlic",
+            "cost": 0.03,
+            "share": 0.007,
+            "protein": 0.2,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "garlic powder",
+            "item": "garlic powder",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Great Value Garlic Powder, 3.4 oz",
+            "url": "https://www.walmart.com/ip/676979470"
+          },
+          {
+            "label": "Italian herbs or dried oregano",
+            "item": "italian seasoning",
+            "cost": 0.01,
+            "share": 0.002,
+            "protein": 0.0,
+            "product": "Great Value Italian Seasoning 0.95 oz",
+            "url": "https://www.walmart.com/search?q=great+value+italian+seasoning"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz (sold as 3-pack $8.91; per box)",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      }
+    },
+    "cheapest_store": "aldi-tx",
+    "missing_nutrition": [],
+    "unpriced_items": [],
+    "ingredients": [
+      {
+        "item": "spaghetti",
+        "grams": 200.0,
+        "amount": "200 g (7 oz)",
+        "label": "spaghetti (or high-protein pasta)",
+        "optional": false
+      },
+      {
+        "item": "shrimp raw",
+        "grams": 300.0,
+        "amount": "300 g (10½ oz)",
+        "label": "raw shrimp, peeled and cleaned",
+        "optional": false
+      },
+      {
+        "item": "olive oil",
+        "grams": 13.5,
+        "amount": "1 tbsp",
+        "label": "olive oil",
+        "optional": false
+      },
+      {
+        "item": "garlic",
+        "grams": 6.0,
+        "amount": "2 cloves",
+        "label": "garlic, minced",
+        "optional": false
+      },
+      {
+        "item": "paprika",
+        "grams": 1.2,
+        "amount": "½ tsp",
+        "label": "paprika",
+        "optional": false
+      },
+      {
+        "item": "black pepper",
+        "grams": 0.6,
+        "amount": "¼ tsp",
+        "label": "black pepper (and a pinch of chili flakes, if you like)",
+        "optional": false
+      },
+      {
+        "item": "kosher salt",
+        "grams": 3.0,
+        "amount": "to taste",
+        "label": "salt",
+        "optional": false
+      },
+      {
+        "item": "cherry tomatoes",
+        "grams": 150.0,
+        "amount": "150 g (about 1 cup)",
+        "label": "cherry tomatoes, halved",
+        "optional": false
+      },
+      {
+        "item": "tomato paste",
+        "grams": 16.0,
+        "amount": "1 tbsp",
+        "label": "tomato paste",
+        "optional": false
+      },
+      {
+        "item": "greek yogurt plain nonfat",
+        "grams": 100.0,
+        "amount": "100 g (scant ½ cup)",
+        "label": "plain Greek yogurt (or light cream cheese)",
+        "optional": false
+      },
+      {
+        "item": "parmesan grated",
+        "grams": 50.0,
+        "amount": "50 g (½ cup)",
+        "label": "grated parmesan",
+        "optional": false
+      },
+      {
+        "item": "garlic powder",
+        "grams": 1.5,
+        "amount": "½ tsp",
+        "label": "garlic powder",
+        "optional": false
+      },
+      {
+        "item": "italian seasoning",
+        "grams": 0.5,
+        "amount": "½ tsp",
+        "label": "Italian herbs or dried oregano",
+        "optional": false
+      },
+      {
+        "item": "parmesan grated",
+        "grams": 10.0,
+        "amount": "2 tbsp",
+        "label": "extra parmesan, to serve",
+        "optional": true
+      },
+      {
+        "item": "parsley fresh",
+        "grams": 5.0,
+        "amount": "a few sprigs",
+        "label": "fresh basil or parsley, to serve",
+        "optional": true
+      }
+    ],
+    "published": "2026-12-14",
+    "seo_name": "High-Protein Creamy Shrimp Pasta",
+    "author": "Sanae",
+    "intro": "I make this when I want a quick dinner that's filling but still light. It's ready in about 25 minutes and feels like restaurant food without the effort. The sauce is creamy and garlicky with a little sweetness from the burst cherry tomatoes, the shrimp are juicy and a bit smoky from the paprika, and the parmesan makes it rich without being heavy.",
+    "meal": "dinner",
+    "cuisine": "Italian",
+    "tags": [],
+    "description": "Garlicky pan-fried shrimp and spaghetti in a creamy tomato sauce made with Greek yogurt and parmesan instead of cream. Ready in 25 minutes.",
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "steps": [
+      "Cook the spaghetti in boiling salted water until al dente. Save a cup of the pasta water before draining.",
+      "Heat the olive oil in a large pan over medium-high heat. Add the shrimp, garlic, paprika, salt, pepper and chili flakes if using. Cook about 2 minutes a side until pink and curled, then take the shrimp out.",
+      "In the same pan, cook the cherry tomatoes and tomato paste for 2 to 3 minutes, until the tomatoes soften and burst a little.",
+      "Turn the heat down. Stir in the Greek yogurt, parmesan, garlic powder and herbs, then 3 to 4 tbsp of pasta water until creamy. Don't let it boil hard or the yogurt can split.",
+      "Add the spaghetti and shrimp back to the pan and toss for 1 to 2 minutes until coated. Taste and add salt and pepper.",
+      "Serve hot with extra parmesan and fresh basil or parsley."
+    ],
+    "storage": "Keep leftovers in an airtight box in the fridge for up to 2 days. Reheat gently in a pan with a splash of water or milk to loosen the sauce; don't microwave it for long or the shrimp go rubbery.",
+    "tip": "Frozen raw shrimp is usually the cheapest way to buy it: thaw it in the fridge overnight. Next time, add a little more garlic and a squeeze of lemon at the end, and a handful of spinach for colour.",
+    "image": "high-protein-creamy-garlic-shrimp-spaghetti-1.jpg",
+    "image_alt": "Spaghetti in a creamy tomato sauce with shrimp, burst cherry tomatoes and grated parmesan on a white plate with a fork",
+    "image_credit": "Photo by Sanae."
+  },
+  {
     "name": "Lemon-rosemary chicken with grilled squash",
     "slug": "lemon-rosemary-chicken-veg",
     "servings": 2,
@@ -7853,6 +8371,545 @@
     "tip": "The meat brings most of the protein, so keep it lean and don't skimp on it. Add a spoon of plain Greek yogurt with a little garlic on the side for a creamy, high-protein sauce. Don't overmix the meat, and cut the vegetables to the same size so they cook evenly.",
     "image": "meatball-rice-bowl-with-roasted-vegetables-1.jpg",
     "image_alt": "Five browned meatballs beside white rice with parsley and roasted sweet potato, zucchini and red pepper on a white plate",
+    "image_credit": "Photo by Sanae."
+  },
+  {
+    "name": "Moroccan Herb Baked Fish (Chermoula)",
+    "slug": "moroccan-herb-baked-fish",
+    "servings": 2,
+    "protein_g_per_serving": 45.5,
+    "kcal_per_serving": 799,
+    "with_optional": {
+      "protein_g_per_serving": 45.5,
+      "kcal_per_serving": 799
+    },
+    "stores": {
+      "heb-tx": {
+        "cost_per_serving": 9.06,
+        "protein_g_per_dollar": 5.0,
+        "prices_checked": "2026-11",
+        "breakdown": [
+          {
+            "label": "whole fish, cleaned (sea bream, sea bass or similar)",
+            "item": "whole fish",
+            "cost": 4.02,
+            "share": 0.443,
+            "protein": 38.7,
+            "product": "Frozen Whole Tilapia Value Pack, avg. 5.0 lb (cheapest whole fish at this store; H-E-B fresh whole tilapia is $4.47/lb)",
+            "url": "https://www.heb.com/product-detail/x/10786546"
+          },
+          {
+            "label": "red bell pepper, sliced into rings",
+            "item": "red bell pepper",
+            "cost": 0.95,
+            "share": 0.105,
+            "protein": 0.8,
+            "product": "Fresh Red Bell Pepper each",
+            "url": "https://www.heb.com/product-detail/x/325164"
+          },
+          {
+            "label": "orange or yellow bell pepper, sliced into rings",
+            "item": "yellow bell pepper",
+            "cost": 0.95,
+            "share": 0.105,
+            "protein": 0.8,
+            "product": "Fresh Yellow Bell Pepper each",
+            "url": "https://www.heb.com/product-detail/x/318717"
+          },
+          {
+            "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
+            "item": "olive oil",
+            "cost": 0.86,
+            "share": 0.094,
+            "protein": 0.0,
+            "product": "H-E-B Extra Virgin Olive Oil 17 oz (~457 g)",
+            "url": "https://www.heb.com/product-detail/x/127074"
+          },
+          {
+            "label": "lemons, juiced",
+            "item": "lemon juice and zest",
+            "cost": 0.5,
+            "share": 0.055,
+            "protein": 0.2,
+            "product": "Fresh Small Lemon each (~50 g used)",
+            "url": "https://www.heb.com/product-detail/x/375185"
+          },
+          {
+            "label": "green bell pepper, sliced into rings",
+            "item": "green bell pepper",
+            "cost": 0.5,
+            "share": 0.055,
+            "protein": 0.7,
+            "product": "Fresh Green Bell Pepper each (~119 g)",
+            "url": "https://www.heb.com/product-detail/x/374700"
+          },
+          {
+            "label": "fresh parsley, finely chopped (plus a little to serve)",
+            "item": "parsley fresh",
+            "cost": 0.48,
+            "share": 0.053,
+            "protein": 0.9,
+            "product": "Fresh Curly Leaf Parsley bunch (~60 g)",
+            "url": "https://www.heb.com/product-detail/x/319481"
+          },
+          {
+            "label": "red onions, sliced into rings (we price yellow onions)",
+            "item": "onion",
+            "cost": 0.26,
+            "share": 0.029,
+            "protein": 1.6,
+            "product": "Fresh Yellow Onions 3 lb bag",
+            "url": "https://www.heb.com/product-detail/x/449732"
+          },
+          {
+            "label": "fresh cilantro, finely chopped",
+            "item": "cilantro fresh",
+            "cost": 0.25,
+            "share": 0.028,
+            "protein": 0.6,
+            "product": "Fresh Cilantro, 1 Bunch",
+            "url": "https://www.heb.com/product-detail/x/325175"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.19,
+            "share": 0.021,
+            "protein": 0.5,
+            "product": "H-E-B Hungarian Paprika 1.9 oz",
+            "url": "https://www.heb.com/product-detail/x/8709502"
+          },
+          {
+            "label": "garlic, crushed",
+            "item": "garlic",
+            "cost": 0.05,
+            "share": 0.005,
+            "protein": 0.4,
+            "product": "Fresh Garlic bulb each (~40 g)",
+            "url": "https://www.heb.com/product-detail/x/325168"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.004,
+            "protein": 0.2,
+            "product": "Hill Country Fare Ground Comino (cumin) 1.25 oz",
+            "url": "https://www.heb.com/product-detail/x/607761"
+          },
+          {
+            "label": "black pepper (and ½ tsp chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.02,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "H-E-B Pure Ground Black Pepper 4 oz",
+            "url": "https://www.heb.com/product-detail/x/125167"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "H-E-B Coarse Kosher Salt 4.4 lb",
+            "url": "https://www.heb.com/product-detail/x/1917502"
+          }
+        ]
+      },
+      "walmart-ca": {
+        "cost_per_serving": 9.96,
+        "protein_g_per_dollar": 4.6,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "whole fish, cleaned (sea bream, sea bass or similar)",
+            "item": "whole fish",
+            "cost": 4.91,
+            "share": 0.493,
+            "protein": 38.7,
+            "product": "Great Value Whole Tilapia, 3 lb (Frozen)",
+            "url": "https://www.walmart.com/ip/743729207"
+          },
+          {
+            "label": "red bell pepper, sliced into rings",
+            "item": "red bell pepper",
+            "cost": 0.88,
+            "share": 0.088,
+            "protein": 0.8,
+            "product": "Fresh Red Bell Pepper each (~119 g)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "lemons, juiced",
+            "item": "lemon juice and zest",
+            "cost": 0.68,
+            "share": 0.068,
+            "protein": 0.2,
+            "product": "Fresh Bulk Yellow Lemon each (regular price - on sale at $0.33; ~50 g juice + zest per lemon)",
+            "url": "https://www.walmart.com/search?q=fresh+lemon+each"
+          },
+          {
+            "label": "green bell pepper, sliced into rings",
+            "item": "green bell pepper",
+            "cost": 0.68,
+            "share": 0.069,
+            "protein": 0.7,
+            "product": "Fresh Bell Peppers 3 count (~357 g; no single green pepper listed: closest swap)",
+            "url": "https://www.walmart.com/ip/47770124"
+          },
+          {
+            "label": "orange or yellow bell pepper, sliced into rings",
+            "item": "yellow bell pepper",
+            "cost": 0.68,
+            "share": 0.069,
+            "protein": 0.8,
+            "product": "Fresh Bell Peppers 3 count ($2.97; ~119 g each)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
+            "item": "olive oil",
+            "cost": 0.63,
+            "share": 0.064,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "fresh parsley, finely chopped (plus a little to serve)",
+            "item": "parsley fresh",
+            "cost": 0.54,
+            "share": 0.054,
+            "protein": 0.9,
+            "product": "Fresh Italian Parsley Bunch each (~60 g)",
+            "url": "https://www.walmart.com/ip/44391168"
+          },
+          {
+            "label": "fresh cilantro, finely chopped",
+            "item": "cilantro fresh",
+            "cost": 0.47,
+            "share": 0.047,
+            "protein": 0.6,
+            "product": "Fresh Cilantro, Bunch",
+            "url": "https://www.walmart.com/ip/160597260"
+          },
+          {
+            "label": "red onions, sliced into rings (we price yellow onions)",
+            "item": "onion",
+            "cost": 0.28,
+            "share": 0.028,
+            "protein": 1.6,
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "label": "garlic, crushed",
+            "item": "garlic",
+            "cost": 0.1,
+            "share": 0.01,
+            "protein": 0.4,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.05,
+            "share": 0.006,
+            "protein": 0.5,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.004,
+            "protein": 0.2,
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "label": "black pepper (and ½ tsp chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.03,
+            "share": 0.003,
+            "protein": 0.1,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      },
+      "walmart-tx": {
+        "cost_per_serving": 10.48,
+        "protein_g_per_dollar": 4.3,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "whole fish, cleaned (sea bream, sea bass or similar)",
+            "item": "whole fish",
+            "cost": 4.91,
+            "share": 0.468,
+            "protein": 38.7,
+            "product": "Great Value Whole Tilapia, 3 lb (Frozen)",
+            "url": "https://www.walmart.com/ip/743729207"
+          },
+          {
+            "label": "green bell pepper, sliced into rings",
+            "item": "green bell pepper",
+            "cost": 1.07,
+            "share": 0.102,
+            "protein": 0.7,
+            "product": "Marketside Organic Green Bell Pepper 2 count 8 oz (no conventional green pepper listed)",
+            "url": "https://www.walmart.com/ip/720640702"
+          },
+          {
+            "label": "red bell pepper, sliced into rings",
+            "item": "red bell pepper",
+            "cost": 1.05,
+            "share": 0.1,
+            "protein": 0.8,
+            "product": "Fresh Red Bell Pepper each (regular price - was on sale at $1.42)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "lemons, juiced",
+            "item": "lemon juice and zest",
+            "cost": 0.74,
+            "share": 0.071,
+            "protein": 0.2,
+            "product": "Fresh Bulk Yellow Lemon each (regular price - on Rollback at $0.50; ~50 g used)",
+            "url": "https://www.walmart.com/search?q=fresh+lemon+each"
+          },
+          {
+            "label": "orange or yellow bell pepper, sliced into rings",
+            "item": "yellow bell pepper",
+            "cost": 0.68,
+            "share": 0.065,
+            "protein": 0.8,
+            "product": "Fresh Bell Peppers 3 count ($2.97; price per pepper)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
+            "item": "olive oil",
+            "cost": 0.63,
+            "share": 0.06,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g) (regular price - on Rollback at $5.48)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "fresh parsley, finely chopped (plus a little to serve)",
+            "item": "parsley fresh",
+            "cost": 0.54,
+            "share": 0.051,
+            "protein": 0.9,
+            "product": "Fresh Italian Parsley Bunch each (~60 g)",
+            "url": "https://www.walmart.com/ip/44391168"
+          },
+          {
+            "label": "red onions, sliced into rings (we price yellow onions)",
+            "item": "onion",
+            "cost": 0.4,
+            "share": 0.038,
+            "protein": 1.6,
+            "product": "Fresh Yellow Onions 3 lb Bag",
+            "url": "https://www.walmart.com/search?q=fresh+yellow+onion+each"
+          },
+          {
+            "label": "fresh cilantro, finely chopped",
+            "item": "cilantro fresh",
+            "cost": 0.28,
+            "share": 0.027,
+            "protein": 0.6,
+            "product": "Fresh Cilantro, Bunch (regular price - on sale at $0.50)",
+            "url": "https://www.walmart.com/ip/160597260"
+          },
+          {
+            "label": "garlic, crushed",
+            "item": "garlic",
+            "cost": 0.06,
+            "share": 0.006,
+            "protein": 0.4,
+            "product": "Garlic Bulb Fresh Whole each (~40 g)",
+            "url": "https://www.walmart.com/search?q=fresh+garlic"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.05,
+            "share": 0.005,
+            "protein": 0.5,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "ground cumin",
+            "item": "cumin ground",
+            "cost": 0.04,
+            "share": 0.003,
+            "protein": 0.2,
+            "product": "Great Value Ground Cumin 4.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+cumin"
+          },
+          {
+            "label": "black pepper (and ½ tsp chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.03,
+            "share": 0.002,
+            "protein": 0.1,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz (sold as 3-pack $8.91; per box)",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      }
+    },
+    "cheapest_store": "heb-tx",
+    "missing_nutrition": [],
+    "unpriced_items": [],
+    "ingredients": [
+      {
+        "item": "whole fish",
+        "grams": 1050.0,
+        "amount": "3 small (about 2¼ lb)",
+        "label": "whole fish, cleaned (sea bream, sea bass or similar)",
+        "optional": false
+      },
+      {
+        "item": "olive oil",
+        "grams": 94.5,
+        "amount": "7 tbsp",
+        "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
+        "optional": false
+      },
+      {
+        "item": "lemon juice and zest",
+        "grams": 100.0,
+        "amount": "2",
+        "label": "lemons, juiced",
+        "optional": false
+      },
+      {
+        "item": "parsley fresh",
+        "grams": 60.0,
+        "amount": "1 bunch",
+        "label": "fresh parsley, finely chopped (plus a little to serve)",
+        "optional": false
+      },
+      {
+        "item": "cilantro fresh",
+        "grams": 60.0,
+        "amount": "1 bunch",
+        "label": "fresh cilantro, finely chopped",
+        "optional": false
+      },
+      {
+        "item": "garlic",
+        "grams": 12.0,
+        "amount": "4 cloves",
+        "label": "garlic, crushed",
+        "optional": false
+      },
+      {
+        "item": "paprika",
+        "grams": 6.9,
+        "amount": "1 tbsp",
+        "label": "paprika",
+        "optional": false
+      },
+      {
+        "item": "cumin ground",
+        "grams": 2.1,
+        "amount": "1 tsp",
+        "label": "ground cumin",
+        "optional": false
+      },
+      {
+        "item": "black pepper",
+        "grams": 1.2,
+        "amount": "½ tsp",
+        "label": "black pepper (and ½ tsp chili flakes, if you like)",
+        "optional": false
+      },
+      {
+        "item": "kosher salt",
+        "grams": 4.0,
+        "amount": "about 1 tsp",
+        "label": "salt",
+        "optional": false
+      },
+      {
+        "item": "onion",
+        "grams": 300.0,
+        "amount": "2",
+        "label": "red onions, sliced into rings (we price yellow onions)",
+        "optional": false
+      },
+      {
+        "item": "green bell pepper",
+        "grams": 164.0,
+        "amount": "1",
+        "label": "green bell pepper, sliced into rings",
+        "optional": false
+      },
+      {
+        "item": "red bell pepper",
+        "grams": 164.0,
+        "amount": "1",
+        "label": "red bell pepper, sliced into rings",
+        "optional": false
+      },
+      {
+        "item": "yellow bell pepper",
+        "grams": 164.0,
+        "amount": "1",
+        "label": "orange or yellow bell pepper, sliced into rings",
+        "optional": false
+      }
+    ],
+    "published": "2026-12-14",
+    "seo_name": "Moroccan Chermoula Baked Fish",
+    "author": "Sanae",
+    "intro": "I make this chermoula baked fish because it's easy, healthy and always a family favourite: no frying, no mess, just fresh fish, peppers, onion and homemade chermoula. It tastes fresh, lemony and garlicky with a little kick from paprika and chilli. The fish is soft inside with a golden top, and the peppers and onions soak up all the sauce, which is honestly the best part.",
+    "meal": "lunch",
+    "cuisine": "Moroccan",
+    "tags": [],
+    "description": "Whole fish baked on a bed of peppers and red onion with a lemony, garlicky chermoula. Fifteen minutes of work, then the fridge and the oven do the rest.",
+    "prep_minutes": 45,
+    "cook_minutes": 30,
+    "steps": [
+      "Prep the fish: wash it well and pat dry. Cut 2 or 3 diagonal slashes on each side so the marinade gets in.",
+      "Make the chermoula: mix the parsley, cilantro, garlic, paprika, cumin, black pepper, chili flakes if using, salt, 3 tbsp olive oil and the juice of 1 lemon.",
+      "Rub the chermoula all over the fish, inside and out and into the cuts. Drizzle with 2 tbsp olive oil and the juice of the second lemon, cover and leave in the fridge for at least 30 minutes (1 hour is even better).",
+      "Heat the oven to 200°C (400°F). Toss the onion and pepper rings with 2 tbsp olive oil and a pinch of salt and spread them in a baking dish as a bed.",
+      "Lay the fish on the vegetables and spoon any leftover marinade over the top.",
+      "Bake for 25 to 30 minutes, until the fish is golden and cooked through and the peppers are soft. For extra colour, grill the top for the last 3 minutes.",
+      "Serve hot from the dish with lemon slices and fresh parsley. Good with bread, rice or a salad."
+    ],
+    "storage": "Keep leftovers in an airtight box in the fridge for up to 2 days. Reheat in the oven for about 5 minutes, not the microwave, and don't freeze it: the fish dries out.",
+    "tip": "Use white fish fillets (tilapia is usually cheapest) instead of whole fish. Only about 40% of a whole fish is meat, so fillets give roughly twice the fish for your money: use about 1 lb (450 g) and bake for 15 to 20 minutes. Sanae's own tweak for next time: a little more lemon, and marinate for an hour.",
+    "image": "moroccan-herb-baked-fish-1.jpg",
+    "image_alt": "Three whole fish covered in green chermoula on a bed of red onion and green, red and orange pepper rings in a glass baking dish",
     "image_credit": "Photo by Sanae."
   },
   {

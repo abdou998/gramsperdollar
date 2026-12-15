@@ -1,0 +1,119 @@
+# By Sanae (submitted via /write, 14 Dec 2026, as "High-protein Creamy Garlic Shrimp Spaghetti"). Her "grilled" tag
+# dropped: the shrimp are pan-fried. Priced with Greek yogurt (her first choice) and regular spaghetti.
+seo_name = "High-Protein Creamy Shrimp Pasta"
+name = "Creamy Garlic Shrimp Spaghetti"
+published = "2026-12-14"
+cuisine = "Italian"
+description = "Garlicky pan-fried shrimp and spaghetti in a creamy tomato sauce made with Greek yogurt and parmesan instead of cream. Ready in 25 minutes."
+author = "Sanae"
+intro = "I make this when I want a quick dinner that's filling but still light. It's ready in about 25 minutes and feels like restaurant food without the effort. The sauce is creamy and garlicky with a little sweetness from the burst cherry tomatoes, the shrimp are juicy and a bit smoky from the paprika, and the parmesan makes it rich without being heavy."
+servings = 2
+meal = "dinner"
+tags = []
+prep_minutes = 10
+cook_minutes = 15
+image = "high-protein-creamy-garlic-shrimp-spaghetti-1.jpg"
+image_alt = "Spaghetti in a creamy tomato sauce with shrimp, burst cherry tomatoes and grated parmesan on a white plate with a fork"
+image_credit = "Photo by Sanae."
+storage = "Keep leftovers in an airtight box in the fridge for up to 2 days. Reheat gently in a pan with a splash of water or milk to loosen the sauce; don't microwave it for long or the shrimp go rubbery."
+tip = "Frozen raw shrimp is usually the cheapest way to buy it: thaw it in the fridge overnight. Next time, add a little more garlic and a squeeze of lemon at the end, and a handful of spinach for colour."
+steps = [
+  "Cook the spaghetti in boiling salted water until al dente. Save a cup of the pasta water before draining.",
+  "Heat the olive oil in a large pan over medium-high heat. Add the shrimp, garlic, paprika, salt, pepper and chili flakes if using. Cook about 2 minutes a side until pink and curled, then take the shrimp out.",
+  "In the same pan, cook the cherry tomatoes and tomato paste for 2 to 3 minutes, until the tomatoes soften and burst a little.",
+  "Turn the heat down. Stir in the Greek yogurt, parmesan, garlic powder and herbs, then 3 to 4 tbsp of pasta water until creamy. Don't let it boil hard or the yogurt can split.",
+  "Add the spaghetti and shrimp back to the pan and toss for 1 to 2 minutes until coated. Taste and add salt and pepper.",
+  "Serve hot with extra parmesan and fresh basil or parsley.",
+]
+
+[[ingredients]]
+item = "spaghetti"
+grams = 200
+amount = "200 g (7 oz)"
+label = "spaghetti (or high-protein pasta)"
+
+[[ingredients]]
+item = "shrimp raw"
+grams = 300
+amount = "300 g (10½ oz)"
+label = "raw shrimp, peeled and cleaned"
+
+[[ingredients]]
+item = "olive oil"
+grams = 13.5
+amount = "1 tbsp"
+label = "olive oil"
+
+[[ingredients]]
+item = "garlic"
+grams = 6
+amount = "2 cloves"
+label = "garlic, minced"
+
+[[ingredients]]
+item = "paprika"
+grams = 1.2
+amount = "½ tsp"
+label = "paprika"
+
+[[ingredients]]
+item = "black pepper"
+grams = 0.6
+amount = "¼ tsp"
+label = "black pepper (and a pinch of chili flakes, if you like)"
+
+[[ingredients]]
+item = "kosher salt"
+grams = 3
+amount = "to taste"
+label = "salt"
+
+[[ingredients]]
+item = "cherry tomatoes"
+grams = 150
+amount = "150 g (about 1 cup)"
+label = "cherry tomatoes, halved"
+
+[[ingredients]]
+item = "tomato paste"
+grams = 16
+amount = "1 tbsp"
+label = "tomato paste"
+
+[[ingredients]]
+item = "greek yogurt plain nonfat"
+grams = 100
+amount = "100 g (scant ½ cup)"
+label = "plain Greek yogurt (or light cream cheese)"
+
+[[ingredients]]
+item = "parmesan grated"
+grams = 50
+amount = "50 g (½ cup)"
+label = "grated parmesan"
+
+[[ingredients]]
+item = "garlic powder"
+grams = 1.5
+amount = "½ tsp"
+label = "garlic powder"
+
+[[ingredients]]
+item = "italian seasoning"
+grams = 0.5
+amount = "½ tsp"
+label = "Italian herbs or dried oregano"
+
+[[ingredients]]
+item = "parmesan grated"
+grams = 10
+amount = "2 tbsp"
+label = "extra parmesan, to serve"
+optional = true
+
+[[ingredients]]
+item = "parsley fresh"
+grams = 5
+amount = "a few sprigs"
+label = "fresh basil or parsley, to serve"
+optional = true

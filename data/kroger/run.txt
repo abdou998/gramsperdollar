@@ -1,2 +1,2 @@
 products
-# rerun 2026-12-02
+# rerun 2026-12-15: new items for the fish and shrimp spaghetti recipes
