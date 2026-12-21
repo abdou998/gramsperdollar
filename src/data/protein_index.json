@@ -220,7 +220,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.59,
+    "cost": 11.62,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
@@ -229,7 +229,7 @@
      "milk whole": 0.7979,
      "greek yogurt plain nonfat": 1.3953,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 1.2146,
+     "tuna canned light drained": 1.25,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -336,7 +336,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.94,
+    "cost": 11.97,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
@@ -345,7 +345,7 @@
      "milk whole": 0.8929,
      "greek yogurt plain nonfat": 1.4563,
      "cottage cheese": 1.3453,
-     "tuna canned light drained": 1.2146,
+     "tuna canned light drained": 1.25,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -394,7 +394,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.85,
+    "cost": 11.89,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2876,
@@ -403,7 +403,7 @@
      "milk whole": 0.6098,
      "greek yogurt plain nonfat": 1.5228,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 1.2146,
+     "tuna canned light drained": 1.25,
      "black beans canned": 1.2245,
      "peanut butter": 0.5941
     },
@@ -452,16 +452,16 @@
    },
    {
     "month": "2026-12",
-    "cost": 12.29,
+    "cost": 12.27,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.3393,
      "ground beef 80/20": 2.5424,
      "egg whole": 0.7895,
-     "milk whole": 1.0563,
+     "milk whole": 1.0101,
      "greek yogurt plain nonfat": 1.4563,
      "cottage cheese": 1.3453,
-     "tuna canned light drained": 1.2146,
+     "tuna canned light drained": 1.25,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -510,16 +510,16 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.49,
+    "cost": 11.58,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
      "ground beef 80/20": 2.1739,
-     "egg whole": 0.8287,
-     "milk whole": 0.7979,
+     "egg whole": 0.9091,
+     "milk whole": 0.7732,
      "greek yogurt plain nonfat": 1.3953,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 1.2146,
+     "tuna canned light drained": 1.25,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -568,12 +568,12 @@
    },
    {
     "month": "2026-12",
-    "cost": 16.22,
+    "cost": 16.36,
     "items": {
      "chicken breast": 1.4634,
      "chicken thigh boneless": 3.0303,
      "ground beef 80/20": 3.0928,
-     "egg whole": 0.6928,
+     "egg whole": 0.8333,
      "milk whole": 0.7732,
      "greek yogurt plain nonfat": 1.6216,
      "cottage cheese": 2.0979,
@@ -583,7 +583,7 @@
     },
     "products": {
      "chicken breast": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack",
-     "chicken thigh boneless": "Smart Chicken Boneless Skinless Chicken Thighs",
+     "chicken thigh boneless": "Farmer Focus Boneless Skinless Chicken Thighs 1 Each",
      "ground beef 80/20": "Harris Teeter Butchers Market 80/20 Ground Beef Chuck",
      "egg whole": "Harris Teeter Large White Eggs 6 ct / 12 oz",
      "milk whole": "Harris Teeter Vitamin D Whole Milk Gallon 1 gal",
