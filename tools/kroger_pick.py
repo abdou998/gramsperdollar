@@ -64,6 +64,8 @@ MATCH = {
  'parmesan grated': ('grated parmesan|parmesan grated', ['shredded', 'romano', 'blend', 'organic', 'crisps', 'plant', 'vegan', 'garlic', 'bread', 'fresh', 'pepper', 'flakes', 'herb']),
  'tomato paste': ('tomato paste', ['organic', 'tube', 'double', 'basil', 'garlic', 'italian']),
  'garlic powder': ('garlic powder', ['salt', 'pepper', 'onion', 'parsley', 'organic']),
+ 'corn canned drained': ('whole kernel corn|sweet corn', ['cream', 'frozen', 'organic', 'mexican', 'fiesta', 'white', 'baby', 'cob', 'meal', 'starch', 'tortilla', 'chip', 'pop', 'syrup', 'bread', 'muffin', 'dog', 'flake', 'nugget', 'salsa', 'bean', 'pepper', 'shoepeg']),
+ 'mushrooms white': ('white mushrooms|mushrooms', ['canned', 'jar', 'soup', 'dried', 'organic', 'portabella', 'portobello', 'bella', 'brown', 'cremini', 'shiitake', 'oyster', 'enoki', 'gravy', 'sauce', 'stems', 'pieces', 'frozen', 'cream', 'blend', 'medley', 'maitake', 'lion', 'supplement', 'coffee', 'capsule', 'stuffed']),
 }
 
 

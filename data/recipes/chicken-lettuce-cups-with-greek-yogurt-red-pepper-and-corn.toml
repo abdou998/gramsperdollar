@@ -1,0 +1,87 @@
+# By Sanae (submitted via /write, 20 Dec 2026). Grams as bought: her 2 cups shredded cooked chicken (about 280 g)
+# ≈ 380 g raw breast (same cooked/raw ratio as her stuffed sweet potatoes). Corn is canned, drained (½ cup ≈ 82 g);
+# the can is priced by net weight, so the corn cost is a few cents low. Chili flakes are optional and not priced.
+seo_name = "Chicken Lettuce Cups"
+name = "Chicken Lettuce Cups with Greek Yogurt, Red Pepper and Corn"
+published = "2026-12-21"
+cuisine = "American"
+description = "Shredded chicken in a creamy Greek yogurt dressing with sweet corn and red pepper, spooned into crisp romaine leaves. No cooking if your chicken is already done."
+author = "Sanae"
+intro = "I make this as a quick high-protein snack when I want something light but filling. It tastes creamy, crunchy and fresh, with sweet corn and pepper in every bite. Next time I'd add a few chili flakes for a kick."
+servings = 2
+meal = "snack"
+tags = []
+prep_minutes = 10
+cook_minutes = 10
+image = "chicken-lettuce-cups-with-greek-yogurt-red-pepper-and-corn-1.jpg"
+image_alt = "Three romaine lettuce leaves filled with creamy shredded chicken, sweet corn and red pepper on a white plate"
+image_credit = "Photo by Sanae."
+storage = "Keep the filling in an airtight box in the fridge for up to 2 days, and only fill the lettuce when you eat it so it stays crisp."
+tip = "The chicken is most of the cost and nearly all the protein. Buy the big pack of breasts, cook them all at the start of the week, and this takes 10 minutes whenever you want it."
+steps = [
+  "Make the filling: in a bowl, mix the chicken, Greek yogurt, corn, red pepper, lemon juice, garlic powder, paprika, salt and pepper.",
+  "Chill: taste and adjust the salt and lemon. Let it sit for 5 minutes so the flavours mix.",
+  "Prepare the cups: wash and dry the lettuce leaves.",
+  "Spoon the chicken mixture into each leaf.",
+  "Serve: top with extra black pepper and chili flakes if you like. Eat fresh.",
+]
+
+[[ingredients]]
+item = "chicken breast"
+grams = 380
+amount = "2 cups (about 380 g raw)"
+label = "cooked chicken breast, shredded"
+
+[[ingredients]]
+item = "greek yogurt plain nonfat"
+grams = 80
+amount = "⅓ cup"
+label = "plain Greek yogurt"
+
+[[ingredients]]
+item = "corn canned drained"
+grams = 82
+amount = "½ cup"
+label = "canned sweet corn, drained"
+
+[[ingredients]]
+item = "red bell pepper"
+grams = 60
+amount = "½"
+label = "red bell pepper, finely diced"
+
+[[ingredients]]
+item = "romaine lettuce"
+grams = 170
+amount = "6 large leaves"
+label = "romaine lettuce leaves"
+
+[[ingredients]]
+item = "lemon juice and zest"
+grams = 15
+amount = "1 tbsp"
+label = "lemon juice"
+
+[[ingredients]]
+item = "garlic powder"
+grams = 1.5
+amount = "½ tsp"
+label = "garlic powder"
+
+[[ingredients]]
+item = "paprika"
+grams = 1.2
+amount = "½ tsp"
+label = "paprika"
+
+[[ingredients]]
+item = "kosher salt"
+grams = 1
+amount = "to taste"
+label = "salt"
+
+[[ingredients]]
+item = "black pepper"
+grams = 0.5
+amount = "to taste"
+label = "black pepper (and a pinch of chili flakes, if you like)"

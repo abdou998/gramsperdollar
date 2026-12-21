@@ -1,0 +1,84 @@
+# By Sanae (submitted via /write, 20 Dec 2026). ½ cup chopped mushrooms ≈ 35 g; 6 cherry tomatoes ≈ 100 g.
+# "Milk or cream" priced as whole milk, "olive oil or butter" as olive oil. Chili flakes optional, not priced.
+seo_name = "Rolled Omelette with Mushrooms and Tomatoes"
+name = "Rolled Eggs With Cherry Tomatoes and Mushrooms"
+published = "2026-12-21"
+cuisine = "American"
+description = "A fluffy three-egg rolled omelette layered with golden mushrooms and soft cherry tomatoes. Fifteen minutes, one pan, a high-protein breakfast."
+author = "Sanae"
+intro = "I make this rolled egg breakfast because it's fast, high in protein and keeps me full, and it uses up eggs, mushrooms and tomatoes I already have. It tastes soft, fluffy and savoury, with earthy mushrooms, sweet cherry tomatoes and creamy eggs inside. Next time I'd add a little feta for extra creaminess and cook the mushrooms a bit longer."
+servings = 1
+meal = "breakfast"
+tags = []
+prep_minutes = 5
+cook_minutes = 10
+image = "rolled-eggs-with-cherry-tomatoes-and-mushrooms-1.jpg"
+image_alt = "Four thick slices of rolled omelette showing a spiral of mushrooms and tomato, topped with parsley and black pepper on a white plate"
+image_credit = "Photo by Sanae."
+storage = "Let leftovers cool, then keep them in an airtight box in the fridge for up to 2 days. Reheat gently in a pan on low heat."
+tip = "The eggs bring nearly all the protein. Cherry tomatoes are the priciest extra: a diced Roma tomato does the same job for much less (about a quarter of the price per ounce at Walmart)."
+steps = [
+  "Cook the filling: heat half the oil in a non-stick pan over medium heat. Add the mushrooms and cook for 3 to 4 minutes until golden.",
+  "Add the cherry tomatoes, garlic if using, and a little of the salt and pepper. Cook 1 to 2 minutes more until the tomatoes soften, then take the filling out of the pan.",
+  "Whisk the eggs: in a bowl, whisk the eggs, milk and the rest of the salt and pepper until smooth and slightly foamy.",
+  "Make the first layer: wipe the pan, add the rest of the oil and set it on low-medium heat. Pour in a third of the egg and tilt the pan to cover the surface. When the edges start to set but the top is still slightly wet, spoon some filling along one edge.",
+  "Roll it: with a spatula, gently roll the egg over the filling towards the other side, then push the roll to the edge of the pan.",
+  "Repeat: pour another third of the egg into the empty side of the pan, lifting the roll so the egg runs underneath. Add more filling, cook 1 minute, then roll again. Repeat with the last of the egg.",
+  "Rest and slice: move the roll to a board, let it rest 1 minute, then cut into 4 thick slices.",
+  "Serve hot, topped with parsley, black pepper and chili flakes if you like.",
+]
+
+[[ingredients]]
+item = "egg whole"
+grams = 150
+amount = "3 large"
+label = "eggs"
+
+[[ingredients]]
+item = "mushrooms white"
+grams = 35
+amount = "½ cup"
+label = "white mushrooms, finely chopped"
+
+[[ingredients]]
+item = "cherry tomatoes"
+grams = 100
+amount = "6"
+label = "cherry tomatoes, halved"
+
+[[ingredients]]
+item = "milk whole"
+grams = 15
+amount = "1 tbsp"
+label = "milk (or cream)"
+
+[[ingredients]]
+item = "olive oil"
+grams = 13.5
+amount = "1 tbsp"
+label = "olive oil (or butter)"
+
+[[ingredients]]
+item = "kosher salt"
+grams = 3
+amount = "½ tsp"
+label = "salt"
+
+[[ingredients]]
+item = "black pepper"
+grams = 0.6
+amount = "¼ tsp"
+label = "black pepper (and a pinch of chili flakes, if you like)"
+
+[[ingredients]]
+item = "parsley fresh"
+grams = 4
+amount = "1 tbsp"
+label = "fresh parsley, chopped"
+
+[[ingredients]]
+item = "garlic"
+grams = 3
+amount = "1 small clove"
+label = "garlic, minced (optional)"
+optional = true

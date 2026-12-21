@@ -3797,6 +3797,213 @@
     "image_credit": "Similar dish, plated. Photo by Dannie Sorum on Unsplash."
   },
   {
+    "name": "Chicken Lettuce Cups with Greek Yogurt, Red Pepper and Corn",
+    "slug": "chicken-lettuce-cups-with-greek-yogurt-red-pepper-and-corn",
+    "servings": 2,
+    "protein_g_per_serving": 49.4,
+    "kcal_per_serving": 309,
+    "with_optional": {
+      "protein_g_per_serving": 49.4,
+      "kcal_per_serving": 309
+    },
+    "stores": {
+      "walmart-ca": {
+        "cost_per_serving": 2.94,
+        "protein_g_per_dollar": 16.8,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "cooked chicken breast, shredded",
+            "item": "chicken breast",
+            "cost": 1.25,
+            "share": 0.426,
+            "protein": 42.8,
+            "product": "Great Value All Natural Boneless Skinless Chicken Breasts 5 lb (Frozen)",
+            "url": "https://www.walmart.com/search?q=great+value+boneless+skinless+chicken+breasts"
+          },
+          {
+            "label": "romaine lettuce leaves",
+            "item": "romaine lettuce",
+            "cost": 1.01,
+            "share": 0.344,
+            "protein": 1.0,
+            "product": "Marketside Hearts of Romaine Salad 10 oz Bag",
+            "url": "https://www.walmart.com/ip/34017487"
+          },
+          {
+            "label": "red bell pepper, finely diced",
+            "item": "red bell pepper",
+            "cost": 0.32,
+            "share": 0.109,
+            "protein": 0.3,
+            "product": "Fresh Red Bell Pepper each (~119 g)",
+            "url": "https://www.walmart.com/search?q=fresh+red+bell+pepper+each"
+          },
+          {
+            "label": "plain Greek yogurt",
+            "item": "greek yogurt plain nonfat",
+            "cost": 0.14,
+            "share": 0.049,
+            "protein": 4.1,
+            "product": "Great Value Greek Plain Nonfat Yogurt 32 oz Tub",
+            "url": "https://www.walmart.com/search?q=great+value+plain+nonfat+greek+yogurt+32+oz"
+          },
+          {
+            "label": "lemon juice",
+            "item": "lemon juice and zest",
+            "cost": 0.1,
+            "share": 0.035,
+            "protein": 0.0,
+            "product": "Fresh Bulk Yellow Lemon each (regular price - on sale at $0.33; ~50 g juice + zest per lemon)",
+            "url": "https://www.walmart.com/search?q=fresh+lemon+each"
+          },
+          {
+            "label": "canned sweet corn, drained",
+            "item": "corn canned drained",
+            "cost": 0.08,
+            "share": 0.026,
+            "protein": 1.0,
+            "product": "Great Value Golden Sweet Whole Kernel Corn, 15.25 oz can (regular price - on Rollback at $0.50; priced by net weight)",
+            "url": "https://www.walmart.com/ip/10315427"
+          },
+          {
+            "label": "garlic powder",
+            "item": "garlic powder",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.1,
+            "product": "Great Value Garlic Powder, 3.4 oz",
+            "url": "https://www.walmart.com/ip/676979470"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.1,
+            "product": "Great Value Paprika 2.5 oz",
+            "url": "https://www.walmart.com/search?q=great+value+paprika"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.01,
+            "share": 0.004,
+            "protein": 0.0,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.0,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      }
+    },
+    "cheapest_store": "walmart-ca",
+    "missing_nutrition": [],
+    "unpriced_items": [],
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "grams": 380.0,
+        "amount": "2 cups (about 380 g raw)",
+        "label": "cooked chicken breast, shredded",
+        "optional": false
+      },
+      {
+        "item": "greek yogurt plain nonfat",
+        "grams": 80.0,
+        "amount": "⅓ cup",
+        "label": "plain Greek yogurt",
+        "optional": false
+      },
+      {
+        "item": "corn canned drained",
+        "grams": 82.0,
+        "amount": "½ cup",
+        "label": "canned sweet corn, drained",
+        "optional": false
+      },
+      {
+        "item": "red bell pepper",
+        "grams": 60.0,
+        "amount": "½",
+        "label": "red bell pepper, finely diced",
+        "optional": false
+      },
+      {
+        "item": "romaine lettuce",
+        "grams": 170.0,
+        "amount": "6 large leaves",
+        "label": "romaine lettuce leaves",
+        "optional": false
+      },
+      {
+        "item": "lemon juice and zest",
+        "grams": 15.0,
+        "amount": "1 tbsp",
+        "label": "lemon juice",
+        "optional": false
+      },
+      {
+        "item": "garlic powder",
+        "grams": 1.5,
+        "amount": "½ tsp",
+        "label": "garlic powder",
+        "optional": false
+      },
+      {
+        "item": "paprika",
+        "grams": 1.2,
+        "amount": "½ tsp",
+        "label": "paprika",
+        "optional": false
+      },
+      {
+        "item": "kosher salt",
+        "grams": 1.0,
+        "amount": "to taste",
+        "label": "salt",
+        "optional": false
+      },
+      {
+        "item": "black pepper",
+        "grams": 0.5,
+        "amount": "to taste",
+        "label": "black pepper (and a pinch of chili flakes, if you like)",
+        "optional": false
+      }
+    ],
+    "published": "2026-12-21",
+    "seo_name": "Chicken Lettuce Cups",
+    "author": "Sanae",
+    "intro": "I make this as a quick high-protein snack when I want something light but filling. It tastes creamy, crunchy and fresh, with sweet corn and pepper in every bite. Next time I'd add a few chili flakes for a kick.",
+    "meal": "snack",
+    "cuisine": "American",
+    "tags": [],
+    "description": "Shredded chicken in a creamy Greek yogurt dressing with sweet corn and red pepper, spooned into crisp romaine leaves. No cooking if your chicken is already done.",
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "steps": [
+      "Make the filling: in a bowl, mix the chicken, Greek yogurt, corn, red pepper, lemon juice, garlic powder, paprika, salt and pepper.",
+      "Chill: taste and adjust the salt and lemon. Let it sit for 5 minutes so the flavours mix.",
+      "Prepare the cups: wash and dry the lettuce leaves.",
+      "Spoon the chicken mixture into each leaf.",
+      "Serve: top with extra black pepper and chili flakes if you like. Eat fresh."
+    ],
+    "storage": "Keep the filling in an airtight box in the fridge for up to 2 days, and only fill the lettuce when you eat it so it stays crisp.",
+    "tip": "The chicken is most of the cost and nearly all the protein. Buy the big pack of breasts, cook them all at the start of the week, and this takes 10 minutes whenever you want it.",
+    "image": "chicken-lettuce-cups-with-greek-yogurt-red-pepper-and-corn-1.jpg",
+    "image_alt": "Three romaine lettuce leaves filled with creamy shredded chicken, sweet corn and red pepper on a white plate",
+    "image_credit": "Photo by Sanae."
+  },
+  {
     "name": "Creamy Chicken Stuffed Sweet Potatoes",
     "slug": "creamy-chicken-stuffed-sweet-potato",
     "servings": 2,
@@ -14800,6 +15007,191 @@
     "tip": "The chicken and eggs bring most of the protein. The salad vegetables, feta and avocado add cost but very little protein, so if you want it cheaper, trim those rather than the chicken: skip the feta or use half an avocado.",
     "image": "quinoa-chicken-salad-sanae.jpg",
     "image_alt": "A bowl of quinoa salad with sliced chicken, boiled egg, avocado, tomato, cucumber and feta",
+    "image_credit": "Photo by Sanae."
+  },
+  {
+    "name": "Rolled Eggs With Cherry Tomatoes and Mushrooms",
+    "slug": "rolled-eggs-with-cherry-tomatoes-and-mushrooms",
+    "servings": 1,
+    "protein_g_per_serving": 21.5,
+    "kcal_per_serving": 371,
+    "with_optional": {
+      "protein_g_per_serving": 21.7,
+      "kcal_per_serving": 376
+    },
+    "stores": {
+      "walmart-ca": {
+        "cost_per_serving": 2.01,
+        "protein_g_per_dollar": 10.7,
+        "prices_checked": "2026-10",
+        "breakdown": [
+          {
+            "label": "cherry tomatoes, halved",
+            "item": "cherry tomatoes",
+            "cost": 0.98,
+            "share": 0.486,
+            "protein": 0.9,
+            "product": "NatureSweet Cherubs Grape Tomatoes, 15 oz (no store brand; grape tomatoes, cheapest per oz)",
+            "url": "https://www.walmart.com/ip/45619133"
+          },
+          {
+            "label": "eggs",
+            "item": "egg whole",
+            "cost": 0.42,
+            "share": 0.207,
+            "protein": 18.9,
+            "product": "Great Value Cage-Free Large White Eggs 12 count (12 x 50 g edible)",
+            "url": "https://www.walmart.com/search?q=great+value+large+white+eggs"
+          },
+          {
+            "label": "white mushrooms, finely chopped",
+            "item": "mushrooms white",
+            "cost": 0.32,
+            "share": 0.159,
+            "protein": 1.1,
+            "product": "Fresh Whole White Mushrooms, 8 oz",
+            "url": "https://www.walmart.com/ip/10312229"
+          },
+          {
+            "label": "olive oil (or butter)",
+            "item": "olive oil",
+            "cost": 0.18,
+            "share": 0.09,
+            "protein": 0.0,
+            "product": "Great Value Extra Virgin Olive Oil 17 fl oz (~457 g)",
+            "url": "https://www.walmart.com/search?q=great+value+extra+virgin+olive+oil"
+          },
+          {
+            "label": "fresh parsley, chopped",
+            "item": "parsley fresh",
+            "cost": 0.07,
+            "share": 0.035,
+            "protein": 0.1,
+            "product": "Fresh Italian Parsley Bunch each (~60 g)",
+            "url": "https://www.walmart.com/ip/44391168"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.03,
+            "share": 0.013,
+            "protein": 0.1,
+            "product": "Great Value Ground Black Pepper 3 oz",
+            "url": "https://www.walmart.com/search?q=great+value+ground+black+pepper"
+          },
+          {
+            "label": "milk (or cream)",
+            "item": "milk whole",
+            "cost": 0.01,
+            "share": 0.007,
+            "protein": 0.5,
+            "product": "Great Value Whole Vitamin D Milk 1 gallon (~3900 g)",
+            "url": "https://www.walmart.com/search?q=great+value+whole+milk+gallon"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.01,
+            "share": 0.003,
+            "protein": 0.0,
+            "product": "Great Value Coarse Kosher Salt 48 oz",
+            "url": "https://www.walmart.com/search?q=great+value+kosher+salt"
+          }
+        ]
+      }
+    },
+    "cheapest_store": "walmart-ca",
+    "missing_nutrition": [],
+    "unpriced_items": [],
+    "ingredients": [
+      {
+        "item": "egg whole",
+        "grams": 150.0,
+        "amount": "3 large",
+        "label": "eggs",
+        "optional": false
+      },
+      {
+        "item": "mushrooms white",
+        "grams": 35.0,
+        "amount": "½ cup",
+        "label": "white mushrooms, finely chopped",
+        "optional": false
+      },
+      {
+        "item": "cherry tomatoes",
+        "grams": 100.0,
+        "amount": "6",
+        "label": "cherry tomatoes, halved",
+        "optional": false
+      },
+      {
+        "item": "milk whole",
+        "grams": 15.0,
+        "amount": "1 tbsp",
+        "label": "milk (or cream)",
+        "optional": false
+      },
+      {
+        "item": "olive oil",
+        "grams": 13.5,
+        "amount": "1 tbsp",
+        "label": "olive oil (or butter)",
+        "optional": false
+      },
+      {
+        "item": "kosher salt",
+        "grams": 3.0,
+        "amount": "½ tsp",
+        "label": "salt",
+        "optional": false
+      },
+      {
+        "item": "black pepper",
+        "grams": 0.6,
+        "amount": "¼ tsp",
+        "label": "black pepper (and a pinch of chili flakes, if you like)",
+        "optional": false
+      },
+      {
+        "item": "parsley fresh",
+        "grams": 4.0,
+        "amount": "1 tbsp",
+        "label": "fresh parsley, chopped",
+        "optional": false
+      },
+      {
+        "item": "garlic",
+        "grams": 3.0,
+        "amount": "1 small clove",
+        "label": "garlic, minced (optional)",
+        "optional": true
+      }
+    ],
+    "published": "2026-12-21",
+    "seo_name": "Rolled Omelette with Mushrooms and Tomatoes",
+    "author": "Sanae",
+    "intro": "I make this rolled egg breakfast because it's fast, high in protein and keeps me full, and it uses up eggs, mushrooms and tomatoes I already have. It tastes soft, fluffy and savoury, with earthy mushrooms, sweet cherry tomatoes and creamy eggs inside. Next time I'd add a little feta for extra creaminess and cook the mushrooms a bit longer.",
+    "meal": "breakfast",
+    "cuisine": "American",
+    "tags": [],
+    "description": "A fluffy three-egg rolled omelette layered with golden mushrooms and soft cherry tomatoes. Fifteen minutes, one pan, a high-protein breakfast.",
+    "prep_minutes": 5,
+    "cook_minutes": 10,
+    "steps": [
+      "Cook the filling: heat half the oil in a non-stick pan over medium heat. Add the mushrooms and cook for 3 to 4 minutes until golden.",
+      "Add the cherry tomatoes, garlic if using, and a little of the salt and pepper. Cook 1 to 2 minutes more until the tomatoes soften, then take the filling out of the pan.",
+      "Whisk the eggs: in a bowl, whisk the eggs, milk and the rest of the salt and pepper until smooth and slightly foamy.",
+      "Make the first layer: wipe the pan, add the rest of the oil and set it on low-medium heat. Pour in a third of the egg and tilt the pan to cover the surface. When the edges start to set but the top is still slightly wet, spoon some filling along one edge.",
+      "Roll it: with a spatula, gently roll the egg over the filling towards the other side, then push the roll to the edge of the pan.",
+      "Repeat: pour another third of the egg into the empty side of the pan, lifting the roll so the egg runs underneath. Add more filling, cook 1 minute, then roll again. Repeat with the last of the egg.",
+      "Rest and slice: move the roll to a board, let it rest 1 minute, then cut into 4 thick slices.",
+      "Serve hot, topped with parsley, black pepper and chili flakes if you like."
+    ],
+    "storage": "Let leftovers cool, then keep them in an airtight box in the fridge for up to 2 days. Reheat gently in a pan on low heat.",
+    "tip": "The eggs bring nearly all the protein. Cherry tomatoes are the priciest extra: a diced Roma tomato does the same job for much less (about a quarter of the price per ounce at Walmart).",
+    "image": "rolled-eggs-with-cherry-tomatoes-and-mushrooms-1.jpg",
+    "image_alt": "Four thick slices of rolled omelette showing a spiral of mushrooms and tomato, topped with parsley and black pepper on a white plate",
     "image_credit": "Photo by Sanae."
   },
   {
