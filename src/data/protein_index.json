@@ -220,7 +220,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.34,
+    "cost": 11.59,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
@@ -229,7 +229,7 @@
      "milk whole": 0.7979,
      "greek yogurt plain nonfat": 1.3953,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 0.9677,
+     "tuna canned light drained": 1.2146,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -278,7 +278,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 13.92,
+    "cost": 14.24,
     "items": {
      "chicken breast": 1.4706,
      "chicken thigh boneless": 1.3761,
@@ -287,7 +287,7 @@
      "milk whole": 1.1719,
      "greek yogurt plain nonfat": 1.7143,
      "cottage cheese": 1.5,
-     "tuna canned light drained": 1.2876,
+     "tuna canned light drained": 1.6129,
      "black beans canned": 1.1858,
      "peanut butter": 0.6818
     },
@@ -336,7 +336,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.69,
+    "cost": 11.94,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
@@ -345,7 +345,7 @@
      "milk whole": 0.8929,
      "greek yogurt plain nonfat": 1.4563,
      "cottage cheese": 1.3453,
-     "tuna canned light drained": 0.9677,
+     "tuna canned light drained": 1.2146,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -394,7 +394,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.6,
+    "cost": 11.85,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2876,
@@ -403,7 +403,7 @@
      "milk whole": 0.6098,
      "greek yogurt plain nonfat": 1.5228,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 0.9677,
+     "tuna canned light drained": 1.2146,
      "black beans canned": 1.2245,
      "peanut butter": 0.5941
     },
@@ -452,7 +452,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 12.04,
+    "cost": 12.29,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.3393,
@@ -461,7 +461,7 @@
      "milk whole": 1.0563,
      "greek yogurt plain nonfat": 1.4563,
      "cottage cheese": 1.3453,
-     "tuna canned light drained": 0.9677,
+     "tuna canned light drained": 1.2146,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -510,7 +510,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 11.24,
+    "cost": 11.49,
     "items": {
      "chicken breast": 0.7614,
      "chicken thigh boneless": 1.2346,
@@ -519,7 +519,7 @@
      "milk whole": 0.7979,
      "greek yogurt plain nonfat": 1.3953,
      "cottage cheese": 1.3043,
-     "tuna canned light drained": 0.9677,
+     "tuna canned light drained": 1.2146,
      "black beans canned": 1.1858,
      "peanut butter": 0.5941
     },
@@ -568,7 +568,7 @@
    },
    {
     "month": "2026-12",
-    "cost": 15.95,
+    "cost": 16.22,
     "items": {
      "chicken breast": 1.4634,
      "chicken thigh boneless": 3.0303,
@@ -577,7 +577,7 @@
      "milk whole": 0.7732,
      "greek yogurt plain nonfat": 1.6216,
      "cottage cheese": 2.0979,
-     "tuna canned light drained": 1.087,
+     "tuna canned light drained": 1.3636,
      "black beans canned": 1.5306,
      "peanut butter": 0.5576
     },

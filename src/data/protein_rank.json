@@ -1269,20 +1269,6 @@
       "url": "https://www.kroger.com/p/x/0001111089875"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 0.97,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 31.0,
-      "cost_per_30g": 0.97,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "red lentils",
       "name": "Red lentils (dry)",
       "group": "Plant",
@@ -1323,6 +1309,20 @@
       "protein_share": 0.25,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111012114"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 0.97,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 24.7,
+      "cost_per_30g": 1.21,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "chicken thigh boneless",
@@ -1579,20 +1579,6 @@
       "url": "https://www.kroger.com/p/x/0001111012114"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 1.29,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 23.3,
-      "cost_per_30g": 1.28,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "chicken thigh boneless",
       "name": "Chicken thighs (boneless)",
       "group": "Meat and fish",
@@ -1633,6 +1619,20 @@
       "protein_share": 0.45,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111044400"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 1.29,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 18.6,
+      "cost_per_30g": 1.61,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "greek yogurt plain nonfat",
@@ -1847,20 +1847,6 @@
       "url": "https://www.kroger.com/p/x/0001111050240"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 0.97,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 31.0,
-      "cost_per_30g": 0.97,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "red lentils",
       "name": "Red lentils (dry)",
       "group": "Plant",
@@ -1901,6 +1887,20 @@
       "protein_share": 0.25,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111012114"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 0.97,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 24.7,
+      "cost_per_30g": 1.21,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "chicken thigh boneless",
@@ -2157,20 +2157,6 @@
       "url": "https://www.kroger.com/p/x/0001111089875"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 0.97,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 31.0,
-      "cost_per_30g": 0.97,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "pork loin",
       "name": "Pork loin roast",
       "group": "Meat and fish",
@@ -2183,6 +2169,20 @@
       "protein_share": 0.4,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0020322450000"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 0.97,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 24.7,
+      "cost_per_30g": 1.21,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "black beans canned",
@@ -2411,20 +2411,6 @@
       "url": "https://www.kroger.com/p/x/0001111089875"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 0.97,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 31.0,
-      "cost_per_30g": 0.97,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "pork loin",
       "name": "Pork loin roast",
       "group": "Meat and fish",
@@ -2479,6 +2465,20 @@
       "protein_share": 0.25,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111015699"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 0.97,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 24.7,
+      "cost_per_30g": 1.21,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "chicken thigh boneless",
@@ -2707,20 +2707,6 @@
       "url": "https://www.kroger.com/p/x/0001111091342"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
-      "pack_g": 142,
-      "price": 0.97,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 31.0,
-      "cost_per_30g": 0.97,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0001111089084"
-    },
-    {
       "item": "red lentils",
       "name": "Red lentils (dry)",
       "group": "Plant",
@@ -2761,6 +2747,20 @@
       "protein_share": 0.25,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111010647"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Kroger Wild Caught Chunk Light Tuna in Water 5 oz",
+      "pack_g": 113,
+      "price": 0.97,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 24.7,
+      "cost_per_30g": 1.21,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0001111089084"
     },
     {
       "item": "chicken thigh boneless",
@@ -2975,20 +2975,6 @@
       "url": "https://www.kroger.com/p/x/0007203673802"
     },
     {
-      "item": "tuna canned light drained",
-      "name": "Canned light tuna",
-      "group": "Meat and fish",
-      "product": "Harris Teeter Less Sodium Wild Caught Chunk Light Tuna in Water 5 oz 5 oz (regular price - on sale at $0.89)",
-      "pack_g": 142,
-      "price": 1.09,
-      "protein_per_pack": 30.1,
-      "protein_per_dollar": 27.6,
-      "cost_per_30g": 1.09,
-      "protein_share": 0.96,
-      "checked": "2026-12",
-      "url": "https://www.kroger.com/p/x/0007203674640"
-    },
-    {
       "item": "tofu firm",
       "name": "Tofu (extra firm)",
       "group": "Plant",
@@ -3001,6 +2987,20 @@
       "protein_share": 0.48,
       "checked": "2026-12",
       "url": "https://www.kroger.com/p/x/0001111091342"
+    },
+    {
+      "item": "tuna canned light drained",
+      "name": "Canned light tuna",
+      "group": "Meat and fish",
+      "product": "Harris Teeter Less Sodium Wild Caught Chunk Light Tuna in Water 5 oz 5 oz (regular price - on sale at $0.89)",
+      "pack_g": 113,
+      "price": 1.09,
+      "protein_per_pack": 24.0,
+      "protein_per_dollar": 22.0,
+      "cost_per_30g": 1.36,
+      "protein_share": 0.96,
+      "checked": "2026-12",
+      "url": "https://www.kroger.com/p/x/0007203674640"
     },
     {
       "item": "chicken breast",

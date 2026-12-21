@@ -1,0 +1,172 @@
+---
+title: "Kroger vs Walmart: Which Is Cheaper for Protein?"
+description: "We priced the same protein foods at a Kroger and a Walmart in the same Houston ZIP code: food by food, a week of meals, and where each store wins."
+published: 2026-12-21
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+dataStores: [kroger-tx, walmart-tx]
+---
+import StoreCompare from '../../components/StoreCompare.astro';
+import RecipeStoreCosts from '../../components/RecipeStoreCosts.astro';
+import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import idx from '../../data/protein_index.json';
+import { getPlan, storeRank, storeInfo, rankUrl, compareTally, usd, monthLabel, allRecipes, storeStats, stateUrl } from '../../lib/data';
+
+export const K = 'kroger-tx';
+export const W = 'walmart-tx';
+export const T = [K, W];
+export const t = compareTally(T);
+export const wins = (id) => t.wins.find((w) => w.id === id).n;
+export const kr = new Map(storeRank(K).map((r) => [r.item, r]));
+export const wm = new Map(storeRank(W).map((r) => [r.item, r]));
+export const low = (n) => n.replace(/\s*\((?!dry\)|canned\))[^)]*\)/gi, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
+export const bare = (n) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase().replace(/\bgreek\b/g, 'Greek');
+export const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const f1 = (x) => x.toFixed(1);
+export const perLb = (r) => r.price / r.pack_g * 453.6;
+export const brand = (p) => p.replace(/\s*\([^)]*\)/g, '');
+
+export const rows = t.rows.map((r) => ({ ...r, k: kr.get(r.item), w: wm.get(r.item), ratio: r.vals[K] / r.vals[W] }));
+export const kWins = rows.filter((r) => r.ratio >= 1.03).sort((a, b) => b.ratio - a.ratio);
+export const wWins = rows.filter((r) => r.ratio <= 1 / 1.03).sort((a, b) => a.ratio - b.ratio);
+export const level = rows.filter((r) => r.ratio > 1 / 1.03 && r.ratio < 1.03);
+export const kAhead = (r) => Math.round((r.ratio - 1) * 100);
+export const wAhead = (r) => Math.round((1 / r.ratio - 1) * 100);
+export const kChicken = kWins.some((r) => r.item === 'chicken breast');
+
+export const months = (id) => [...new Set(storeRank(id).map((r) => r.checked))].sort().map(monthLabel);
+export const when = (id) => list(months(id));
+export const latestK = storeRank(K).map((r) => r.checked).sort().at(-1);
+export const latestW = storeRank(W).map((r) => r.checked).sort().at(-1);
+
+export const cut = getPlan('january-cut');
+export const one = getPlan('meal-prep-for-one');
+export const cheaper = (p) => (p.stores[W].cost_per_day <= p.stores[K].cost_per_day ? W : K);
+export const gapPct = (p) => Math.round((Math.max(p.stores[W].cost_per_day, p.stores[K].cost_per_day) / Math.min(p.stores[W].cost_per_day, p.stores[K].cost_per_day) - 1) * 100);
+export const name = (id) => storeInfo(id).store;
+
+export const basketK = idx.stores[K]?.at(-1);
+export const basketW = idx.stores[W]?.at(-1);
+
+export const onSale = storeRank(K).filter((r) => /on sale at \$/.test(r.product)).map((r) => low(r.name));
+
+export const both = allRecipes().filter((r) => storeStats(r, K) && storeStats(r, W));
+export const kCheaperMeals = both.filter((r) => storeStats(r, K).cost_per_serving < storeStats(r, W).cost_per_serving);
+export const meals = [...both].sort((a, b) => storeStats(b, K).protein_g_per_dollar - storeStats(a, K).protein_g_per_dollar).slice(0, 4);
+
+If you're choosing between Kroger and Walmart for protein, the short answer is:
+**Walmart gives more protein per dollar on {wins(W)} of the {t.rows.length} foods we priced, and Kroger on {wins(K)}**{kWins.length > 0 && <>, though only {list(kWins.map((r) => low(r.name)))} by a real margin</>}.
+For a full week of high-protein meal prep, {name(cheaper(cut))} comes out about {gapPct(cut)}% cheaper:
+{usd(cut.stores[W].cost_per_day)} a day at Walmart against {usd(cut.stores[K].cost_per_day)} at Kroger.
+
+We priced the same everyday protein foods at one Kroger and one Walmart in Houston, both in the same ZIP code, using each store's
+own brand where it has one and the regular shelf price. Then we worked out how many grams of protein each dollar buys.
+
+## The short answer
+
+<ul>
+  <li><strong>Walmart wins most foods.</strong> The biggest gaps, in extra protein per $1: {list(wWins.slice(0, 4).map((r) => `${bare(r.name)} (+${wAhead(r)}%)`))}.</li>
+  {kWins.length > 0 && <li><strong>Kroger wins on a few that matter:</strong> {list(kWins.map((r) => `${bare(r.name)} (+${kAhead(r)}%)`))}.</li>}
+  {level.length > 0 && <li><strong>Basically a tie</strong> (less than 3% apart): {list(level.map((r) => low(r.name)))}.</li>}
+  <li><strong>A week of meals:</strong> our 7-day high-protein plan costs {usd(cut.stores[W].cost_per_day)} a day at Walmart and {usd(cut.stores[K].cost_per_day)} at Kroger.
+    The 4-day meal prep for one: {usd(one.stores[W].cost_per_day)} against {usd(one.stores[K].cost_per_day)}.</li>
+  <li><strong>If both are near you:</strong> do the big shop at Walmart{kWins.length > 0 && <> and pick up {list(kWins.slice(0, 2).map((r) => low(r.name)))} at Kroger</>}.</li>
+</ul>
+
+## The two stores
+
+Prices come from one specific store each, so your nearest branch may be a little different:
+
+- **Kroger:** {storeInfo(K).location}. Prices from Kroger's official product data for that store, checked {when(K)}.
+- **Walmart:** {storeInfo(W).location}. walmart.com's shelf prices for that store, checked {when(W)}.
+
+{latestK !== latestW && <p>
+One honest caveat: the {latestW < latestK ? 'Walmart' : 'Kroger'} prices are a little older than the {latestW < latestK ? 'Kroger' : 'Walmart'} ones. Store-brand staples rarely move much in a month or two, but fresh meat and eggs can, so treat small gaps as a draw.
+</p>}
+
+## Protein per dollar, food by food
+
+Higher is better: it's the grams of protein you get for each $1 at the till.
+
+<StoreCompare ids={T} />
+
+## Where Kroger is the better buy
+
+{kWins.some((r) => r.item === 'chicken breast') && <p><strong>Chicken breast.</strong> This is the one that matters most for meal prep. Kroger's fresh boneless skinless breasts cost {usd(perLb(kr.get('chicken breast')))}/lb, giving {f1(kr.get('chicken breast').protein_per_dollar)} g of protein per $1. Walmart's store-brand breasts at this store come as a frozen 5 lb bag ({usd(wm.get('chicken breast').price)}, about {usd(perLb(wm.get('chicken breast')))}/lb), which works out at {f1(wm.get('chicken breast').protein_per_dollar)} g per $1. So at Kroger you get fresh chicken for less.</p>}
+
+{kWins.some((r) => r.item === 'tofu firm') && <p><strong>Tofu.</strong> Kroger's own {brand(kr.get('tofu firm').product)} costs {usd(kr.get('tofu firm').price)}, against {usd(wm.get('tofu firm').price)} for {brand(wm.get('tofu firm').product)} at Walmart, which has no store-brand tofu at this store. Same size block, so Kroger gives {f1(kr.get('tofu firm').protein_per_dollar)} g of protein per $1 against {f1(wm.get('tofu firm').protein_per_dollar)}.</p>}
+
+{kWins.some((r) => r.item === 'ground beef 80/20') && <p><strong>Ground beef 80/20.</strong> Kroger is a bit cheaper per pound ({usd(perLb(kr.get('ground beef 80/20')))} against {usd(perLb(wm.get('ground beef 80/20')))}), but its cheapest pack is a 5 lb roll. Fine if you freeze it in portions; not if you only need a pound.</p>}
+
+{kWins.length === 0 && <p>Right now, nothing by a real margin: Kroger's best results are level with Walmart.</p>}
+
+## Where Walmart is the better buy
+
+<ul>
+  {wWins.slice(0, 6).map((r) => <li><strong>{r.name}:</strong> {f1(r.w.protein_per_dollar)} g of protein per $1 at Walmart, {f1(r.k.protein_per_dollar)} at Kroger ({usd(r.w.price)} against {usd(r.k.price)})</li>)}
+</ul>
+
+{wWins.length > 6 && <p>Walmart is also ahead, by smaller margins, on {list(wWins.slice(6).map((r) => low(r.name)))}.</p>}
+
+{wm.get('whey protein isolate') && kr.get('whey protein isolate') && <p>One note on whey: the two stores' tubs are different brands and sizes ({brand(wm.get('whey protein isolate').product)} at Walmart, {brand(kr.get('whey protein isolate').product)} at Kroger), so that row compares what's on the shelf, not the same product.</p>}
+
+{basketK && basketW && <p>Put it all together with our <a href="/protein-price-index">Protein Price Index</a> basket (30 g of protein from each of 10 everyday foods, 300 g in all): it costs <strong>{usd(basketW.cost)} at Walmart</strong> and <strong>{usd(basketK.cost)} at Kroger</strong>.
+</p>}
+
+## A week of high-protein meals at each store
+
+Single foods only tell half the story, so we priced two of our meal plans at both stores, using only the ingredients each plan actually uses:
+
+| Plan | Protein a day | Walmart, per day | Kroger, per day |
+|---|---:|---:|---:|
+| [7-day plan for a cut](/cheap-high-protein-meal-plan-for-cutting) | {cut.per_day.protein_g} g | {usd(cut.stores[W].cost_per_day)} | {usd(cut.stores[K].cost_per_day)} |
+| [4-day meal prep for one](/high-protein-meal-prep-for-one) | {one.per_day.protein_g} g | {usd(one.stores[W].cost_per_day)} | {usd(one.stores[K].cost_per_day)} |
+
+{name(cheaper(cut))} is cheaper for the 7-day plan, by about {gapPct(cut)}%. The first shop costs {usd(cut.stores[W].checkout_total)} at Walmart and
+{usd(cut.stores[K].checkout_total)} at Kroger, because you buy whole packs (tubs of whey, bags of rice and oats) that carry over to the next week.
+
+## Recipe by recipe
+
+Each of our recipes priced at both stores, per serving (cheaper one highlighted):
+
+<RecipeStoreCosts ids={T} />
+
+{kCheaperMeals.length > 0 && <p>Kroger is cheaper on {kCheaperMeals.length} of {both.length} recipes: {list(kCheaperMeals.map((r) => r.name))}. Walmart is cheaper on the rest.</p>}
+
+## Kroger's sales change the picture a little
+
+We always use the regular price, because sales come and go.
+{onSale.length > 0 ? <> But when we checked, Kroger had {onSale.length} of these foods on sale: {list(onSale)}. If you shop Kroger, check the weekly ad before you stock up, as those deals can close the gap with Walmart for that week.</> : <> When we checked, none of these foods were on sale at Kroger.</>}
+
+## So which store should you use?
+
+<ul>
+  <li><strong>Only one store:</strong> {name(cheaper(cut))}{cheaper(cut) === W ? ', for most people. It\'s cheaper on most staples and on a full week of meals.' : '. It comes out cheaper on a full week of meals.'}</li>
+  {kWins.length > 0 && <li><strong>Two stops:</strong> Walmart for the staples, Kroger for {list(kWins.slice(0, 2).map((r) => low(r.name)))}.</li>}
+  {kChicken && <li><strong>Mostly chicken dinners?</strong> Kroger can come out level or cheaper, because its fresh chicken breast is the better deal.</li>}
+  <li><strong>Kroger is the one near you?</strong> {level.length > 0 && <>You're not losing anything on {list(level.map((r) => low(r.name)))}. </>}The real gaps are on {list(wWins.slice(0, 4).map((r) => bare(r.name)))}, so those are the ones worth buying elsewhere if you can.</li>
+</ul>
+
+Full rankings for each store: <a href={rankUrl(K)}>Kroger Houston</a> and <a href={rankUrl(W)}>Walmart Houston</a>.
+If you're in Houston, Aldi and H-E-B are worth a look too: see <a href="/aldi-vs-heb-vs-walmart-houston">Aldi vs H-E-B vs Walmart</a>
+and the <a href={stateUrl('texas')}>Texas store comparison</a>. For other states, there's the
+<a href="/cheapest-grocery-store-for-protein-by-state">state-by-state guide</a> and the <a href="/cheapest-protein">ranking of every store we price</a>.
+
+## What to cook from Kroger
+
+Our recipes with the most protein per dollar at this Kroger:
+
+<RecipeList recipes={meals} store={K} />
+
+## How we checked the prices
+
+- One store per chain, both in Houston: Kroger checked {when(K)}, Walmart checked {when(W)}.
+- Regular prices only. Where a sale was running, we used the normal price.
+- Each store's own brand where it has one (Kroger and Great Value). Where it doesn't, the cheapest name brand.
+- Meat sold by weight uses the per-pound price. Beans, lentils, rice and oats are counted dry, meat raw, tuna drained.
+- Protein comes from USDA FoodData Central, or the product label for whey.
+- One store each, so this is a fair same-city comparison, not a national average. Prices change; we recheck every few months.
+
+<CiteThis title="Kroger vs Walmart: Which Is Cheaper for Protein?" path="/kroger-vs-walmart-protein" />

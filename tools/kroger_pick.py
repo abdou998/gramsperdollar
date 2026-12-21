@@ -15,6 +15,9 @@ D = ROOT / 'data'
 OWN = {'kroger', 'simple truth', 'smart way', 'heritage farm', 'harris teeter', 'ht traders', 'ralphs', 'fred meyer', 'king soopers',
        "fry's", 'qfc', 'dillons', "smith's", "mariano's", "pick 'n save", 'city market', 'food 4 less', 'foods co', 'jay c', 'pay less', 'bakers', 'gerbes', 'metro market'}
 OZ, LB = 28.35, 453.6
+# Items priced by drained weight: the label size is the net weight (fish + water). A 5 oz can drains to about 113 g,
+# the figure Walmart, H-E-B and Aldi rows use, so Kroger rows must match or Kroger tuna looks 25% better than it is.
+DRAINED = {'tuna canned light drained': 113 / 141.75}
 PRODUCE = {'banana', 'lemon juice and zest', 'garlic', 'rosemary fresh', 'mint fresh', 'parsley fresh', 'yellow squash', 'green beans', 'carrots',
            'red bell pepper', 'yellow bell pepper', 'green bell pepper', 'onion', 'romaine lettuce', 'spinach fresh', 'avocado', 'tomato',
            'cucumber', 'blueberries', 'blackberries', 'sweet potato', 'potatoes russet', 'whole fish', 'cilantro fresh', 'cherry tomatoes'}
@@ -156,6 +159,8 @@ def main():
             print(f"{item[:22]:22} -> " + (f"{pick['brand']}|{pick['desc'][:50]}|{pick['size']}|${pick['regular']}|{pick['g']:.0f}g|${pick['perkg']:.2f}/kg" if pick else 'NONE'))
         if not pick:
             continue
+        if item in DRAINED:
+            pick['g'] = pick['g'] * DRAINED[item]
         name = re.sub(r'[®™]', '', pick['desc']).strip()
         note = f" {pick['size']}" if pick.get('size') and pick.get('soldBy') != 'WEIGHT' else ' (sold by weight, per lb)'
         if pick.get('promo') and pick['promo'] < pick['regular']:

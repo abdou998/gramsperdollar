@@ -18,8 +18,8 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] Cheapest grocery store for protein, state by state (4 Dec 2026) → /cheapest-grocery-store-for-protein-by-state (updates itself as states are added)
 - [x] Cheap high-protein meal plan for a January cut: 7 days, cost per day at every store, shopping list at the cheapest store, cheapest lean proteins (7 Dec 2026) → /cheap-high-protein-meal-plan-for-cutting (plan: data/plans/january-cut.toml)
 - [x] Cheapest high-protein grocery list: the 10 best-value protein foods at each store we price, cost of 30 g each, lean ones marked (14 Dec 2026) → /cheap-high-protein-grocery-list (every store ranking page links to its section)
-- [ ] Aldi vs Walmart: where is protein cheaper? (Houston: aldi-tx vs walmart-tx, food by food + a week of meals)
-- [ ] Kroger vs Walmart for protein (Houston: kroger-tx vs walmart-tx)
+- [x] ~~Aldi vs Walmart~~ SKIPPED (21 Dec 2026): already covered by /aldi-vs-heb-vs-walmart-houston (same Houston Aldi + Walmart, food by food + meal plan), and we only price one Aldi, so a separate article would compete with that one. Revisit if we add an Aldi in another state.
+- [x] Kroger vs Walmart for protein, Houston (21 Dec 2026) → /kroger-vs-walmart-protein (linked from the Kroger and Walmart Houston ranking pages)
 - [ ] Cheapest protein at Aldi: foods ranked (aldi-tx)
 - [ ] Cheapest protein at H-E-B: foods ranked (heb-tx) ("heb high protein" is a Texas search)
 - [ ] Cheapest protein at Kroger (Kroger-family stores across states: Kroger, Ralphs, King Soopers, Fry's, Fred Meyer, Harris Teeter). Angle: does the same company charge different prices by state/banner? Don't repeat the state-by-state article; link to it.

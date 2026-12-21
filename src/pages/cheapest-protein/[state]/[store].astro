@@ -93,6 +93,7 @@ const article = {
       Prices from {info.location}, checked {month}.
     </p>
     {store === 'Walmart' && <p class="small">Guide: <a href="/cheapest-protein-at-walmart">the cheapest protein at Walmart, and what to buy elsewhere</a></p>}
+    {(id === 'kroger-tx' || id === 'walmart-tx') && <p class="small">Head to head: <a href="/kroger-vs-walmart-protein">Kroger vs Walmart in Houston, food by food and a week of meals</a></p>}
     {cutPlan && <p class="small">Meal plan: <a href="/cheap-high-protein-meal-plan-for-cutting">a 7-day high-protein meal plan</a> costs {usd(cutPlan.cost_per_day)} a day here</p>}
     {rows.length >= 10 && <p class="small">Shopping list: <a href={`/cheap-high-protein-grocery-list#gl-${id}`}>the top 10 protein foods here, next to every other store we price</a></p>}
     {siblings.length > 0 && (
