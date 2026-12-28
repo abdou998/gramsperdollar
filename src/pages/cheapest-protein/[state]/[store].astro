@@ -89,18 +89,8 @@ const article = {
 
   <header class="head">
     <h1>{hasGuide ? <>{store} protein prices in {info.city}</> : <>The cheapest protein at {store} in {info.city}</>}</h1>
-    <p class="lede">
-      {rows.length} everyday foods, ranked by how many grams of protein you get for each dollar at the till.
-      Prices from {info.location}, checked {month}.
-    </p>
-    {store === 'Walmart' && <p class="small">Guide: <a href="/cheapest-protein-at-walmart">the cheapest protein at Walmart, and what to buy elsewhere</a></p>}
-    {store === 'Aldi' && <p class="small">Guide: <a href="/cheapest-protein-at-aldi">the cheapest protein at Aldi, and the few foods to buy elsewhere</a></p>}
-    {(id === 'kroger-tx' || id === 'walmart-tx') && <p class="small">Head to head: <a href="/kroger-vs-walmart-protein">Kroger vs Walmart in Houston, food by food and a week of meals</a></p>}
-    {cutPlan && <p class="small">Meal plan: <a href="/cheap-high-protein-meal-plan-for-cutting">a 7-day high-protein meal plan</a> costs {usd(cutPlan.cost_per_day)} a day here</p>}
-    {rows.length >= 10 && <p class="small">Shopping list: <a href={`/cheap-high-protein-grocery-list#gl-${id}`}>the top 10 protein foods here, next to every other store we price</a></p>}
-    {siblings.length > 0 && (
-      <p class="small">Also in {info.state}: {siblings.map((x, i) => <>{i > 0 && ', '}<a href={rankUrl(x)}>{storeInfo(x).store}</a></>)} · <a href={stateUrl(stateSlug(id))}>compare stores in {info.state}</a></p>
-    )}
+    <p class="lede">{rows.length} everyday foods, ranked by the grams of protein $1 buys.</p>
+    <p class="small muted">Real prices from {info.location}, checked {month}.</p>
   </header>
 
   <section class="findings" aria-label="Key findings">
@@ -129,6 +119,47 @@ const article = {
       <p class="d">{priciest.protein_per_dollar} g per $1: {usd(priciest.cost_per_30g!)} for the same 30 g.</p>
     </div>
   </section>
+
+  <h2 id="ranking" class="rank-h">All {rows.length} foods, ranked</h2>
+  <div class="filters" role="group" aria-label="Show">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All {rows.length}</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="lean">Lean protein ({lean.length})</button>
+    {groups.map((g) => (
+      <button type="button" class="chip" aria-pressed="false" data-filter={`g:${g}`}>{g}</button>
+    ))}
+  </div>
+
+  <ol class="rank" id="rank">
+    {rows.map((r, i) => {
+      const L = leanness(r.protein_share);
+      return (
+        <li data-group={r.group} data-lean={L.key}>
+          <span class="pos" aria-hidden="true">{i + 1}</span>
+          <div class="main">
+            <h3 class="name">{r.name}{L.key === 'lean' && <>{' '}<span class="lean">lean</span></>}</h3>
+            <p class="product small muted"><a href={r.url} rel="nofollow noopener" target="_blank">{clean(r.product)}</a> · {usd(r.price)}{/sold by weight/i.test(r.product) ? '/lb' : ''}</p>
+            <span class="bar" style={`--w:${(r.protein_per_dollar / max) * 100}%`} aria-hidden="true"></span>
+          </div>
+          <span class="tag tag-sm" role="img" aria-label={`${r.protein_per_dollar} grams of protein per dollar`}>
+            <span class="tag-number" aria-hidden="true">{r.protein_per_dollar.toFixed(1)}</span>
+            <span class="tag-unit" aria-hidden="true">g protein<br />per $1</span>
+          </span>
+          <dl class="facts">
+            <div><dt>30 g costs</dt><dd>{usd(r.cost_per_30g!)}</dd></div>
+            <div class="pack"><dt>Whole pack</dt><dd>{num(Math.round(r.protein_per_pack))} g protein</dd></div>
+            <div><dt>Calories from protein</dt><dd>{pct(r.protein_share)}</dd></div>
+          </dl>
+        </li>
+      );
+    })}
+  </ol>
+
+  <p class="prose why">
+    Cheapest isn't always best. {top.name}{plant && top.item !== plant.item ? ` and ${plant.name.toLowerCase()} give` : ' gives'} a lot of protein per dollar,
+    but most of {plant && top.item !== plant.item ? 'their' : 'its'} calories come from carbs or fat. If you want protein without many extra calories, look at
+    the <strong>lean protein</strong> rows: at least half their calories are protein.
+  </p>
+
 
   {myIndex && (
     <section class="prose compare" aria-labelledby="vs">
@@ -159,45 +190,6 @@ const article = {
     </section>
   )}
 
-  <p class="prose why">
-    Cheapest isn't always best. {top.name}{plant && top.item !== plant.item ? ` and ${plant.name.toLowerCase()} give` : ' gives'} a lot of protein per dollar,
-    but most of {plant && top.item !== plant.item ? 'their' : 'its'} calories come from carbs or fat. If you want protein without many extra calories, look at
-    the <strong>lean protein</strong> rows: at least half their calories are protein.
-  </p>
-
-  <div class="filters" role="group" aria-label="Show">
-    <button type="button" class="chip" aria-pressed="true" data-filter="all">All {rows.length}</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="lean">Lean protein ({lean.length})</button>
-    {groups.map((g) => (
-      <button type="button" class="chip" aria-pressed="false" data-filter={`g:${g}`}>{g}</button>
-    ))}
-  </div>
-
-  <ol class="rank" id="rank">
-    {rows.map((r, i) => {
-      const L = leanness(r.protein_share);
-      return (
-        <li data-group={r.group} data-lean={L.key}>
-          <span class="pos" aria-hidden="true">{i + 1}</span>
-          <div class="main">
-            <h2 class="name">{r.name}</h2>
-            <p class="product small muted"><a href={r.url} rel="nofollow noopener" target="_blank">{clean(r.product)}</a> · {usd(r.price)}{/sold by weight/i.test(r.product) ? '/lb' : ''}</p>
-            <span class="bar" style={`--w:${(r.protein_per_dollar / max) * 100}%`} aria-hidden="true"></span>
-            <dl class="facts">
-              <div><dt>30 g protein costs</dt><dd>{usd(r.cost_per_30g!)}</dd></div>
-              <div><dt>Protein per pack</dt><dd>{num(Math.round(r.protein_per_pack))} g</dd></div>
-              <div><dt>Calories from protein</dt><dd>{pct(r.protein_share)} <span class:list={["leanness", { "is-lean": L.key === "lean" }]}>{L.label}</span></dd></div>
-            </dl>
-          </div>
-          <span class="tag tag-sm" role="img" aria-label={`${r.protein_per_dollar} grams of protein per dollar`}>
-            <span class="tag-number" aria-hidden="true">{r.protein_per_dollar.toFixed(1)}</span>
-            <span class="tag-unit" aria-hidden="true">g protein<br />per $1</span>
-          </span>
-        </li>
-      );
-    })}
-  </ol>
-
   {recipes.length > 0 && (
     <section aria-labelledby="cook">
       <h2 id="cook">Cook with them</h2>
@@ -206,6 +198,18 @@ const article = {
       <p><a href="/recipes">All recipes</a></p>
     </section>
   )}
+
+  <section class="prose next" aria-labelledby="next">
+    <h2 id="next">More for {store} shoppers</h2>
+    {store === 'Walmart' && <p class="small">Guide: <a href="/cheapest-protein-at-walmart">the cheapest protein at Walmart, and what to buy elsewhere</a></p>}
+    {store === 'Aldi' && <p class="small">Guide: <a href="/cheapest-protein-at-aldi">the cheapest protein at Aldi, and the few foods to buy elsewhere</a></p>}
+    {(id === 'kroger-tx' || id === 'walmart-tx') && <p class="small">Head to head: <a href="/kroger-vs-walmart-protein">Kroger vs Walmart in Houston, food by food and a week of meals</a></p>}
+    {cutPlan && <p class="small">Meal plan: <a href="/cheap-high-protein-meal-plan-for-cutting">a 7-day high-protein meal plan</a> costs {usd(cutPlan.cost_per_day)} a day here</p>}
+    {rows.length >= 10 && <p class="small">Shopping list: <a href={`/cheap-high-protein-grocery-list#gl-${id}`}>the top 10 protein foods here, next to every other store we price</a></p>}
+    {siblings.length > 0 && (
+      <p class="small">Also in {info.state}: {siblings.map((x, i) => <>{i > 0 && ', '}<a href={rankUrl(x)}>{storeInfo(x).store}</a></>)} · <a href={stateUrl(stateSlug(id))}>compare stores in {info.state}</a></p>
+    )}
+  </section>
 
   <section class="prose method" aria-labelledby="how">
     <h2 id="how">How this list works</h2>
@@ -242,8 +246,9 @@ const article = {
   .compare h2 { margin-top: 0; font-size: var(--step-1); }
   .compare p { margin: 0.5rem 0; }
   .head { max-width: 46rem; }
-  .head h1 { font-size: var(--step-4); }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
+  .head h1 { font-size: var(--step-4); margin-bottom: 0.8rem; }
+  .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); margin-bottom: 0.4rem; }
+  .rank-h { font-size: var(--step-2); margin: 1.5rem 0 0; }
   .findings {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0;
     margin: 2rem 0 1.5rem; border-top: 2px solid var(--rule); max-width: var(--wide);
@@ -263,7 +268,7 @@ const article = {
   .rank { list-style: none; padding: 0; margin: 0 0 2rem; max-width: var(--wide); counter-reset: none; }
   .rank li {
     display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.25rem 1rem; align-items: start;
-    padding: 1.1rem 0; border-top: 1px solid var(--rule); margin: 0;
+    padding: 0.75rem 0; border-top: 1px solid var(--rule); margin: 0;
   }
   .rank li:last-child { border-bottom: 1px solid var(--rule); }
   .pos { font-family: var(--display); font-weight: 800; font-size: var(--step-1); color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.3; }
@@ -271,16 +276,24 @@ const article = {
   .name { font-size: var(--step-1); margin: 0; line-height: 1.25; }
   .product { margin: 0.2rem 0 0.5rem; }
   .product a { color: var(--muted); }
-  .bar { display: block; height: 0.45rem; border-radius: 1px; background: var(--basil); width: var(--w); margin-bottom: 0.6rem; }
-  .facts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin: 0; font-size: var(--step--1); }
-  .facts div { display: grid; }
+  .bar { display: block; height: 0.45rem; border-radius: 0 3px 3px 0; background: var(--basil); width: var(--w); margin-bottom: 0.4rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: 0; font-size: var(--step--1); }
+  .facts { grid-column: 2 / -1; }
+  .facts div { display: flex; gap: 0.35rem; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 0; font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .leanness { font-family: var(--body); font-weight: 400; color: var(--muted); margin-left: 0.3rem; }
-  .leanness.is-lean { color: var(--basil); font-weight: 600; }
+  .lean { font-size: 0.75rem; font-weight: 700; color: var(--basil); border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.4rem; vertical-align: middle; }
   .method li { margin-bottom: 0.6em; }
   @media (max-width: 34rem) {
-    .rank li { grid-template-columns: 1.6rem 1fr; }
-    .rank .tag { grid-column: 2; justify-self: start; order: -1; margin-bottom: 0.4rem; }
+    .head h1 { font-size: var(--step-3); }
+    .findings { grid-template-columns: 1fr 1fr; margin: 1rem 0 1.25rem; }
+    .finding { padding: 0.55rem 0.75rem 0.6rem 0; }
+    .v { font-size: 1.1rem; }
+    .rank li { grid-template-columns: 1.4rem 1fr auto; gap: 0.2rem 0.6rem; }
+    .pos { font-size: 1.05rem; }
+    .name { font-size: 1.1rem; }
+    .product { margin: 0.1rem 0 0.35rem; line-height: 1.35; }
+    .facts .pack { display: none; }
+    .filters { gap: 0.4rem; margin-top: 0.75rem; }
   }
 </style>

@@ -8,6 +8,7 @@ liveData: true
 dataStores: [walmart-tx, walmart-ca]
 ---
 import RecipeList from '../../components/RecipeList.astro';
+import ProteinChart from '../../components/ProteinChart.astro';
 import CiteThis from '../../components/CiteThis.astro';
 import { storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, allRecipes, storeStats, rankStores } from '../../lib/data';
 
@@ -65,16 +66,9 @@ Prices were checked {months.join(' and ')}.
 
 ## All {rows.length} foods, ranked
 
-Higher is better: grams of protein for each $1 at the till. Prices from {storeInfo(W).location}.
+The bar is grams of protein for each $1 at the till: longer is better. "Lean" means at least half the calories are protein. Prices from {storeInfo(W).location}.
 
-<ol class="wm-rank">
-  {rows.map((r) => (
-    <li>
-      <strong>{r.name}</strong> · {f1(r.protein_per_dollar)} g per $1
-      <span class="muted"> · 30 g protein costs {usd(r.cost_per_30g)} · {leanness(r.protein_share).key === 'lean' ? 'lean' : 'mostly carbs or fat'}</span>
-    </li>
-  ))}
-</ol>
+<ProteinChart store={W} />
 
 The full table, with pack sizes, product links and filters, is on our
 <a href={rankUrl(W)}>Walmart Houston protein ranking</a> (and the <a href={rankUrl(C)}>Sacramento one</a>).

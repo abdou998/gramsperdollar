@@ -13,13 +13,13 @@ const many = ids.length > 1;
 const checked = checkedSpan(all.map((x) => x.s.prices_checked));
 ---
 <ol class="board">
-  {rows.map(({ r, s, store }) => {
+  {rows.map(({ r, s, store }, i) => {
     const img = recipeImage(r.image);
     return (
       <li>
         <a class="card" href={`/recipes/${r.slug}`}>
           <span class="ph">
-            {img ? <Image src={img} alt={r.image_alt ?? r.name} widths={[320, 560]} sizes="(min-width: 40rem) 18rem, 100vw" /> : <span class="no-photo"></span>}
+            {img ? <Image src={img} alt={r.image_alt ?? r.name} widths={[200, 320, 560]} sizes="(min-width: 40rem) 18rem, 50vw" loading={i < 2 ? 'eager' : 'lazy'} /> : <span class="no-photo"></span>}
             <span class="pin"><ShelfTag value={s.protein_g_per_dollar} size="sm" /></span>
           </span>
           <span class="name">{r.name}</span>
@@ -45,4 +45,12 @@ const checked = checkedSpan(all.map((x) => x.s.prices_checked));
   .name { font-family: var(--display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; margin-top: 0.3rem; }
   .card:hover .name { color: var(--basil); text-decoration: underline; }
   .facts { font-size: var(--step--1); display: flex; flex-wrap: wrap; gap: 0 0.9rem; }
+  .facts span:first-child { flex-basis: 100%; }
+  /* Phones: two across, so the first screen shows food and the rest of the page isn't buried. */
+  @media (max-width: 34rem) {
+    .board { grid-template-columns: 1fr 1fr; gap: 1.4rem 0.9rem; }
+    .name { font-size: 1.05rem; }
+    .ph { aspect-ratio: 1; }
+    .facts { gap: 0 0.6rem; line-height: 1.4; }
+  }
 </style>

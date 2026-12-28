@@ -85,7 +85,7 @@ const kinds = kindsOf(r).map((k) => ({ ...k, url: cats.find((c) => c.facet === (
         <p class="valueline">
           <span class:list={['tier', `tier-${t.key}`]} data-top-tier>{t.label}</span>
           <span><strong data-top-num>{s.protein_g_per_dollar}</strong> g protein per $1</span>
-          <a class="small" href="#value">How good is that?</a>
+          <a class="small" href="#value">Is that good?</a>
         </p>
       )}
       {s && (
@@ -388,7 +388,10 @@ const kinds = kindsOf(r).map((k) => ({ ...k, url: cats.find((c) => c.facet === (
     .cols { grid-template-columns: 1fr; margin-top: 1.1rem; }
     .title, .title.long { font-size: var(--step-2); }
     .kinds { gap: 0.25rem 0.35rem; margin-bottom: 0.45rem; }
-    .kind { font-size: 0.8rem; padding: 0.12rem 0.5rem 0.12rem 0.4rem; }
+    .page .kind { display: none; } /* same links sit under "More like this"; up here they only push the ingredients down */
+    .kind { font-size: 0.85rem; padding: 0.2rem 0.55rem 0.2rem 0.45rem; }
+    .valueline { gap: 0.3rem 0.5rem; }
+    .valueline .small { font-size: 0.9rem; padding-block: 0.2rem; }
     .photo { margin-top: 0.8rem; }
     .photo :global(img) { aspect-ratio: 16 / 9; }
     .photo figcaption { font-size: 0.75rem; line-height: 1.35; }
@@ -397,6 +400,6 @@ const kinds = kindsOf(r).map((k) => ({ ...k, url: cats.find((c) => c.facet === (
     .stats dd { font-size: var(--step-0, 1rem); }
     .add { gap: 0.45rem 0.5rem; }
     .jump-add { display: none; }
-    .jump-top { display: inline-flex; font-size: 0.8rem; padding: 0.1rem 0.55rem; border-width: 1px; margin-left: auto; }
+    .jump-top { display: inline-flex; font-size: 0.9rem; padding: 0.3rem 0.75rem; }
   }
 </style>

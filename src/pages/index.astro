@@ -1,5 +1,4 @@
 ---
-import TagKey from '../components/TagKey.astro';
 import { publishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import Leaderboard from '../components/Leaderboard.astro';
@@ -49,20 +48,14 @@ const jsonLd = [
     <div class="hero-text">
       <h1>High-protein meal prep, priced by the gram</h1>
       <p class="lede">
-        Recipes costed at real supermarkets, with the grams of protein each dollar buys.
+        Real supermarket prices, and how much protein each dollar buys.
       </p>
-      <TagKey />
-      <div class="picker">
-        <label for="shop">Where do you shop?</label>
-        <select id="shop">
-          <option value="all">All {nStores} stores we price</option>
-          {groups.map((g) => (
-            <optgroup label={g}>
-              {views.filter((v) => v.group === g).map((v) => <option value={v.key}>{v.label}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </div>
+      <ul class="routes" aria-label="Start here">
+        <li><a href="/cheapest-protein-sources">Protein per dollar chart</a></li>
+        <li><a href="/cheapest-protein">By store</a></li>
+        <li><a href="/recipes/cost/under-2-dollars">Meals under $2</a></li>
+        <li><a href="/protein-per-dollar-calculator">Price calculator</a></li>
+      </ul>
     </div>
 
   </section>
@@ -71,6 +64,18 @@ const jsonLd = [
     <div class="sec-head">
       <h2 id="best-value">Best-value recipes</h2>
       <p><a href="/recipes">All recipes</a></p>
+    </div>
+    <p class="key"><span class="swatch" aria-hidden="true">20</span> Yellow tag: grams of protein $1 buys you. Higher is better.</p>
+    <div class="picker">
+      <label for="shop">Where do you shop?</label>
+      <select id="shop">
+        <option value="all">All {nStores} stores we price</option>
+        {groups.map((g) => (
+          <optgroup label={g}>
+            {views.filter((v) => v.group === g).map((v) => <option value={v.key}>{v.label}</option>)}
+          </optgroup>
+        ))}
+      </select>
     </div>
     {/* Other stores' lists wait in <template>: same instant switch, but the page's own content stays one clear list. */}
     {views.map((v, i) => i === 0
@@ -195,18 +200,25 @@ const jsonLd = [
 <style>
   .hero { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0 1.5rem; max-width: 46rem; }
   .shelf { margin-top: 2.5rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); margin-top: 1.1rem; }
-  .picker { margin: 1.5rem 0 0; }
-  .picker label { display: block; font-family: var(--display); font-weight: 650; margin-bottom: 0.4rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 0; }
+  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); margin-top: 0.8rem; text-wrap: balance; }
+  .key { font-size: var(--step--1); margin: 0 0 0.8rem; }
+  .swatch { background: var(--tag); color: var(--tag-ink); font: 800 0.95rem var(--display); padding: 0.05rem 0.35rem; border-radius: 3px; }
+  .routes { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .routes li { margin: 0; }
+  .routes a { display: inline-block; font: 650 0.95rem var(--display); color: var(--ink); text-decoration: none; background: var(--basil-soft); border-radius: 999px; padding: 0.5rem 0.95rem; }
+  .routes a:hover { background: var(--basil); color: var(--paper); }
+  .picker { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+  .picker label { font-family: var(--display); font-weight: 650; }
   .picker select { max-width: 100%; }
   .shelf h2 { font-size: var(--step-1); margin: 0 0 0.75rem; }
   .mini { list-style: none; padding: 0; margin: 0 0 0.75rem; }
-  .mini li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 0.9rem; align-items: center; padding: 0.55rem 0; margin: 0; }
+  .mini li { display: grid; grid-template-columns: 7.4rem 1fr; column-gap: 0.9rem; align-items: center; padding: 0.55rem 0; margin: 0; }
   .mini li + li { border-top: 1px solid var(--rule); }
   .mini-name { display: block; font-family: var(--display); font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
   section { margin-top: 3.5rem; }
-  .hero { margin-top: 1rem; }
+  .hero { margin: 0.5rem 0 0; }
+  .hero + section { margin-top: 2rem; }
   section h2 { font-size: var(--step-2); margin: 0 0 1rem; }
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
   .sec-head p { margin: 0 0 1rem; font-family: var(--display); font-weight: 600; }
@@ -225,5 +237,10 @@ const jsonLd = [
   .how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 1rem; }
   .how dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
   .how dd { margin: 0.3rem 0 0; }
-  @media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) {
+    .hero h1 { font-size: 2.15rem; }
+    .lede { font-size: 1.15rem; }
+    .sec-head h2, .sec-head p { margin-bottom: 0.5rem; }
+    .picker select { padding-block: 0.4rem; }
+  }
 </style>

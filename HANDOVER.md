@@ -280,3 +280,14 @@ Everything is plain files, so nothing is locked in.
 - **Thin lists** (`LOW_DEMAND` in taxonomy.ts) are noindex until there are 25 recipes, like the store recipe lists.
 - **Homepage:** the other stores' lists sit in `<template>` until picked (main text 3,750 → 1,390 words). Fonts preloaded: layout shift is now 0.
 - **IndexNow** now also runs after the monthly price job (bot pushes don't trigger workflows, so Bing never heard about price updates).
+
+## Update 28 Dec 2026: UX pass (evidence first)
+Rule: change the design only for a published study, an A/B test on a comparable site, or our own measured problem. Not taste.
+- **Store pages:** the ranking comes straight after the key facts (first row 2.6 → 1.0 phone screens down) and rows are compact (6.2 → 3.4 screens).
+  Analysis and links sit below the list.
+- **Homepage:** two recipe cards across on phones, first photo higher, four plain routes under the headline.
+- **Articles:** ranked lists use `<ProteinChart store={...} />` (bars) instead of lines of text.
+- **Recipes (phones):** category pills removed from the top (same links are under "More like this"), larger "Jump to recipe".
+- **Sizes:** small text 13.6 → 15 px, nothing in the design below 12 px, tap targets at least 24 px.
+- **Not added on purpose:** pop-ups, autoplay video, a search box (15 recipes), invented ratings.
+- A/B tests need far more traffic than we have (about 960 visitors per version to spot a 30% → 36% change), so compare before/after instead.

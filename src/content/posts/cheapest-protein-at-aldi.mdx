@@ -8,6 +8,7 @@ liveData: true
 dataStores: [aldi-tx, heb-tx, walmart-tx, kroger-tx]
 ---
 import RecipeList from '../../components/RecipeList.astro';
+import ProteinChart from '../../components/ProteinChart.astro';
 import CiteThis from '../../components/CiteThis.astro';
 import { getPlan, storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, allRecipes, storeStats, rankStores, compareTally, stateUrl } from '../../lib/data';
 
@@ -73,16 +74,9 @@ and worked out how many grams of protein each dollar buys. Prices were checked {
 
 ## All {rows.length} foods, ranked
 
-Higher is better: grams of protein for each $1 at the till. Prices from {storeInfo(A).location}.
+The bar is grams of protein for each $1 at the till: longer is better. "Lean" means at least half the calories are protein. Prices from {storeInfo(A).location}.
 
-<ol class="wm-rank">
-  {rows.map((r) => (
-    <li>
-      <strong>{r.name}</strong> · {f1(r.protein_per_dollar)} g per $1
-      <span class="muted"> · 30 g protein costs {usd(r.cost_per_30g)} · {leanness(r.protein_share).key === 'lean' ? 'lean' : leanness(r.protein_share).label.toLowerCase()}</span>
-    </li>
-  ))}
-</ol>
+<ProteinChart store={A} />
 
 The full table, with pack sizes, product links and filters, is on our
 <a href={rankUrl(A)}>Aldi Houston protein ranking</a>.

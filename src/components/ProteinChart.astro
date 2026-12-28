@@ -1,26 +1,31 @@
 ---
 // Protein per dollar chart: one ranked bar per food at the typical (median) store, as a real table so it reads
 // well for people, screen readers and search engines. Rows come from typicalFoods() in src/lib/data.ts.
-import { typicalFoods, leanness, storeInfo, rankUrl, usd } from '../lib/data';
+import { typicalFoods, storeRank, leanness, storeInfo, rankUrl, usd } from '../lib/data';
 
-interface Props { rows?: ReturnType<typeof typicalFoods> }
-const { rows = typicalFoods() } = Astro.props;
+// store: chart one store's own prices instead of the typical store.
+interface Props { store?: string }
+const { store } = Astro.props;
+type Row = { name: string; share: number | null; ppd: number; cost30: number; kcal30: number | null; best?: ReturnType<typeof typicalFoods>[number]['best']; note?: string };
+const rows: Row[] = store
+  ? storeRank(store).map((r) => ({ name: r.name, share: r.protein_share, ppd: r.protein_per_dollar, cost30: r.cost_per_30g!, kcal30: r.protein_share ? Math.round(120 / r.protein_share / 10) * 10 : null }))
+  : typicalFoods().map((r) => ({ ...r, note: `${r.name}: ${r.worst.protein_per_dollar.toFixed(1)} to ${r.best.protein_per_dollar.toFixed(1)} g per $1 across ${r.stores} stores` }));
 const max = Math.max(...rows.map((r) => r.ppd));
 ---
-<div class="chart">
+<div class:list={['chart', { one: store }]}>
   <table>
     <caption class="visually-hidden">Grams of protein per $1 for {rows.length} foods, best value first</caption>
     <thead>
-      <tr><th scope="col">Food</th><th scope="col">Protein per $1</th><th scope="col" class="num">Cost of 30 g</th><th scope="col" class="num">Calories for 30 g</th><th scope="col">Cheapest at</th></tr>
+      <tr><th scope="col">Food</th><th scope="col">Protein per $1</th><th scope="col" class="num">30 g costs</th><th scope="col" class="num">Calories for 30 g</th>{!store && <th scope="col">Cheapest at</th>}</tr>
     </thead>
     <tbody>
       {rows.map((r) => (
-        <tr title={`${r.name}: ${r.worst.protein_per_dollar.toFixed(1)} to ${r.best.protein_per_dollar.toFixed(1)} g per $1 across ${r.stores} stores`}>
-          <th scope="row">{r.name}{leanness(r.share).key === 'lean' && <span class="lean">lean</span>}</th>
+        <tr title={r.note}>
+          <th scope="row">{r.name}{leanness(r.share).key === 'lean' && <>{' '}<span class="lean">lean</span></>}</th>
           <td class="bar"><span class="track"><span class="fill" style={`width:${(r.ppd / max * 100).toFixed(1)}%`}></span></span><span class="val">{r.ppd.toFixed(1)} g</span></td>
           <td class="num">{usd(r.cost30)}</td>
           <td class="num">{r.kcal30 ? `~${r.kcal30}` : '–'}</td>
-          <td class="at"><a href={rankUrl(r.best.store)}>{storeInfo(r.best.store).store}, {storeInfo(r.best.store).city}</a> <span class="muted">({usd(r.best.cost_per_30g!)})</span></td>
+          {r.best && <td class="at"><a href={rankUrl(r.best.store)}>{storeInfo(r.best.store).store}, {storeInfo(r.best.store).city}</a> <span class="muted">({usd(r.best.cost_per_30g!)})</span></td>}
         </tr>
       ))}
     </tbody>
@@ -30,19 +35,25 @@ const max = Math.max(...rows.map((r) => r.ppd));
 <style>
   .chart { overflow-x: auto; max-width: var(--wide); margin: 1.25rem 0; }
   table { min-width: 52rem; }
+  .one table { min-width: 0; max-width: 46rem; }
   th, td { vertical-align: middle; }
   tbody th { text-align: left; font-family: var(--display); font-weight: 650; white-space: nowrap; }
-  .lean { margin-left: 0.4rem; font-size: 0.72rem; font-weight: 700; color: var(--basil); border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.4rem; }
+  .lean { margin-left: 0.2rem; font-size: 0.75rem; font-weight: 700; color: var(--basil); border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.4rem; }
   .bar { width: 30%; min-width: 11rem; white-space: nowrap; }
-  .track { display: inline-block; width: calc(100% - 4rem); height: 0.8rem; vertical-align: middle; }
+  .track { display: inline-block; width: calc(100% - 3.6rem); height: 0.8rem; vertical-align: middle; }
   .fill { display: block; height: 100%; background: var(--basil); border-radius: 0 4px 4px 0; min-width: 3px; }
-  .val { display: inline-block; width: 3.6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .val { display: inline-block; width: 3.5rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .at { font-size: var(--step--1); white-space: nowrap; }
   th[scope='col'] { white-space: nowrap; }
-  /* On phones: food, bar and cost first; the rest is one swipe away. */
+  /* On phones: food, bar and cost fit the screen; the rest is a swipe away and the food name stays put. */
   @media (max-width: 40rem) {
-    table { min-width: 44rem; }
-    tbody th { white-space: normal; min-width: 7.5rem; }
-    .bar { min-width: 10.5rem; }
+    table { min-width: 41rem; }
+    th, td { padding-inline: 0.4rem; }
+    tbody th { white-space: normal; width: 7.2rem; min-width: 7.2rem; position: sticky; left: 0; background: var(--paper); z-index: 1; padding-left: 0; line-height: 1.25; }
+    .lean { margin-left: 0; display: inline-block; }
+    .bar { width: 9rem; min-width: 9rem; }
+    .one table { min-width: 100%; }
+    .one :is(th, td):nth-child(4) { display: none; }
+    .one .bar { width: auto; min-width: 8rem; }
   }
 </style>
