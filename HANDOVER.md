@@ -277,17 +277,20 @@ Everything is plain files, so nothing is locked in.
 - **One page per search:** Walmart and Aldi store pages are now titled "… Protein Prices" so they don't compete with the
   "Cheapest Protein at …" guides. New rule and a new topic list in `docs/ARTICLE_QUEUE.md`.
 - **Dates:** pages show the real range prices were checked (`checkedSpan()`), not the oldest month or "updated monthly".
-- **Thin lists** (`LOW_DEMAND` in taxonomy.ts) are noindex until there are 25 recipes, like the store recipe lists.
 - **Homepage:** the other stores' lists sit in `<template>` until picked (main text 3,750 → 1,390 words). Fonts preloaded: layout shift is now 0.
 - **IndexNow** now also runs after the monthly price job (bot pushes don't trigger workflows, so Bing never heard about price updates).
 
-## Update 28 Dec 2026: UX pass (evidence first)
-Rule: change the design only for a published study, an A/B test on a comparable site, or our own measured problem. Not taste.
-- **Store pages:** the ranking comes straight after the key facts (first row 2.6 → 1.0 phone screens down) and rows are compact (6.2 → 3.4 screens).
-  Analysis and links sit below the list.
-- **Homepage:** two recipe cards across on phones, first photo higher, four plain routes under the headline.
-- **Articles:** ranked lists use `<ProteinChart store={...} />` (bars) instead of lines of text.
-- **Recipes (phones):** category pills removed from the top (same links are under "More like this"), larger "Jump to recipe".
-- **Sizes:** small text 13.6 → 15 px, nothing in the design below 12 px, tap targets at least 24 px.
-- **Not added on purpose:** pop-ups, autoplay video, a search box (15 recipes), invented ratings.
-- A/B tests need far more traffic than we have (about 960 visitors per version to spot a 30% → 36% change), so compare before/after instead.
+## Update 28 Dec 2026: clean redesign
+Owner's brief: "clean, easy on the eye, recipes first, a simple to-do shopping list and the cheapest store for it". Keep it that way:
+**before adding anything to a page, take something out.**
+- **Homepage:** headline, store picker, eight recipes. Below: cheapest protein, prices by state, guides. No explainer box above the food.
+- **Recipe page:** title, one line of facts, photo, **shopping list** (`ShoppingList.astro`, sums in `src/lib/shopping.ts`), method. Everything else is a
+  folded row. The list doubles as the ingredients: tick what you have, the total drops, and it names the store with the lowest checkout total
+  (whole packs; oil, salt and spices not counted). Ticks are saved on the device (`gpd-ticks`). Cost per serving in the header is the best store's ("From").
+- **Shopping list (/planner):** same idea for a week: tick-off list, cheapest store, Switch button. Follows the cheapest store until the reader picks one.
+- **Recipe cards:** one component, `RecipeTile.astro`: photo, name, price, protein. Nothing else.
+- **Look:** Bricolage headings, Figtree text (replaced Source Serif), one 14px corner, near-white background, yellow only on photo tags and small marks.
+- **Rankings** use `ProteinChart` in articles; store pages open straight on the list.
+- Removed: TagKey, value pills on cards, recipe-by-store links under recipes.
+- `LOW_DEMAND` (hide four short recipe lists from Google) is built but switched off: ask the owner first.
+- Not added on purpose: pop-ups, autoplay video, a search box (15 recipes), invented ratings.

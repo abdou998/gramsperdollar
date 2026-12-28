@@ -74,4 +74,8 @@ const articleLd = {
   /* Prose stays at reading width; recipe cards and tables inside can go wider. */
   .article-body > :global(:is(p, ul, ol, h2, h3, blockquote)) { max-width: var(--measure); }
   .article-body :global(h2) { scroll-margin-top: 1rem; }
+  /* Wide tables scroll inside themselves instead of pushing the page sideways. */
+  .article-body > :global(table) { display: block; overflow-x: auto; }
+  .article-body :global(:is(.table-wrap, .scroll)) { overflow-x: auto; }
+  .article-body :global(:is(li, p) > span) { overflow-wrap: anywhere; }
 </style>

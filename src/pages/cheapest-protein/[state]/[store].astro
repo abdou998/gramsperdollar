@@ -23,10 +23,7 @@ const month = checkedSpan(rows.map((r) => r.checked));
 const top = rows[0];
 const lean = rows.filter((r) => leanness(r.protein_share).key === 'lean');
 const firstOf = (g: string) => rows.find((r) => r.group === g);
-const meat = firstOf('Meat and fish');
-const dairy = firstOf('Dairy and eggs');
 const plant = firstOf('Plant');
-const priciest = rows.at(-1)!;
 const cutPlan = (getPlan('january-cut').stores as Record<string, { cost_per_day: number }>)[id];
 const max = top.protein_per_dollar;
 const groups = [...new Set(rows.map((r) => r.group))];
@@ -89,38 +86,12 @@ const article = {
 
   <header class="head">
     <h1>{hasGuide ? <>{store} protein prices in {info.city}</> : <>The cheapest protein at {store} in {info.city}</>}</h1>
-    <p class="lede">{rows.length} everyday foods, ranked by the grams of protein $1 buys.</p>
+    <p class="lede">Best buy: <strong>{plain(top.name)}</strong>.{lean[0] && <> Cheapest lean protein: <strong>{plain(lean[0].name)}</strong>.</>}</p>
     <p class="small muted">Real prices from {info.location}, checked {month}.</p>
   </header>
 
-  <section class="findings" aria-label="Key findings">
-    <div class="finding">
-      <p class="k">Cheapest protein overall</p>
-      <p class="v">{top.name}</p>
-      <p class="d">{top.protein_per_dollar} g of protein per $1. 30 g of protein costs {usd(top.cost_per_30g!)}.</p>
-    </div>
-    {lean[0] && (
-      <div class="finding">
-        <p class="k">Cheapest lean protein</p>
-        <p class="v">{lean[0].name}</p>
-        <p class="d">{lean[0].protein_per_dollar} g per $1, and {pct(lean[0].protein_share)} of its calories are protein.</p>
-      </div>
-    )}
-    {meat && (
-      <div class="finding">
-        <p class="k">Cheapest meat or fish</p>
-        <p class="v">{meat.name}</p>
-        <p class="d">{meat.protein_per_dollar} g per $1 ({usd(meat.cost_per_30g!)} for 30 g of protein).</p>
-      </div>
-    )}
-    <div class="finding">
-      <p class="k">Priciest on the list</p>
-      <p class="v">{priciest.name}</p>
-      <p class="d">{priciest.protein_per_dollar} g per $1: {usd(priciest.cost_per_30g!)} for the same 30 g.</p>
-    </div>
-  </section>
 
-  <h2 id="ranking" class="rank-h">All {rows.length} foods, ranked</h2>
+  <h2 id="ranking" class="rank-h">Grams of protein for $1</h2>
   <div class="filters" role="group" aria-label="Show">
     <button type="button" class="chip" aria-pressed="true" data-filter="all">All {rows.length}</button>
     <button type="button" class="chip" aria-pressed="false" data-filter="lean">Lean protein ({lean.length})</button>
@@ -142,7 +113,7 @@ const article = {
           </div>
           <span class="tag tag-sm" role="img" aria-label={`${r.protein_per_dollar} grams of protein per dollar`}>
             <span class="tag-number" aria-hidden="true">{r.protein_per_dollar.toFixed(1)}</span>
-            <span class="tag-unit" aria-hidden="true">g protein<br />per $1</span>
+            <span class="tag-unit" aria-hidden="true">g protein <br />per $1</span>
           </span>
           <dl class="facts">
             <div><dt>30 g costs</dt><dd>{usd(r.cost_per_30g!)}</dd></div>
@@ -242,22 +213,13 @@ const article = {
 </script>
 
 <style>
-  .compare { margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem; background: var(--surface); border-radius: var(--leaf-sm); }
+  .compare { margin: 3rem 0 1.5rem; }
   .compare h2 { margin-top: 0; font-size: var(--step-1); }
   .compare p { margin: 0.5rem 0; }
   .head { max-width: 46rem; }
   .head h1 { font-size: var(--step-4); margin-bottom: 0.8rem; }
   .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); margin-bottom: 0.4rem; }
   .rank-h { font-size: var(--step-2); margin: 1.5rem 0 0; }
-  .findings {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0;
-    margin: 2rem 0 1.5rem; border-top: 2px solid var(--rule); max-width: var(--wide);
-  }
-  .finding { padding: 0.9rem 1rem 1rem 0; border-bottom: 1px solid var(--rule); }
-  .finding p { margin: 0; }
-  .k { font-size: var(--step--1); color: var(--muted); }
-  .v { font-family: var(--display); font-weight: 800; font-size: var(--step-1); line-height: 1.2; margin: 0.15rem 0 0.25rem !important; }
-  .d { font-size: var(--step--1); }
   .why { margin-top: 1.5rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0.5rem; }
   .chip {
@@ -270,6 +232,11 @@ const article = {
     display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.25rem 1rem; align-items: start;
     padding: 0.75rem 0; border-top: 1px solid var(--rule); margin: 0;
   }
+  /* One number per row, no label: the heading says what it is. */
+  .rank .tag { background: none; padding: 0; color: var(--ink); }
+  .rank .tag-unit { display: none; }
+  .rank .tag-number { font-size: var(--step-1); }
+  .rank .tag-number::after { content: ' g'; font-weight: 500; font-size: 0.8em; }
   .rank li:last-child { border-bottom: 1px solid var(--rule); }
   .pos { font-family: var(--display); font-weight: 800; font-size: var(--step-1); color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.3; }
   .main { min-width: 0; }
@@ -286,9 +253,6 @@ const article = {
   .method li { margin-bottom: 0.6em; }
   @media (max-width: 34rem) {
     .head h1 { font-size: var(--step-3); }
-    .findings { grid-template-columns: 1fr 1fr; margin: 1rem 0 1.25rem; }
-    .finding { padding: 0.55rem 0.75rem 0.6rem 0; }
-    .v { font-size: 1.1rem; }
     .rank li { grid-template-columns: 1.4rem 1fr auto; gap: 0.2rem 0.6rem; }
     .pos { font-size: 1.05rem; }
     .name { font-size: 1.1rem; }

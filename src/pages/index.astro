@@ -3,16 +3,14 @@ import { publishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import Leaderboard from '../components/Leaderboard.astro';
 import RecipeList from '../components/RecipeList.astro';
-import { formatDate, leanness, usd, storeInfo, rankUrl, storeViews, bestFoods, states, storeRank, checkedSpan, stateUrl, statePages, compareTally } from '../lib/data';
+import { usd, storeInfo, rankUrl, storeViews, states, storeRank, checkedSpan, stateUrl, statePages, typicalFoods } from '../lib/data';
 import { unpricedRecipes } from '../lib/unpriced';
 
-const views = storeViews().map((v) => {
-  const foods = bestFoods(v.ids);
-  return { ...v, top: foods.slice(0, 4), lean: foods.find((r) => leanness(r.protein_share).key === 'lean'), n: foods.length };
-});
+const views = storeViews();
 const nStores = views[0].ids.length;
+// The best buys that are real protein foods (rice and oats are cheap too, but mostly carbs).
+const cheap = typicalFoods().filter((r) => (r.share ?? 0) >= 0.15).slice(0, 6);
 const groups = [...new Set(views.map((v) => v.group).filter(Boolean))] as string[];
-const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
 const checkedAt = (ids: string[]) => checkedSpan(ids.flatMap((id) => storeRank(id).map((r) => r.checked)));
 // One card per state we price. 2+ stores: links to the state's head-to-head page. 1 store: links to that store's ranking
 // (a separate state page would only repeat it), until a second store is added.
@@ -20,10 +18,7 @@ const hasPage = new Set(statePages().map((s) => s.slug));
 const stateCards = states().map((st) => ({ ...st, ids: st.ids.filter((id) => storeRank(id).length >= 10) })).filter((st) => st.ids.length)
   .map((st) => {
     const multi = hasPage.has(st.slug);
-    const t = multi ? compareTally(st.ids) : null;
-    const top = bestFoods(st.ids)[0];
-    const cities = [...new Set(st.ids.map((id) => storeInfo(id).city))].join(', ');
-    return { ...st, multi, t, top, cities, url: multi ? stateUrl(st.slug) : rankUrl(st.ids[0]) };
+    return { ...st, multi, url: multi ? stateUrl(st.slug) : rankUrl(st.ids[0]) };
   })
   .sort((a, b) => Number(b.multi) - Number(a.multi) || b.ids.length - a.ids.length || a.state.localeCompare(b.state));
 
@@ -44,131 +39,63 @@ const jsonLd = [
   description="High-protein meal prep priced at real US supermarkets. Every recipe shows protein per serving, cost per serving and grams of protein per dollar."
   jsonLd={jsonLd}
 >
-  <section class="hero">
-    <div class="hero-text">
-      <h1>High-protein meal prep, priced by the gram</h1>
-      <p class="lede">
-        Real supermarket prices, and how much protein each dollar buys.
-      </p>
-      <ul class="routes" aria-label="Start here">
-        <li><a href="/cheapest-protein-sources">Protein per dollar chart</a></li>
-        <li><a href="/cheapest-protein">By store</a></li>
-        <li><a href="/recipes/cost/under-2-dollars">Meals under $2</a></li>
-        <li><a href="/protein-per-dollar-calculator">Price calculator</a></li>
-      </ul>
-    </div>
-
-  </section>
-
-  <section aria-labelledby="best-value">
-    <div class="sec-head">
-      <h2 id="best-value">Best-value recipes</h2>
-      <p><a href="/recipes">All recipes</a></p>
-    </div>
-    <p class="key"><span class="swatch" aria-hidden="true">20</span> Yellow tag: grams of protein $1 buys you. Higher is better.</p>
-    <div class="picker">
-      <label for="shop">Where do you shop?</label>
+  <header class="top">
+    <h1>High-protein meal prep, best value first</h1>
+    <label class="picker">
+      <span class="visually-hidden">Store</span>
       <select id="shop">
-        <option value="all">All {nStores} stores we price</option>
+        <option value="all">All {nStores} stores</option>
         {groups.map((g) => (
           <optgroup label={g}>
             {views.filter((v) => v.group === g).map((v) => <option value={v.key}>{v.label}</option>)}
           </optgroup>
         ))}
       </select>
-    </div>
-    {/* Other stores' lists wait in <template>: same instant switch, but the page's own content stays one clear list. */}
-    {views.map((v, i) => i === 0
-      ? <div class="view" data-view={v.key}><Leaderboard ids={v.ids} /></div>
-      : <div class="view" data-view={v.key} hidden><template><Leaderboard ids={v.ids} /></template></div>)}
-    <p class="planner-cta panel">
-      <span>Pick recipes, set the days, and get one shopping list with the checkout total.</span>
-      <a class="btn" href="/planner">Plan your week</a>
-    </p>
+    </label>
+  </header>
+
+  {/* Other stores' lists wait in <template>: same instant switch, but the page's own content stays one clear list. */}
+  {views.map((v, i) => i === 0
+    ? <div class="view" data-view={v.key}><Leaderboard ids={v.ids} /></div>
+    : <div class="view" data-view={v.key} hidden><template><Leaderboard ids={v.ids} /></template></div>)}
+  <p class="after"><a class="btn" href="/recipes">See all recipes</a> <a href="/planner">Make a weekly shopping list</a></p>
+
+  <div class="pair">
+  <section aria-labelledby="cheapest">
+    <h2 id="cheapest">Cheapest protein to buy</h2>
+    <p class="sub">What 30 g of protein costs at a typical store.</p>
+    <ol class="rows">
+      {cheap.map((r) => (
+        <li><span>{r.name.replace(/\s*\((boneless|nonfat|extra firm)\)/, '')}</span><span class="v">{usd(r.cost30)}</span></li>
+      ))}
+    </ol>
+    <p class="note"><a href="/cheapest-protein-sources">See the full protein per dollar chart</a></p>
   </section>
 
-  <section class="shelf panel" aria-labelledby="cheapest">
-    <h2 id="cheapest"><a href="/cheapest-protein-sources">Cheapest protein sources</a> right now</h2>
-    {views.map((v, i) => (
-      <div class="view" data-view={v.key} hidden={i > 0}>
-        <ol class="mini">
-          {v.top.map((r) => (
-            <li>
-              <span class="tag tag-sm"><span class="tag-number">{r.protein_per_dollar.toFixed(1)}</span><span class="tag-unit">g protein<br />per $1</span></span>
-              <span><span class="mini-name">{r.name}</span><span class="small muted">30 g of protein for {usd(r.cost_per_30g!)}{v.ids.length > 1 && <> at {where(r.store)}</>}</span></span>
-            </li>
-          ))}
-        </ol>
-        {v.lean && <p class="small">Cheapest lean protein: <strong>{v.lean.name.toLowerCase()}</strong>, {v.lean.protein_per_dollar.toFixed(1)} g per $1{v.ids.length > 1 && <> at {where(v.lean.store)}</>}.</p>}
-        <p class="small">{v.ids.length === 1
-          ? <a href={rankUrl(v.ids[0])}>All {v.n} foods at {storeInfo(v.ids[0]).store}, ranked</a>
-          : <a href="/cheapest-protein-sources">The full protein per dollar chart</a>}
-          <span class="muted"> Shelf prices checked {checkedAt(v.ids)}.</span>
-        </p>
-      </div>
-    ))}
-    <p class="small shelf-more"><a href="/protein-price-index">Protein Price Index: what 300 g of protein costs at every store</a> · <a href="/protein-per-dollar-calculator">Check any product</a></p>
+  <section aria-labelledby="stores">
+    <h2 id="stores">Prices at your store</h2>
+    <p class="sub">Real shelf prices, checked {checkedAt(views[0].ids)}.</p>
+    <ul class="links">
+      {stateCards.map((st) => <li><a href={st.url}>{st.state}</a> <span>{st.ids.map((id) => storeInfo(id).store).join(', ')}</span></li>)}
+    </ul>
+    <p class="note"><a href="/cheapest-grocery-store-for-protein-by-state">Compare every state</a></p>
   </section>
+  </div>
 
   {posts.length > 0 && (
     <section aria-labelledby="guides">
-      <div class="sec-head">
-        <h2 id="guides">Guides and store comparisons</h2>
-        <p><a href="/guides">All guides</a></p>
-      </div>
-      <ul class="posts">
-        {posts.slice(0, 4).map((p) => (
-          <li>
-            <a class="post-title" href={`/${p.id}`}>{p.data.title}</a>
-            <p class="post-desc">{p.data.description}</p>
-            <p class="small muted"><time datetime={p.data.published.toISOString()}>{formatDate(p.data.published)}</time></p>
-          </li>
-        ))}
-      </ul>
+      <h2 id="guides">Guides</h2>
+      <ul class="links">{posts.slice(0, 5).map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a></li>)}</ul>
+      <p class="note"><a href="/guides">All guides</a></p>
     </section>
   )}
-
-  <section aria-labelledby="by-state">
-    <h2 id="by-state">Cheapest protein in your state</h2>
-    <ul class="states">
-      {stateCards.map((st) => (
-        <li class="panel">
-          <a class="state-name" href={st.url}>Cheapest protein in {st.state}</a>
-          {st.t ? (
-            <>
-              <p class="small">{st.ids.length} stores compared in {st.cities}: {st.ids.map((id) => storeInfo(id).store).join(', ')}</p>
-              <p class="small"><strong>{storeInfo(st.t.wins[0].id).store} wins</strong> on {st.t.wins[0].n} of {st.t.rows.length} foods</p>
-            </>
-          ) : (
-            <>
-              <p class="small">{storeInfo(st.ids[0]).store}, {st.cities}: {storeRank(st.ids[0]).length} foods ranked</p>
-              <p class="small">Best buy: <strong>{st.top.name.replace(/\s*\([^)]*\)/g, '').toLowerCase()}</strong>, {st.top.protein_per_dollar.toFixed(1)} g protein per $1</p>
-            </>
-          )}
-        </li>
-      ))}
-    </ul>
-    <p class="small"><a href="/cheapest-grocery-store-for-protein-by-state">Every state side by side: the cheapest grocery store for protein, state by state</a></p>
-    <p class="small muted">We only call a winner between stores in the same state. One store so far? That state gets a comparison as soon as we price a second one.</p>
-  </section>
 
   {fresh.length > 0 && (
     <section aria-labelledby="new-recipes">
-      <h2 id="new-recipes">New in the kitchen</h2>
-      <p class="muted">Just cooked and written up. Prices and protein are added once each ingredient is checked.</p>
+      <h2 id="new-recipes">Just added</h2>
       <RecipeList unpriced={fresh} />
     </section>
   )}
-
-  <section aria-labelledby="how" class="how">
-    <h2 id="how">How the numbers work</h2>
-    <dl>
-      <div><dt>Real store prices</dt><dd>Each store's own website, for one named store, at the regular price. Every page says when we checked.</dd></div>
-      <div><dt>Only what you use</dt><dd>A recipe's cost counts the grams it uses, not the whole pack. Shopping lists show the full checkout total too.</dd></div>
-      <div><dt>Cooked at home</dt><dd>The recipes are ones we make ourselves. Protein comes from USDA data and product labels.</dd></div>
-    </dl>
-    <p><a href="/about">More about us and how we check prices</a></p>
-  </section>
 </Base>
 
 <script>
@@ -198,49 +125,19 @@ const jsonLd = [
 </script>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0.5rem 0 1.5rem; max-width: 46rem; }
-  .shelf { margin-top: 2.5rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 0; }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); margin-top: 0.8rem; text-wrap: balance; }
-  .key { font-size: var(--step--1); margin: 0 0 0.8rem; }
-  .swatch { background: var(--tag); color: var(--tag-ink); font: 800 0.95rem var(--display); padding: 0.05rem 0.35rem; border-radius: 3px; }
-  .routes { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .routes li { margin: 0; }
-  .routes a { display: inline-block; font: 650 0.95rem var(--display); color: var(--ink); text-decoration: none; background: var(--basil-soft); border-radius: 999px; padding: 0.5rem 0.95rem; }
-  .routes a:hover { background: var(--basil); color: var(--paper); }
-  .picker { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
-  .picker label { font-family: var(--display); font-weight: 650; }
-  .picker select { max-width: 100%; }
-  .shelf h2 { font-size: var(--step-1); margin: 0 0 0.75rem; }
-  .mini { list-style: none; padding: 0; margin: 0 0 0.75rem; }
-  .mini li { display: grid; grid-template-columns: 7.4rem 1fr; column-gap: 0.9rem; align-items: center; padding: 0.55rem 0; margin: 0; }
-  .mini li + li { border-top: 1px solid var(--rule); }
-  .mini-name { display: block; font-family: var(--display); font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
-  section { margin-top: 3.5rem; }
-  .hero { margin: 0.5rem 0 0; }
-  .hero + section { margin-top: 2rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 2rem; margin: 0.5rem 0 1.75rem; }
+  .top h1 { margin: 0; font-size: var(--step-3); flex: 1 1 22rem; }
+  .picker select { width: 12.5rem; text-overflow: ellipsis; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 4rem; }
+  .sub { margin: -0.5rem 0 1rem; color: var(--muted); }
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 2rem 0 0; }
+  section { margin-top: 4rem; max-width: 40rem; }
   section h2 { font-size: var(--step-2); margin: 0 0 1rem; }
-  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
-  .sec-head p { margin: 0 0 1rem; font-family: var(--display); font-weight: 600; }
-  .planner-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
-  .planner-cta span { max-width: 30rem; }
-  .posts { list-style: none; padding: 0; max-width: var(--measure); }
-  .posts li { padding: 1rem 0; border-top: 1px solid var(--rule); margin: 0; }
-  .post-title { font-family: var(--display); font-weight: 700; font-size: var(--step-1); line-height: 1.25; color: var(--ink); }
-  .post-title:hover { color: var(--basil); }
-  .post-desc { margin: 0.4rem 0 0.2rem; }
-  .states { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
-  .states li { margin: 0; padding: 1.1rem 1.25rem; }
-  .states p { margin: 0.3rem 0 0; }
-  .states .state-name { display: block; line-height: 1.2; }
-  .state-name { font-family: var(--display); font-weight: 750; font-size: var(--step-1); color: var(--ink); }
-  .how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 1rem; }
-  .how dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
-  .how dd { margin: 0.3rem 0 0; }
-  @media (max-width: 34rem) {
-    .hero h1 { font-size: 2.15rem; }
-    .lede { font-size: 1.15rem; }
-    .sec-head h2, .sec-head p { margin-bottom: 0.5rem; }
-    .picker select { padding-block: 0.4rem; }
-  }
+  .rows, .links { list-style: none; padding: 0; margin: 0; }
+  .rows li, .links li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+  .rows li { display: flex; justify-content: space-between; gap: 1rem; }
+  .rows .v { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .links span { color: var(--muted); font-size: var(--step--1); margin-left: 0.4rem; }
+  .note { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: var(--step--1); color: var(--muted); }
+  @media (max-width: 34rem) { .top { margin: 0 0 1.25rem; } section { margin-top: 3rem; } }
 </style>

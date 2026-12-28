@@ -17,7 +17,7 @@ const groups = states();
 
   <section class="panel store" aria-labelledby="my-store">
     <h2 id="my-store">Your store</h2>
-    <p class="small muted">Every price and yellow number on the site follows this store.</p>
+    <p class="small muted">Your shopping lists open on this store.</p>
     <select id="store-pick" aria-labelledby="my-store">
       <option value="">Best value anywhere (default)</option>
       {groups.map((g) => (
@@ -30,7 +30,7 @@ const groups = states();
 
   <section aria-labelledby="my-saved" class="block">
     <h2 id="my-saved">Saved <span class="count" id="saved-n"></span></h2>
-    <p class="empty" id="saved-empty">Nothing saved yet. Tap <strong>Save</strong> (the bookmark) on any recipe and it lands here, ready for next time.
+    <p class="empty" id="saved-empty">Nothing saved yet. Tap <strong>Save</strong> (the bookmark) on any recipe and it lands here.
       <a href="/recipes">Browse recipes</a>.</p>
     <div data-list="saved"><RecipeList recipes={recipes} headingLevel={3} /></div>
   </section>
@@ -75,7 +75,7 @@ const groups = states();
 
   // Show only the given slugs in a list, in that order.
   function show(list: string, slugs: string[]) {
-    const ul = document.querySelector(`[data-list="${list}"] .recipe-list`)!;
+    const ul = document.querySelector(`[data-list="${list}"] .tiles`)!;
     const items = [...ul.querySelectorAll<HTMLElement>(':scope > li[data-slug]')];
     items.forEach((li) => { li.hidden = !slugs.includes(li.dataset.slug!); });
     slugs.forEach((s) => { const li = items.find((x) => x.dataset.slug === s); if (li) ul.appendChild(li); });
@@ -105,7 +105,7 @@ const groups = states();
     // Suggestions: same meal types as what they saved/cooked, not already saved; otherwise best value first.
     const liked = new Set([...savedSlugs, ...ckSlugs].map((s) => names[s].m));
     const pool = Object.keys(names).filter((s) => !sv[s]);
-    const next = [...pool.filter((s) => liked.has(names[s].m)), ...pool.filter((s) => !liked.has(names[s].m))].slice(0, 3);
+    const next = [...pool.filter((s) => liked.has(names[s].m)), ...pool.filter((s) => !liked.has(names[s].m))].slice(0, 4);
     show('next', next);
     $('next-why').textContent = liked.size ? 'More like the recipes you saved, best value first.' : 'Our best value recipes. Save a few and this will lean towards what you like.';
 
@@ -142,5 +142,5 @@ const groups = states();
   .plain { list-style: none; padding: 0; max-width: 40rem; }
   .plain li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
   .notes p { margin: 0.25rem 0 0; white-space: normal; }
-  :global(.recipe-list li[hidden]) { display: none; }
+  :global(.tiles li[hidden]) { display: none; }
 </style>

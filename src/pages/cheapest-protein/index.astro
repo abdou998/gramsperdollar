@@ -26,18 +26,14 @@ const league = storeIndex();
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }]} />
   <header class="head">
     <h1>The cheapest protein, store by store</h1>
-    <p class="lede">
-      Pick your state to see the stores we price there. Every number is grams of protein per $1 at a real store's
-      shelf price, checked {checked}.
-    </p>
-    <p>Just want the foods? See the <a href="/cheapest-protein-sources">cheapest protein sources, ranked by protein per dollar</a> across all {storeCount} stores.</p>
+    <p class="lede">How much protein $1 buys at {storeCount} real stores, checked {checked}.</p>
+    <p><a href="/cheapest-protein-sources">See the cheapest foods instead</a></p>
   </header>
 
   {league.length > 2 && (
     <section class="league" aria-labelledby="league">
-      <h2 id="league">All {league.length} stores, ranked</h2>
-      <p class="small muted">Protein per dollar on the everyday foods nearly every store sells, compared with the typical store we price.
-        Each store is in a different city, so local prices play a part: within a state is the fairest comparison.</p>
+      <h2 id="league">Stores, ranked</h2>
+      <p class="muted">More or less protein per dollar than a typical store. Stores are in different cities, so compare within a state where you can.</p>
       <ol>
         {league.map((x) => {
           const d = Math.round((x.idx - 1) * 100);
@@ -54,7 +50,6 @@ const league = storeIndex();
     <select id="state" data-default={fallback}>
       {list.map((st) => <option value={st.slug}>{st.state}</option>)}
     </select>
-    <p class="small muted">More states and stores are being added. Prices in different states come from different cities, so the fairest comparison is between stores in the same state.</p>
   </div>
 
   {list.map((st) => {
@@ -113,26 +108,26 @@ const league = storeIndex();
 </script>
 
 <style>
-  .league { margin: 1.5rem 0 2rem; padding: 1.25rem 1.4rem; background: var(--surface); border-radius: var(--leaf-sm); max-width: 40rem; }
-  .league h2 { margin-top: 0; font-size: var(--step-1); }
-  .league ol { margin: 0.75rem 0 0; padding-left: 1.6rem; }
-  .league li { padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+  .league { margin: 1.5rem 0 2rem; max-width: 40rem; }
+  .league h2 { margin-top: 0; }
+  .league ol { margin: 0.75rem 0 1rem; padding: 0; list-style: none; }
+  .league li { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
   .league li .d { float: right; font-variant-numeric: tabular-nums; font-weight: 600; }
   .league .up { color: var(--basil); } .league .down { color: #a3412b; }
   .head { max-width: 46rem; }
-  .head h1 { }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
-  .picker { margin: 1.5rem 0 1rem; max-width: var(--measure); }
+  .lede { color: var(--muted); max-width: var(--measure); }
+  .head h1 { font-size: var(--step-3); margin-bottom: 0.5rem; }
+  .picker { margin: 3.5rem 0 1rem; max-width: var(--measure); }
   .picker label { display: block; font-family: var(--display); font-weight: 700; margin-bottom: 0.3rem; }
   .picker select { max-width: 100%; }
-  .state { border-top: 2px solid var(--rule); margin-top: 1.5rem; }
+  .state { margin-top: 1.5rem; }
   .state h2 { margin-top: 1rem; }
   .stores { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2rem; max-width: var(--wide); }
   .stores > li { border-top: 1px solid var(--rule); padding: 0.75rem 0; margin: 0; }
   .stores h3 { margin: 0; }
   .top { list-style: none; padding: 0; margin: 0.6rem 0; }
   .top li { margin: 0.25rem 0; }
-  .top .v { font-family: var(--display); font-weight: 800; background: var(--tag); color: var(--tag-ink); padding: 0 0.3rem; border-radius: 3px; font-variant-numeric: tabular-nums; }
+  .top .v { font-family: var(--display); font-weight: 800; background: var(--tag); color: var(--tag-ink); padding: 0 0.3rem; border-radius: 6px; font-variant-numeric: tabular-nums; }
   .top .u { font-size: var(--step--1); color: var(--muted); margin-right: 0.3rem; }
   .cmp { margin-top: 1.5rem; max-width: 40rem; }
 </style>

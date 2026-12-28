@@ -1,0 +1,138 @@
+---
+// The recipe's one list: tick what you have, see what's left to pay, and which store is cheapest for it.
+// It doubles as the ingredients list while cooking. Ticks are kept on this device.
+import { shoppingList } from '../lib/shopping';
+import { storeShort, storeStats, monthLabel, usd, type Recipe } from '../lib/data';
+
+interface Props { r: Recipe; level?: number }
+const { r, level = 2 } = Astro.props;
+const Hx = `h${level}`;
+const { lines, stores } = shoppingList(r);
+const best = stores[0];
+const checked = best && monthLabel(storeStats(r, best.id)?.prices_checked);
+const data = {
+  slug: r.slug,
+  stores: stores.map((s) => ({ id: s.id, l: storeShort(s.id), i: s.items, m: monthLabel(storeStats(r, s.id)?.prices_checked) })),
+};
+const hasPantry = lines.some((l) => l.pantry);
+---
+<section class="list" aria-labelledby={`${r.slug}-list`} data-list>
+  <Hx id={`${r.slug}-list`}>Shopping list</Hx>
+
+  {best && (
+    <>
+      <div class="store">
+        <label>
+          <span class="store-label" data-l-label>Cheapest at</span>
+          <select data-l-store>
+            {stores.map((s) => <option value={s.id}>{storeShort(s.id)}</option>)}
+          </select>
+        </label>
+        <strong class="sum" data-l-total aria-live="polite">{usd(best.total)}</strong>
+      </div>
+      <p class="hint" data-l-hint>{stores.length > 1 ? `Next cheapest: ${storeShort(stores[1].id)}, ${usd(stores[1].total)}` : ''}</p>
+    </>
+  )}
+
+  <ul>
+    {lines.map((l) => {
+      const p = best?.items[l.item];
+      return (
+        <li>
+          <label>
+            <input type="checkbox" data-l-item={l.item} />
+            <span class="what"><span class="amt">{l.amount}</span>{!l.amount.toLowerCase().includes(l.label.toLowerCase()) && <> {l.label}</>}{l.optional && !/optional/i.test(l.label) && ' (optional)'}</span>
+            {l.pantry || l.optional ? <span class="price"></span>
+              : <span class="price" data-l-price={l.repeat ? undefined : l.item}>{l.repeat ? 'same pack' : p ? usd(p[0]) : ''}</span>}
+          </label>
+        </li>
+      );
+    })}
+  </ul>
+
+  {best && <p class="note">Tick what you already have and the total drops. Prices are for whole packs, checked <span data-l-month>{checked}</span>.{hasPantry && ' Oil, salt and spices aren’t counted.'}</p>}
+  <script type="application/json" data-l-data set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  type S = { id: string; l: string; m: string; i: Record<string, [number, number]> };
+  const usd = (n: number) => `$${n.toFixed(2)}`;
+  document.querySelectorAll<HTMLElement>('[data-list]').forEach((sec) => {
+    const { slug, stores } = JSON.parse(sec.querySelector('[data-l-data]')!.textContent!) as { slug: string; stores: S[] };
+    const boxes = [...sec.querySelectorAll<HTMLInputElement>('[data-l-item]')];
+    const KEY = 'gpd-ticks';
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+    const ticks: number[] = read()[slug] ?? [];
+    boxes.forEach((b, n) => (b.checked = ticks.includes(n)));
+
+    const sel = sec.querySelector<HTMLSelectElement>('[data-l-store]');
+    if (sel) {
+      try { const mine = localStorage.getItem('gpd-store'); if (mine && stores.some((s) => s.id === mine)) sel.value = mine; } catch {}
+    }
+    const hint = sec.querySelector<HTMLElement>('[data-l-hint]');
+
+    function draw() {
+      boxes.forEach((b) => b.closest('li')!.classList.toggle('got', b.checked));
+      if (!sel) return;
+      // An item is still needed while any line that uses it is unticked.
+      const need = new Set(boxes.filter((b) => !b.checked).map((b) => b.dataset.lItem!));
+      const totals = stores.map((s) => ({ s, t: Object.entries(s.i).reduce((a, [k, v]) => a + (need.has(k) ? v[0] : 0), 0) })).sort((a, b) => a.t - b.t);
+      const now = totals.find((x) => x.s.id === sel.value) ?? totals[0];
+      sec.querySelector('[data-l-total]')!.textContent = usd(now.t);
+      sec.querySelector('[data-l-month]')!.textContent = now.s.m;
+      sec.querySelectorAll<HTMLElement>('[data-l-price]').forEach((e) => { const p = now.s.i[e.dataset.lPrice!]; e.textContent = p ? usd(p[0]) : ''; });
+      const isBest = now.t - totals[0].t < 0.005;
+      sec.querySelector('[data-l-label]')!.textContent = isBest ? 'Cheapest at' : 'Price at';
+      if (!hint) return;
+      hint.textContent = '';
+      if (now.t === 0) hint.textContent = 'You have everything.';
+      else if (!isBest) {
+        hint.append(`Cheapest: ${totals[0].s.l}, ${usd(totals[0].t)} `);
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = 'Switch';
+        b.addEventListener('click', () => { sel!.value = totals[0].s.id; pick(); sel!.focus(); });
+        hint.append(b);
+      } else {
+        const next = totals.find((x) => x.s.id !== now.s.id);
+        if (next) hint.textContent = `Next cheapest: ${next.s.l}, ${usd(next.t)}`;
+      }
+    }
+    function pick() {
+      try { localStorage.setItem('gpd-store', sel!.value); } catch {}
+      window.dispatchEvent(new CustomEvent('gpd-store', { detail: sel!.value }));
+      draw();
+    }
+    sel?.addEventListener('change', pick);
+    window.addEventListener('gpd-store', (e) => { const id = (e as CustomEvent).detail; if (sel && id !== sel.value && stores.some((s) => s.id === id)) { sel.value = id; draw(); } });
+    boxes.forEach((b) => b.addEventListener('change', () => {
+      const all = read();
+      const on = boxes.flatMap((x, n) => (x.checked ? [n] : []));
+      if (on.length) all[slug] = on; else delete all[slug];
+      try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
+      draw();
+    }));
+    draw();
+  });
+</script>
+
+<style>
+  .list { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem; }
+  .list :is(h2, h3) { margin: 0 0 1rem; font-size: var(--step-1); }
+  .store { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .store label { display: grid; gap: 0.3rem; min-width: 0; flex: 1 1 0; }
+  .store-label { font-size: var(--step--1); color: var(--muted); }
+  .store select { width: 100%; min-width: 0; max-width: 16rem; text-overflow: ellipsis; }
+  .sum { font-family: var(--display); font-weight: 750; font-size: var(--step-2); line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .hint { margin: 0.6rem 0 0; font-size: var(--step--1); color: var(--muted); min-height: 1.5em; }
+  .hint :global(button) { font: inherit; font-weight: 600; color: var(--basil); background: none; border: 0; padding: 0.15rem 0.25rem; text-decoration: underline; cursor: pointer; }
+  ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+  li { margin: 0; border-top: 1px solid var(--rule); }
+  li label { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem; align-items: baseline; padding: 0.7rem 0; cursor: pointer; line-height: 1.4; }
+  input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--basil); transform: translateY(0.18rem); }
+  .amt { font-weight: 650; }
+  .price { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  li.got .what { color: var(--muted); text-decoration: line-through; }
+  li.got .price { opacity: 0.45; }
+  .note { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: var(--step--1); color: var(--muted); }
+  @media (max-width: 34rem) { .list { padding: 1.1rem; } }
+</style>

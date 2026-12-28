@@ -2,10 +2,10 @@
 // Every page uses this layout. It handles the SEO basics once:
 // title, meta description, canonical URL, social tags, sitemap link, and extra JSON-LD.
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/figtree/index.css';
 import '../styles/global.css';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
-import bodyFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import bodyFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;        // shown in Google results — keep under ~60 characters
@@ -29,8 +29,8 @@ const fullTitle = asIs || title === siteName || title.length + siteName.length +
 const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
 const nav = [
   { href: '/recipes', label: 'Recipes', short: 'Recipes', on: cleanPath.startsWith('/recipes') },
-  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Cheapest', on: /^\/(cheapest-protein|protein-price-index|protein-per-dollar-calculator)/.test(cleanPath) },
-  { href: '/planner', label: 'Meal planner', short: 'Planner', on: cleanPath === '/planner' },
+  { href: '/planner', label: 'Shopping list', short: 'List', on: cleanPath === '/planner' },
+  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Prices', on: /^\/(cheapest-protein|protein-price-index|protein-per-dollar-calculator)/.test(cleanPath) },
   { href: '/guides', label: 'Guides', short: 'Guides', on: cleanPath === '/guides' || (type === 'article' && !/^\/(recipes|cheapest-protein|protein-price-index)/.test(cleanPath)) },
 ];
 const path = cleanPath;
@@ -68,7 +68,7 @@ const path = cleanPath;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap bar">
-        <a class="logo" href="/" aria-label="Grams per Dollar, home">
+        <a class="logo" href="/" aria-label="g/$ Grams per Dollar, home">
           <span class="logo-mark" aria-hidden="true">g/$</span>
           <span class="logo-word">Grams per Dollar</span>
         </a>
@@ -104,7 +104,7 @@ const path = cleanPath;
             <li><a href="/cheapest-protein-sources">Protein per dollar chart</a></li>
             <li><a href="/protein-price-index">Protein Price Index</a></li>
             <li><a href="/protein-per-dollar-calculator">Protein per dollar calculator</a></li>
-            <li><a href="/planner">Weekly meal planner</a></li>
+            <li><a href="/planner">Weekly shopping list and meal planner</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/about">About us and how we check prices</a></li>
             <li><a href="https://www.google.com/preferences/source?q=gramsperdollar.com" rel="noopener">See more of us on Google (add as a preferred source)</a></li>
@@ -155,7 +155,7 @@ const path = cleanPath;
   .logo { order: 1; }
   nav[aria-label='Main'] { order: 2; }
   .mylink { order: 3; display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--display); font-weight: 650; font-size: var(--step--1);
-    color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.8rem; }
+    color: var(--ink); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.85rem; }
   .mylink svg { fill: none; stroke: currentColor; stroke-width: 2; }
   .mylink:hover, .mylink[aria-current='page'] { background: var(--ink); color: var(--paper); }
   .mycount { margin-left: 0.15rem; min-width: 1.25rem; padding: 0 0.3rem; border-radius: 999px; background: var(--tag); color: var(--ink); font-size: 0.75rem; text-align: center; line-height: 1.25rem; }
@@ -164,13 +164,13 @@ const path = cleanPath;
   .logo-mark {
     background: var(--tag); color: var(--tag-ink); border-radius: var(--leaf-sm);
     font-family: var(--display); font-weight: 800; font-size: 0.95rem;
-    padding: 0.25rem 0.5rem; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12);
+    padding: 0.25rem 0.5rem;
   }
   .logo-word { font-family: var(--display); font-weight: 750; font-size: 1.15rem; letter-spacing: -0.02em; }
   nav[aria-label='Main'] { display: flex; gap: 0.25rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; overflow-x: auto; scrollbar-width: none; }
   nav[aria-label='Main'] a { color: var(--ink); text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 999px; white-space: nowrap; }
   nav[aria-label='Main'] a:hover { background: var(--surface); }
-  nav[aria-label='Main'] a[aria-current='page'] { background: var(--basil); color: var(--paper); }
+  nav[aria-label='Main'] a[aria-current='page'] { background: var(--surface); }
   main { padding-block: 1.5rem 4rem; }
   nav[aria-label='Main'] a { position: relative; }
   .weekbar { position: fixed; left: 50%; bottom: 0.9rem; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 0.25rem;
@@ -182,7 +182,7 @@ const path = cleanPath;
   .weekbar .go { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
   .weekbar button { background: none; border: 0; color: inherit; font-size: 1.3rem; line-height: 1; padding: 0.3rem 0.6rem; cursor: pointer; border-radius: 999px; }
   .weekbar button:hover { background: rgb(255 255 255 / 0.15); }
-  footer.site { background: var(--surface); color: var(--muted); font-size: var(--step--1); border-radius: 2.5rem 2.5rem 0 0; margin-top: 2rem; }
+  footer.site { background: var(--surface); color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--rule); margin-top: 3rem; }
   .foot { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem 3rem; padding-block: 2.25rem 2.75rem; }
   .foot-name { font-family: var(--display); font-weight: 750; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.4rem; }
   .foot p { max-width: var(--measure); }

@@ -50,6 +50,7 @@ const pick = ids.includes(store) ? store : ids[0];
       const mine = localStorage.getItem('gpd-store');
       if (mine && [...sel.options].some((o) => o.value === mine)) { sel.value = mine; show(); }
     } catch {}
+    window.addEventListener('gpd-store', (e) => { const id = (e as CustomEvent).detail; if (id !== sel.value && [...sel.options].some((o) => o.value === id)) { sel.value = id; show(); } });
     sel.addEventListener('change', () => {
       show();
       try { localStorage.setItem('gpd-store', sel.value); } catch {}
@@ -59,7 +60,7 @@ const pick = ids.includes(store) ? store : ids[0];
 </script>
 
 <style>
-  .money { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); max-width: 40rem; }
+  .money { margin-top: 0; max-width: 40rem; }
   .money :is(h2, h3) { margin-top: 0; font-size: var(--step-1); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
   .pick { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }

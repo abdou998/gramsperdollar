@@ -35,29 +35,16 @@ const data = {
   title="High-Protein Meal Planner With a Real Shopping List"
   description="Pick high-protein meals for the week and get daily protein, calories and cost, plus one shopping list with the checkout total at Walmart, Aldi or H-E-B."
 >
-  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Meal planner', url: '/planner' }]} />
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Shopping list', url: '/planner' }]} />
   <header class="head">
-    <h1>Plan your week</h1>
-    <p class="lede">
-      Choose how many servings of each meal you want. You'll get protein, calories and cost per day, and one
-      shopping list with what it really costs at the checkout of the store you pick.
-    </p>
+    <h1>Your weekly shopping list</h1>
+    <p class="lede">Pick your meals. Get one list, and the cheapest store for it.</p>
   </header>
 
   <div class="layout">
     <section class="pick" aria-labelledby="pick-h">
-      <div class="days store-pick">
-        <label for="store">Where you shop</label>
-        <select id="store">
-          {stateList.map((st) => (
-            <optgroup label={st.state}>
-              {st.ids.map((id) => <option value={id}>{storeInfo(id).store} ({storeInfo(id).city}, {st.market})</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </div>
       <div class="days">
-        <label for="days">Days you're planning for</label>
+        <label for="days">Days</label>
         <div class="stepper">
           <button type="button" data-days="-1" aria-label="Fewer days">−</button>
           <output id="days" aria-live="polite">5</output>
@@ -96,23 +83,34 @@ const data = {
     </section>
 
     <aside class="summary" aria-labelledby="sum-h">
-      <h2 id="sum-h">Your week</h2>
+      <h2 id="sum-h">Shopping list</h2>
       <div id="empty">
         <p>Add a few meals with the + buttons to see your week and shopping list.</p>
         {data.preset && <button type="button" class="btn" id="preset">Start from our {data.preset.days}-day plan</button>}
       </div>
       <div id="result" hidden>
+        <div class="store-pick">
+          <label><span class="muted small" id="store-label">Cheapest at</span>
+            <select id="store">
+              {stateList.map((st) => (
+                <optgroup label={st.state}>
+                  {st.ids.map((id) => <option value={id}>{storeInfo(id).store}, {storeInfo(id).city}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <strong class="sum" id="s-checkout" aria-live="polite"></strong>
+        </div>
+        <p class="small muted hint" id="hint"></p>
+        <div id="list"></div>
+        <p class="small" id="pantry"></p>
+        <p class="small" id="unpriced" hidden></p>
         <dl class="stats">
           <div><dt>Protein a day</dt><dd id="s-protein"></dd></div>
           <div><dt>Calories a day</dt><dd id="s-kcal"></dd></div>
           <div><dt>Cost a day</dt><dd id="s-cost"></dd></div>
         </dl>
-        <p class="small" id="s-note"></p>
-        <h3>Shopping list</h3>
-        <p class="checkout">At the till: <strong id="s-checkout"></strong></p>
-        <div id="list"></div>
-        <p class="small" id="pantry"></p>
-        <p class="small" id="unpriced" hidden></p>
+        <p class="small muted" id="s-note"></p>
         <div class="actions">
           <button type="button" class="btn" id="copy">Copy list</button>
           <button type="button" class="btn ghost" id="share">Copy link to this plan</button>
@@ -153,8 +151,11 @@ const data = {
   const clean = (n: string) => n.replace(/\s*\((?!dry\)|frozen\))[^)]*\)/gi, '').replace(/\s+(each|sold by weight)\b/gi, '').replace(/\s+/g, ' ').trim();
 
   let state: { days: number; picks: Record<string, number> } = { days: 5, picks: {} };
-  let store = D.store;
+  let store = '';
   try { const s = localStorage.getItem('gpd-store'); if (s && D.stores[s]) store = s; } catch {}
+  // What you already have (by item). Kept on this device.
+  let have = new Set<string>();
+  try { have = new Set(JSON.parse(localStorage.getItem('gpd-have') || '[]')); } catch {}
   const storeSel = document.getElementById('store') as HTMLSelectElement;
 
   function load() {
@@ -179,7 +180,8 @@ const data = {
     history.replaceState(null, '', r ? `#d=${state.days}&r=${r}` : location.pathname);
   }
 
-  function compute() {
+  function compute(at = store) {
+    const store = at;
     const all = Object.entries(state.picks).filter(([, n]) => n > 0);
     const picked = all.filter(([slug]) => bySlug[slug].costs[store] != null);
     const skipped = all.filter(([slug]) => bySlug[slug].costs[store] == null).map(([slug]) => bySlug[slug].name);
@@ -199,7 +201,7 @@ const data = {
       used += grams / p.pack_g * p.price;
       if (b.pantry) { pantry.push(item.replace(/ ground| salted/, '')); continue; }
       const packs = Math.max(1, Math.ceil(grams / p.pack_g - D.book.pack_slack));
-      checkout += packs * p.price;
+      if (!have.has(item)) checkout += packs * p.price;
       buy.push({ item, aisle: b.aisle, product: clean(p.product), packs, price: packs * p.price, url: p.url, grams });
     }
     const order = Object.fromEntries(D.book.aisle_order.map((a, i) => [a, i]));
@@ -207,7 +209,18 @@ const data = {
     return { picked, skipped, protein, kcal, used, checkout, buy, pantry, unpriced };
   }
 
+  // Every store that sells the whole list, cheapest first.
+  function ranking() {
+    return Object.keys(D.stores).map((id) => ({ id, r: compute(id) })).filter((x) => x.r.picked.length && !x.r.skipped.length && !x.r.unpriced.length)
+      .sort((a, b) => a.r.checkout - b.r.checkout);
+  }
+  const at = (id: string) => `${D.stores[id].store}, ${D.stores[id].city}`;
+  function setStore(id: string) { store = id; try { localStorage.setItem('gpd-store', id); } catch {} render(); }
+  let auto = !store; // no store chosen yet: follow the cheapest one
+
   function render() {
+    const rank = ranking();
+    if (auto || !store) store = rank[0]?.id ?? D.store;
     storeSel.value = store;
     const info = D.stores[store];
     $('#basis').textContent = info.basis;
@@ -234,11 +247,21 @@ const data = {
     const servings = r.picked.reduce((a, [, n]) => a + n, 0);
     $('#s-note').textContent = `${servings} serving${servings > 1 ? 's' : ''} over ${d} day${d > 1 ? 's' : ''}. You'll eat ${usd(r.used)} of what you buy; the rest carries over.`;
     $('#s-checkout').textContent = usd(r.checkout);
+    const best = rank[0], isBest = !!best && (best.id === store || r.checkout - best.r.checkout < 0.005) && !r.skipped.length;
+    $('#store-label').textContent = isBest ? 'Cheapest at' : 'Price at';
+    const hint = $('#hint'); hint.textContent = '';
+    if (best && !isBest) {
+      hint.append(`Cheapest: ${at(best.id)}, ${usd(best.r.checkout)} `);
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Switch';
+      b.addEventListener('click', () => { auto = false; setStore(best.id); });
+      hint.append(b);
+    } else if (rank[1]) hint.textContent = `Next cheapest: ${at(rank[1].id)}, ${usd(rank[1].r.checkout)}`;
     mbar.textContent = `${servings} serving${servings > 1 ? 's' : ''} · ${Math.round(r.protein / d)} g protein a day · ${usd(r.checkout)} at the till ↓`;
     let html = '', aisle = '';
     for (const b of r.buy) {
       if (b.aisle !== aisle) { if (aisle) html += '</ul>'; html += `<p class="aisle">${b.aisle}</p><ul class="items">`; aisle = b.aisle; }
-      html += `<li><span>${b.packs > 1 ? `<strong>${b.packs} ×</strong> ` : ''}<a href="${b.url}" rel="nofollow noopener" target="_blank">${b.product}</a></span><span class="num">${usd(b.price)}</span></li>`;
+      const on = have.has(b.item);
+      html += `<li class="${on ? 'got' : ''}"><label><input type="checkbox" data-have="${b.item}"${on ? ' checked' : ''}><span class="what">${b.packs > 1 ? `<strong>${b.packs} ×</strong> ` : ''}${b.product}</span></label><a class="num" href="${b.url}" rel="nofollow noopener" target="_blank" aria-label="${b.product} at the store, ${usd(b.price)}">${usd(b.price)}</a></li>`;
     }
     $('#list').innerHTML = html + (aisle ? '</ul>' : '');
     $('#pantry').innerHTML = r.pantry.length ? `<strong>Already in most kitchens:</strong> ${[...new Set(r.pantry)].join(', ')}.` : '';
@@ -252,7 +275,7 @@ const data = {
     const lines = [`My week (${state.days} days) from gramsperdollar.com`, ''];
     for (const [slug, n] of r.picked) lines.push(`${n} × ${bySlug[slug].name}`);
     lines.push('', `Shopping list (${D.stores[store].store}, about ${usd(r.checkout)} at the till):`);
-    for (const b of r.buy) lines.push(`- ${b.packs > 1 ? `${b.packs} × ` : ''}${b.product}`);
+    for (const b of r.buy) if (!have.has(b.item)) lines.push(`- ${b.packs > 1 ? `${b.packs} × ` : ''}${b.product}`);
     if (r.pantry.length) lines.push('', `Check you have: ${[...new Set(r.pantry)].join(', ')}`);
     return lines.join('\n');
   }
@@ -274,25 +297,33 @@ const data = {
     state.days = Math.min(14, Math.max(1, state.days + Number(b.dataset.days))); save(); render();
   }));
   document.getElementById('preset')?.addEventListener('click', () => { state = { days: D.preset!.days, picks: { ...D.preset!.picks } }; save(); render(); });
-  $('#clear').addEventListener('click', () => { state = { days: state.days, picks: {} }; save(); render(); $('#status').textContent = ''; });
+  $('#clear').addEventListener('click', () => { state = { days: state.days, picks: {} }; have.clear(); try { localStorage.removeItem('gpd-have'); } catch {} save(); render(); $('#status').textContent = ''; });
   $('#copy').addEventListener('click', () => copy(listText(), 'Shopping list copied.'));
   $('#share').addEventListener('click', () => copy(location.href, 'Link copied. Anyone with it sees this plan.'));
 
-  storeSel.addEventListener('change', () => { store = storeSel.value; try { localStorage.setItem('gpd-store', store); } catch {} render(); });
+  storeSel.addEventListener('change', () => { auto = false; setStore(storeSel.value); });
+  $('#list').addEventListener('change', (e) => {
+    const box = e.target as HTMLInputElement; const item = box.dataset.have;
+    if (!item) return;
+    if (box.checked) have.add(item); else have.delete(item);
+    try { localStorage.setItem('gpd-have', JSON.stringify([...have])); } catch {}
+    render();
+    document.querySelector<HTMLInputElement>(`[data-have="${item}"]`)?.focus();
+  });
   load(); save(); render();
 </script>
 
 <style>
   .pick { min-width: 0; }
-  .store-pick select { max-width: 100%; }
   .head { max-width: 46rem; }
   .head h1 { }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
+  .head h1 { font-size: var(--step-3); margin-bottom: 0.5rem; }
+  .lede { color: var(--muted); max-width: var(--measure); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
   .group h3 { margin: 1.75rem 0 0.5rem; }
   .days { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-block: 1px solid var(--rule); font-family: var(--display); font-weight: 650; }
   .cards { list-style: none; padding: 0; margin: 0; }
-  .card { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--rule); margin: 0; }
+  .card { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--rule); margin: 0; }
   .card:last-child { border-bottom: 1px solid var(--rule); }
   .card :global(.thumb) { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: var(--radius); background: var(--rule); display: block; }
   .info { min-width: 0; }
@@ -304,33 +335,38 @@ const data = {
   .stepper output { min-width: 1.6rem; text-align: center; font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; }
   .card.off { opacity: 0.55; }
   .na { color: var(--muted); margin: 0.15rem 0 0; }
-  .store-pick select { font: 650 0.95rem var(--display); padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper); color: var(--ink); max-width: 60%; }
+  .store-pick { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .store-pick label { display: grid; gap: 0.3rem; min-width: 0; flex: 1 1 0; }
+  .store-pick select { width: 100%; min-width: 0; max-width: 16rem; text-overflow: ellipsis; }
+  .sum { font-family: var(--display); font-weight: 750; font-size: var(--step-2); line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .hint { margin: 0.6rem 0 0; min-height: 1.5em; }
+  .hint :global(button) { font: inherit; font-weight: 600; color: var(--basil); background: none; border: 0; padding: 0.15rem 0.25rem; text-decoration: underline; cursor: pointer; }
   .card.on .stepper { border-color: var(--tag); background: var(--tag); color: var(--tag-ink); }
   .card.on .stepper button { color: var(--tag-ink); }
-  .summary { position: sticky; top: 1rem; border-top: 2px solid var(--rule); padding-top: 0.75rem; }
-  .summary h2 { margin: 0 0 0.75rem; font-size: var(--step-2); }
+  .summary { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem; }
+  .summary h2 { margin: 0 0 1rem; font-size: var(--step-1); }
   .summary h3 { margin: 1.25rem 0 0.25rem; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
   .stats div { display: grid; }
   .stats dt { font-size: var(--step--1); color: var(--muted); }
   .stats dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
-  .checkout { margin: 0 0 0.5rem; }
-  .checkout strong { font-family: var(--display); font-size: var(--step-1); background: var(--tag); color: var(--tag-ink); padding: 0.05rem 0.4rem; border-radius: 3px; }
-  #list :global(.aisle) { font-family: var(--display); font-weight: 650; font-size: 0.8rem; color: var(--muted); margin: 0.9rem 0 0.2rem; }
+  #list :global(.aisle) { font-family: var(--display); font-weight: 650; font-size: 0.85rem; color: var(--muted); margin: 1.1rem 0 0.2rem; }
   #list :global(.items) { list-style: none; padding: 0; margin: 0; font-size: var(--step--1); }
-  #list :global(.items li) { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px dotted var(--rule); margin: 0; }
-  #list :global(.items a) { color: var(--ink); text-decoration-color: var(--rule); }
+  #list :global(.items li) { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; border-top: 1px solid var(--rule); margin: 0; }
+  #list :global(.items label) { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.6rem 0; cursor: pointer; line-height: 1.4; }
+  #list :global(input) { width: 1.1rem; height: 1.1rem; margin: 0; flex: none; accent-color: var(--basil); transform: translateY(0.18rem); }
+  #list :global(.got .what) { color: var(--muted); text-decoration: line-through; }
+  #list :global(.items a) { color: var(--muted); text-decoration-color: var(--rule); }
   #list :global(.num) { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
-  .btn { font-family: var(--display); font-weight: 700; font-size: 0.95rem; cursor: pointer; background: var(--tag); color: var(--tag-ink); border: 0; border-radius: var(--radius); padding: 0.55rem 0.9rem; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.14); }
-  .btn.ghost { background: none; box-shadow: none; border: 1px solid var(--rule); color: var(--ink); }
+  .btn.ghost { background: none; border: 1px solid var(--rule); color: var(--ink); }
   .link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: var(--step--1); }
   .basis { margin-top: 1rem; }
   .how { margin-top: 3rem; }
   .mbar { display: none; }
   @media (max-width: 52rem) {
-    .layout { grid-template-columns: 1fr; }
-    .summary { position: static; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .summary { padding: 1.1rem; }
     .mbar:not([hidden]) {
       display: block; position: sticky; bottom: 0.75rem; margin: 1rem 0 0; z-index: 5; text-align: center;
       background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--display); font-weight: 650;

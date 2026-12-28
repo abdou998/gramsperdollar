@@ -11,7 +11,7 @@ const SITE = 'https://gramsperdollar.com';
 const nRecipes = JSON.parse(fs.readFileSync('./src/data/recipes.json', 'utf8')).length;
 const hideStoreLists = nRecipes < 25;
 // Same list as LOW_DEMAND in src/lib/taxonomy.ts.
-const LOW_DEMAND = ['/recipes/cost/3-dollars-plus', '/recipes/cost/under-3-dollars', '/recipes/protein/20g', '/recipes/style/single-serve'];
+const LOW_DEMAND = [];
 const lastmod = new Map();
 for (const r of JSON.parse(fs.readFileSync('./src/data/recipes.json', 'utf8'))) {
   if (r.published) lastmod.set(`/recipes/${r.slug}`, r.published);

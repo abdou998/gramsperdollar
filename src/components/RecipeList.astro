@@ -1,116 +1,35 @@
 ---
-// Compact recipe rows that link to each full recipe page. Used in articles, /recipes and category pages.
-// Each row: photo with the shelf tag pinned to it (like a price label on produce), then name and facts.
+// Recipe cards in a grid. Used in articles, /recipes, category pages and under each recipe.
 import { Image } from 'astro:assets';
-import ShelfTag from './ShelfTag.astro';
-import SaveButton from './SaveButton.astro';
-import { getRecipe, storeStats, homeStore, storeShort, usd, num, type Recipe } from '../lib/data';
-import { tier } from '../lib/value';
-import { recipeImage } from '../lib/images';
+import RecipeTile from './RecipeTile.astro';
+import { getRecipe, type Recipe } from '../lib/data';
 import { photoFor, type Unpriced } from '../lib/unpriced';
-import { kindsOf } from '../lib/kinds';
-import Icon from './Icon.astro';
 
-interface Props { slugs?: string[]; recipes?: Recipe[]; unpriced?: Unpriced[]; headingLevel?: 2 | 3; store?: string; hideMeal?: boolean } // store: show that store's price; hideMeal: in a list that's already one meal
-const { slugs, recipes, unpriced = [], headingLevel = 3, store, hideMeal = false } = Astro.props;
+interface Props { slugs?: string[]; recipes?: Recipe[]; unpriced?: Unpriced[]; headingLevel?: 2 | 3; store?: string; hideMeal?: boolean } // store: show that store's price
+const { slugs, recipes, unpriced = [], headingLevel = 3, store } = Astro.props;
 const list = recipes ?? (slugs ?? []).map(getRecipe);
 const H = `h${headingLevel}`;
 ---
-<ul class="recipe-list">
-  {list.map((r) => {
-    const home = store ?? homeStore(r);
-    const s = storeStats(r, home);
-    const img = recipeImage(r.image);
-    const total = (r.prep_minutes ?? 0) + (r.cook_minutes ?? 0);
-    // Without a fixed store, cards follow the reader's own store (gpd-store) on the client.
-    const my = store ? undefined : JSON.stringify(Object.fromEntries(Object.entries(r.stores as Record<string, any>)
-      .map(([id, x]) => [id, [usd(x.cost_per_serving), x.protein_g_per_dollar, storeShort(id)]])));
-    return (
-      <li data-my={my} data-slug={r.slug}>
-        <div class="thumbwrap">
-          <a class="thumb" href={`/recipes/${r.slug}`} tabindex="-1" aria-hidden="true">
-            {img ? <Image src={img} alt={r.image_alt ?? `${r.name}, ${r.protein_g_per_serving} g protein a serving`} widths={[240, 400]} sizes="9rem" /> : <span class="no-photo"></span>}
-            <span class="pin"><ShelfTag value={s?.protein_g_per_dollar} size="sm" /></span>
-          </a>
-          <SaveButton slug={r.slug} name={r.name} compact />
-        </div>
-        <div class="body">
-          <p class="kinds">{kindsOf(r).filter((k) => !(hideMeal && k.key === r.meal)).map((k) => <span class={`kind kind-${k.key}`}><Icon name={k.icon} size={15} />{k.label}</span>)}</p>
-          <H class="name"><a href={`/recipes/${r.slug}`}>{r.name}</a></H>
-          {r.description && <p class="desc">{r.description}</p>}
-          <p class="facts muted">
-            {s && <span class={`tier tier-${tier(s.protein_g_per_dollar).key}`} data-my-tier>{tier(s.protein_g_per_dollar).label}</span>}
-            <span>{r.protein_g_per_serving} g protein</span>
-            {s && home && <span data-my-line>{usd(s.cost_per_serving)} a serving at {storeShort(home)}</span>}
-            <span>{num(r.kcal_per_serving)} kcal</span>
-            {total > 0 && <span>{total} min</span>}
-          </p>
-        </div>
-      </li>
-    );
-  })}
+<ul class="tiles">
+  {list.map((r) => <li data-slug={r.slug}><RecipeTile r={r} store={store} heading={H} /></li>)}
   {unpriced.map((u) => {
-    const total = (u.prep ?? 0) + (u.cook ?? 0);
     const img = photoFor(u);
     return (
       <li>
-        <a class="thumb" href={`/recipes/${u.slug}`} tabindex="-1" aria-hidden="true">
-          {img ? <Image src={img} alt={`${u.title}, photo by ${u.author.charAt(0).toUpperCase() + u.author.slice(1)}`} widths={[240, 400]} sizes="9rem" /> : <span class="no-photo"></span>}
-          <span class="pin"><span class="pending-tag small">Not priced yet</span></span>
+        <a class="ph" href={`/recipes/${u.slug}`} tabindex="-1" aria-hidden="true">
+          {img ? <Image src={img} alt={`${u.title}, photo by ${u.author.charAt(0).toUpperCase() + u.author.slice(1)}`} widths={[200, 320, 480]} sizes="(min-width: 60rem) 14rem, 50vw" /> : <span class="none"></span>}
         </a>
-        <div class="body">
-          <H class="name"><a href={`/recipes/${u.slug}`}>{u.title}</a></H>
-          {u.intro[0] && <p class="desc">{u.intro[0].length > 160 ? u.intro[0].slice(0, 157).replace(/\s\S*$/, '') + '…' : u.intro[0]}</p>}
-          <p class="facts muted">
-            <span>by {u.author.charAt(0).toUpperCase() + u.author.slice(1)}</span>
-            {total > 0 && <span>{total} min</span>}
-            {u.servings && <span>makes {u.servings}</span>}
-          </p>
-        </div>
+        <H class="name"><a href={`/recipes/${u.slug}`}>{u.title}</a></H>
+        <p class="facts">Not priced yet</p>
       </li>
     );
   })}
 </ul>
 
-<script>
-  import { tier } from '../lib/mybox';
-  function applyMyStore(id: string | null) {
-    if (!id) return;
-    document.querySelectorAll<HTMLElement>('.recipe-list li[data-my]').forEach((li) => {
-      const m = JSON.parse(li.dataset.my || '{}')[id];
-      if (!m) return;
-      const line = li.querySelector('[data-my-line]');
-      if (line) line.textContent = `${m[0]} a serving at ${m[2]}`;
-      const tag = li.querySelector<HTMLElement>('.tag');
-      if (tag) { tag.querySelector('.tag-number')!.textContent = String(m[1]); tag.setAttribute('aria-label', `${m[1]} grams of protein per dollar`); }
-      const tw = li.querySelector<HTMLElement>('[data-my-tier]');
-      if (tw) { const t = tier(m[1]); tw.textContent = t.label; tw.className = `tier tier-${t.key}`; }
-    });
-  }
-  try { applyMyStore(localStorage.getItem('gpd-store')); } catch {}
-  window.addEventListener('gpd-store', (e) => applyMyStore((e as CustomEvent).detail));
-</script>
-
 <style>
-  .recipe-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; max-width: var(--wide); display: grid; gap: 1.75rem; }
-  .recipe-list li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: start; margin: 0; }
-  .thumbwrap { position: relative; }
-  .thumbwrap :global(.save) { position: absolute; top: 0.4rem; right: 0.4rem; z-index: 1; }
-  .thumb { position: relative; display: block; aspect-ratio: 1; }
-  .thumb :global(img), .no-photo { width: 100%; height: 100%; object-fit: cover; border-radius: var(--leaf); display: block; background: var(--surface); }
-  .pin { position: absolute; left: -0.4rem; bottom: -0.6rem; }
-  .body { min-width: 0; padding-top: 0.2rem; }
-  .pending-tag {
-    display: inline-block; font-family: var(--display); font-weight: 650; color: var(--ink); background: var(--paper);
-    border: 1px dashed var(--muted); border-radius: var(--leaf-sm); padding: 0.3rem 0.5rem; line-height: 1.2;
-  }
-  .kinds { display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; margin: 0 0 0.3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
-  .kind { display: inline-flex; align-items: center; gap: 0.3rem; }
-  .kind :global(.icon) { color: var(--basil); flex: none; }
-  .name { margin: 0; font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+  .ph { display: block; aspect-ratio: 4 / 3; }
+  .ph :global(img), .none { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); display: block; background: var(--surface); }
+  .name { font-size: 1.1rem; font-weight: 650; line-height: 1.3; margin: 0.75rem 0 0.25rem; }
   .name a { color: var(--ink); text-decoration: none; }
-  .name a:hover { color: var(--basil); text-decoration: underline; }
-  .desc { margin: 0.35rem 0 0.3rem; max-width: var(--measure); }
-  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.1rem; margin: 0; font-size: var(--step--1); }
-  @media (max-width: 30rem) { .recipe-list li { grid-template-columns: 6.5rem 1fr; gap: 1rem; } .desc { display: none; } .pin { transform: scale(0.8); transform-origin: bottom left; } }
+  .facts { margin: 0; color: var(--muted); font-size: var(--step--1); }
 </style>
