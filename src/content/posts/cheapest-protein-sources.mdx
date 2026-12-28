@@ -1,0 +1,119 @@
+---
+title: "Cheapest Protein Sources: Protein per Dollar Chart"
+description: "Everyday foods ranked by grams of protein per dollar, using real shelf prices at US supermarkets. Cheapest overall, cheapest meat and cheapest lean protein."
+published: 2026-12-28
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+---
+import ProteinChart from '../../components/ProteinChart.astro';
+import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { typicalFoods, checkedSpan, rankStores, storeRank, storeInfo, rankUrl, usd, leanness, storeIndex, bestRecipes } from '../../lib/data';
+
+export const rows = typicalFoods();
+export const by = new Map(rows.map((r) => [r.item, r]));
+export const g = (item) => by.get(item);
+export const f1 = (x) => x.toFixed(1);
+export const low = (n) => n.replace(/\s*\((?!dry\)|canned\)|frozen\))[^)]*\)/gi, '').toLowerCase().replace(/\bgreek\b/g, 'Greek').replace(/^(.*) \((dry|canned|frozen)\)$/, '$2 $1');
+export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const at = (id) => `${storeInfo(id).store} in ${storeInfo(id).city}`;
+export const ids = rankStores().filter((id) => storeRank(id).length >= 10);
+export const states = new Set(ids.map((id) => storeInfo(id).state)).size;
+export const span = checkedSpan(ids.flatMap((id) => storeRank(id).map((r) => r.checked)));
+export const top = rows.slice(0, 3);
+export const lean = rows.filter((r) => leanness(r.share).key === 'lean');
+export const meat = rows.filter((r) => r.group === 'Meat and fish');
+export const animal = rows.filter((r) => r.group === 'Meat and fish' || r.group === 'Dairy and eggs');
+export const lowCal = [...rows].filter((r) => r.kcal30).sort((a, b) => b.share - a.share);
+export const cheapLowCal = lean.filter((r) => r.share >= 0.65);
+export const chicken = g('chicken breast');
+export const eggs = g('egg whole');
+export const whey = g('whey protein isolate');
+export const dearest = rows.at(-1);
+export const idx = storeIndex();
+export const spread = Math.round((chicken.best.protein_per_dollar / chicken.worst.protein_per_dollar - 1) * 100);
+export const kroger = ids.filter((id) => ['Kroger', 'Ralphs', 'King Soopers', "Fry's", 'Fred Meyer', 'Harris Teeter'].includes(storeInfo(id).store)).length;
+export const meals = bestRecipes(ids).map((x) => x.r).filter((r) => r.protein_g_per_serving >= 30).slice(0, 4);
+
+The cheapest protein sources are **{low(top[0].name)}** ({f1(top[0].ppd)} g of protein per $1), **{low(top[1].name)}** ({f1(top[1].ppd)} g)
+and **{low(top[2].name)}** ({f1(top[2].ppd)} g). If you want mostly protein, without all the carbs or fat, the cheapest is
+**{low(lean[0].name)}** at {f1(lean[0].ppd)} g per $1, or about **{usd(lean[0].cost30)} for 30 g of protein**.
+
+These are typical prices, not guesses: we checked {rows.length} everyday foods at {ids.length} real supermarkets in {states} states
+({span}) and took the middle price for each one.
+
+## Protein per dollar chart
+
+Best value first, with the cost and calories of 30 g of protein. "Lean" means at least half the calories come from protein. The last column is the cheapest store we found for that food, and what 30 g costs there.
+
+<ProteinChart />
+
+<details>
+  <summary>Save the chart as a picture</summary>
+  <img src="/pins/data-protein-per-dollar-chart.png" width="1000" height="1500" loading="lazy" alt="Protein per dollar chart: grams of protein per $1 for everyday foods at a typical US supermarket" />
+</details>
+
+Got a product that isn't here? Put its price and label into the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.
+
+## Cheapest lean protein sources
+
+Beans, peanut butter, oats and rice give you cheap protein, but most of their calories are carbs or fat. These foods are at least
+half protein by calories, cheapest first:
+
+<ol>
+  {lean.map((r) => <li><strong>{cap(low(r.name))}</strong>: {usd(r.cost30)} for 30 g of protein, about {r.kcal30} calories</li>)}
+</ol>
+
+**Cutting calories?** {cap(low(lowCal[0].name))} has the fewest calories for its protein: about {lowCal[0].kcal30} for 30 g, at {usd(lowCal[0].cost30)}.
+{cheapLowCal[0] && <>{cap(low(cheapLowCal[0].name))} is the cheapest of the very lean ones, at about {cheapLowCal[0].kcal30} calories and {usd(cheapLowCal[0].cost30)}.</>}
+
+## Cheapest meat and fish for protein
+
+<ol>
+  {meat.map((r) => <li><strong>{cap(low(r.name))}</strong>: {f1(r.ppd)} g of protein per $1 ({usd(r.cost30)} for 30 g)</li>)}
+</ol>
+
+{cap(low(meat[0].name))} is the cheapest, and {low(meat.at(-1).name)} the most expensive, at about {(meat.at(-1).cost30 / meat[0].cost30).toFixed(0)} times the price for the same protein.
+
+## Chicken, eggs or whey: which is cheapest?
+
+- **{cap(low(chicken.name))}:** {usd(chicken.cost30)} for 30 g of protein.
+- **Eggs:** {usd(eggs.cost30)} for 30 g, with more fat, so about {eggs.kcal30} calories against {chicken.kcal30} for chicken.
+- **Whey protein isolate:** {usd(whey.cost30)} for 30 g, {(whey.cost30 / chicken.cost30).toFixed(1)} times the price of chicken.
+
+The whey figure is for the isolate tubs supermarkets actually stock, which are mostly small, name-brand ones. Big tubs and whey blends
+usually cost less per gram, and we don't rank those here. Check yours in the <a href="/protein-per-dollar-calculator">calculator</a>.
+
+## Where you shop changes the answer
+
+The same 30 g of protein from chicken breast costs {usd(chicken.best.cost_per_30g)} at {at(chicken.best.store)} and
+{usd(chicken.worst.cost_per_30g)} at {at(chicken.worst.store)}. Across the whole list, the best-value store we price is
+<a href={rankUrl(idx[0].id)}>{at(idx[0].id)}</a> and the most expensive is <a href={rankUrl(idx.at(-1).id)}>{at(idx.at(-1).id)}</a>.
+Those stores are in different cities, so local prices play a part too.
+
+See the full list for your store:
+
+<ul>
+  {idx.map((x) => <li><a href={rankUrl(x.id)}>{storeInfo(x.id).store}, {storeInfo(x.id).city}</a></li>)}
+</ul>
+
+Or compare <a href="/cheapest-protein">every store side by side</a>, and see the <a href="/cheap-high-protein-grocery-list">top 10 to buy at each one</a>.
+
+## Cheap high-protein meals to make with them
+
+At least 30 g of protein a serving, best value first, each costed at the store where it's cheapest:
+
+<RecipeList recipes={meals} />
+
+## How we worked it out
+
+- **Real shelf prices.** One named store per chain and city, regular price, usually the store's own brand. Checked {span}.
+- **Typical means the median**, the middle price across the stores that sell it. {kroger} of the {ids.length} stores belong to Kroger
+  (Ralphs, Fry's, King Soopers and so on), so the typical price leans towards theirs.
+- **Whole pack, as sold.** Meat, beans, rice and oats are counted raw or dry; tuna is drained. Protein comes from USDA FoodData Central or the label.
+- **Not all protein is equal.** Beans, oats and rice are lower in some essential amino acids than meat, eggs and dairy, so mix your sources.
+- Your store will differ a little. We recheck prices regularly and this page updates with them.
+
+<CiteThis title="Cheapest Protein Sources: Protein per Dollar Chart" path="/cheapest-protein-sources" />

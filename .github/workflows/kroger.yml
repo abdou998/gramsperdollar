@@ -46,5 +46,5 @@ jobs:
         run: |
           git config user.name "kroger-prices bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/kroger data/prices.csv src/data public/og
+          git add data/kroger data/prices.csv src/data public/og public/pins
           git diff --cached --quiet || (git commit -m "Kroger prices $(date -u +%F)" && git pull --rebase --autostash && git push)

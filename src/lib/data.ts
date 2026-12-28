@@ -156,3 +156,32 @@ export function storeIndex() {
     return rs.length >= 8 ? { id, idx: med(rs), n: rs.length } : null;
   }).filter((x): x is { id: string; idx: number; n: number } => x != null).sort((a, b) => b.idx - a.idx);
 }
+
+/** Month range for a set of price checks: "November 2026", "October to December 2026". */
+export function checkedSpan(months: (string | null | undefined)[]): string {
+  const m = [...new Set(months.filter((x): x is string => !!x))].sort();
+  if (!m.length) return '';
+  const [a, b] = [monthLabel(m[0]), monthLabel(m.at(-1))];
+  if (a === b) return a;
+  const [am, ay] = a.split(' '), by = b.split(' ')[1];
+  return ay === by ? `${am} to ${b}` : `${a} to ${b}`;
+}
+
+/** Every food across all the stores we price: the typical (median) store, plus the cheapest and dearest one.
+ *  Only foods sold at 5+ stores. Best protein per $1 first. Used by /cheapest-protein-sources. */
+export function typicalFoods() {
+  const ids = rankStores().filter((x) => storeRank(x).length >= 10);
+  const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const by = new Map<string, (RankRow & { store: string })[]>();
+  for (const id of ids) for (const r of storeRank(id)) by.set(r.item, [...(by.get(r.item) ?? []), { ...r, store: id }]);
+  return [...by.values()].filter((v) => v.length >= 5).map((v) => {
+    const s = [...v].sort((a, b) => b.protein_per_dollar - a.protein_per_dollar);
+    const ppd = med(s.map((r) => r.protein_per_dollar));
+    const share = s[0].protein_share;
+    return {
+      item: s[0].item, name: s[0].name, group: s[0].group, share, stores: s.length,
+      ppd, cost30: 30 / ppd, best: s[0], worst: s.at(-1)!,
+      kcal30: share ? Math.round(120 / share / 10) * 10 : null, // 30 g of protein = 120 kcal of protein
+    };
+  }).sort((a, b) => b.ppd - a.ppd);
+}

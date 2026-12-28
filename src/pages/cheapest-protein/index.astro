@@ -5,14 +5,14 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CiteThis from '../../components/CiteThis.astro';
 import { ogCard, OG_SIZE } from '../../lib/og';
-import { states, storeInfo, storeRank, rankUrl, leanness, monthLabel, compareTally, statePages, storeIndex } from '../../lib/data';
+import { states, storeInfo, storeRank, rankUrl, leanness, checkedSpan, compareTally, statePages, storeIndex } from '../../lib/data';
 import StoreCompare from '../../components/StoreCompare.astro';
 
 const list = states()
   .map((st) => ({ ...st, ids: st.ids.filter((id) => storeRank(id).length >= 10) }))
   .filter((st) => st.ids.length);
 
-const checked = list.flatMap((s) => s.ids.flatMap((id) => storeRank(id).map((r) => r.checked))).sort()[0];
+const checked = checkedSpan(list.flatMap((s) => s.ids.flatMap((id) => storeRank(id).map((r) => r.checked))));
 const storeCount = list.reduce((a, s) => a + s.ids.length, 0);
 // Default to the state with the most stores, so first-time visitors see a comparison.
 const fallback = [...list].sort((a, b) => b.ids.length - a.ids.length)[0]?.slug ?? '';
@@ -21,15 +21,16 @@ const league = storeIndex();
 <Base
   image={ogCard('cheapest-protein', Astro.site!)} imageSize={OG_SIZE}
   title="Cheapest Protein by Store and State"
-  description={`Which grocery store gives you the most protein per dollar? Real prices from ${storeCount} stores in ${list.map((s) => s.state).join(' and ')}, checked ${monthLabel(checked)}.`}
+  description={`Which grocery store gives you the most protein per dollar? Real shelf prices at ${storeCount} supermarkets in ${list.length} states, checked ${checked}.`}
 >
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }]} />
   <header class="head">
     <h1>The cheapest protein, store by store</h1>
     <p class="lede">
       Pick your state to see the stores we price there. Every number is grams of protein per $1 at a real store's
-      shelf price, checked {monthLabel(checked)}.
+      shelf price, checked {checked}.
     </p>
+    <p>Just want the foods? See the <a href="/cheapest-protein-sources">cheapest protein sources, ranked by protein per dollar</a> across all {storeCount} stores.</p>
   </header>
 
   {league.length > 2 && (

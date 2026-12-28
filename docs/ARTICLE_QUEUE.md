@@ -11,6 +11,8 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - Compare stores across cities carefully: say each store's city; within one city/state is the fair comparison.
 - Title under 60 characters, matching the search; description under 155. Link to the relevant store pages, the league table
   (`/cheapest-protein`) and 3–4 recipes (`<RecipeList>`). Add a link to the new article from the related store pages if natural.
+- **One page per search.** Before writing, check that no existing page (store ranking, state page, article) already answers the same search.
+  If one does, improve that page instead. Prefer topics Google's autocomplete suggests for the whole US over single-store ones.
 - Build must pass with no broken internal links. Check the rendered text reads naturally (no "0%", no broken grammar).
 
 ## Queue
@@ -21,8 +23,17 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] ~~Aldi vs Walmart~~ SKIPPED (21 Dec 2026): already covered by /aldi-vs-heb-vs-walmart-houston (same Houston Aldi + Walmart, food by food + meal plan), and we only price one Aldi, so a separate article would compete with that one. Revisit if we add an Aldi in another state.
 - [x] Kroger vs Walmart for protein, Houston (21 Dec 2026) → /kroger-vs-walmart-protein (linked from the Kroger and Walmart Houston ranking pages)
 - [x] Cheapest protein at Aldi: foods ranked (28 Dec 2026) → /cheapest-protein-at-aldi (Houston Aldi vs H-E-B/Walmart/Kroger; linked from the Aldi ranking page)
-- [ ] Cheapest protein at H-E-B: foods ranked (heb-tx) ("heb high protein" is a Texas search)
-- [ ] Cheapest protein at Kroger (Kroger-family stores across states: Kroger, Ralphs, King Soopers, Fry's, Fred Meyer, Harris Teeter). Angle: does the same company charge different prices by state/banner? Don't repeat the state-by-state article; link to it.
-- [ ] Harris Teeter vs the rest: how much more you pay for protein in Charlotte
-- [ ] Cheapest lean protein: 30 g of protein for under $1 (all stores)
-- [ ] Is chicken breast still the cheapest lean protein? (chicken breast vs thighs vs turkey vs tuna vs Greek yogurt, every store)
+- [x] Cheapest protein sources: protein per dollar chart (28 Dec 2026) → /cheapest-protein-sources (national page, all stores; the main page for "protein per dollar" and "cheapest protein sources")
+- [ ] High-protein meal prep under 600 calories (Google suggests "high protein meal prep under 600 calories" and "under 400"). Our recipes with 30 g+ protein and under 600 kcal, cheapest first, with cost, calories and one shopping list. Say plainly how many are under 400.
+- [ ] 100 grams of protein a day for under $5: 3 example days from priced foods and recipes, cost at a typical store and at the cheapest one. No diet or weight-loss claims.
+- [ ] Cheap high-protein breakfasts: our breakfasts plus no-recipe combos (eggs, oats, Greek yogurt, milk, cottage cheese) with cost and protein.
+- [ ] Walmart vs Aldi prices for a week of high-protein food: only if it can be made clearly different from /aldi-vs-heb-vs-walmart-houston; otherwise skip.
+
+### Waiting for prices (don't write until the data is in)
+- Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.
+- Cheapest protein powder per gram of protein: price 10+ tubs, including big ones (Google suggests it "per gram of protein", "per serving" and "per dollar").
+- Protein per dollar at fast food (McDonald's, Taco Bell, Chipotle): price one named location per chain, protein from their own nutrition pages.
+
+### Dropped (28 Dec 2026 audit)
+- Cheapest protein at H-E-B / at Kroger, Harris Teeter vs the rest: the store ranking pages already answer these, so an article would compete with our own page, and Google suggests no such searches.
+- Cheapest lean protein; is chicken breast still cheapest: now sections of /cheapest-protein-sources.

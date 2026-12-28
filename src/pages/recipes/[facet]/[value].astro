@@ -7,7 +7,7 @@ import RecipeList from '../../../components/RecipeList.astro';
 import CategoryLinks from '../../../components/CategoryLinks.astro';
 import { publishedCategories, duplicatesAll, type Category } from '../../../lib/taxonomy';
 import { storeStats, homeStore, storeShort, storeInfo, usd, allRecipes } from '../../../lib/data';
-import { STORE_LISTS_INDEXED_FROM } from '../../../lib/taxonomy';
+import { STORE_LISTS_INDEXED_FROM, LOW_DEMAND } from '../../../lib/taxonomy';
 import { rankStores, storeRank, rankUrl } from '../../../lib/data';
 
 export function getStaticPaths() {
@@ -45,7 +45,7 @@ const whey = isWhey ? cheapest('whey protein isolate') : undefined;
 const chicken = isWhey ? cheapest('chicken breast') : undefined;
 ---
 <Base title={c.title} description={description} jsonLd={[itemList]} canonical={duplicatesAll(c) ? '/recipes' : undefined}
-  noindexFollow={c.facet === 'store' && allRecipes().length < STORE_LISTS_INDEXED_FROM}>
+  noindexFollow={(c.facet === 'store' || LOW_DEMAND.includes(c.url)) && allRecipes().length < STORE_LISTS_INDEXED_FROM}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Recipes', url: '/recipes' }, { name: c.title, url: c.url }]} />
   <h1 class="page-title">{c.title}</h1>
   <p class="lede">{c.description} {intro} Listed best value first.</p>

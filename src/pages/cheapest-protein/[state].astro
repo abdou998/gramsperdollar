@@ -7,7 +7,7 @@ import CiteThis from '../../components/CiteThis.astro';
 import { ogCard, OG_SIZE } from '../../lib/og';
 import StoreCompare from '../../components/StoreCompare.astro';
 import RecipeStoreCosts from '../../components/RecipeStoreCosts.astro';
-import { statePages, storeInfo, storeRank, rankUrl, compareTally, leanness, monthLabel, usd } from '../../lib/data';
+import { statePages, storeInfo, storeRank, rankUrl, compareTally, leanness, monthLabel, checkedSpan, usd } from '../../lib/data';
 import { publishedPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
@@ -20,11 +20,12 @@ const name = (id: string) => storeInfo(id).store;
 const cities = [...new Set(ids.map((id) => storeInfo(id).city))];
 const checked = ids.flatMap((id) => storeRank(id).map((r) => r.checked)).sort().at(-1);
 const month = monthLabel(checked);
+const span = checkedSpan(ids.flatMap((id) => storeRank(id).map((r) => r.checked)));
 const leader = wins[0];
 const names = ids.map(name);
 const list = names.length > 2 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join(' and ');
 const title = `Cheapest Grocery Store in ${st.state} for Protein (${month.slice(0, 3)} ${month.split(' ')[1]})`;
-const description = `${list} compared in ${cities.join(', ')}: ${name(leader.id)} gives the most protein per dollar on ${leader.n} of ${rows.length} foods. Real shelf prices, ${month}.`;
+const description = `${list} compared in ${cities.join(' and ')}: ${name(leader.id)} gives the most protein per dollar on ${leader.n} of ${rows.length} foods. Real shelf prices.`;
 const posts = (await publishedPosts()).filter((p) => ids.some((id) => p.data.title.includes(name(id))) && p.data.title.includes(cities[0]));
 const og = ogCard(`state-${st.slug}`, Astro.site!);
 const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: `${checked}-01`, ...(og ? { image: og } : {}),
@@ -35,10 +36,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: tit
   <header class="head">
     <h1>The cheapest grocery store in {st.state} for protein</h1>
     <p class="lede">
-      We priced the same everyday protein foods at {list} in {cities.join(', ')} and worked out how many grams of
+      We priced the same everyday protein foods at {list} in {cities.join(' and ')} and worked out how many grams of
       protein each dollar buys. <strong>{name(leader.id)} wins on {leader.n} of {rows.length} foods</strong>
       {wins.slice(1).map((w) => <>, {name(w.id)} on {w.n}</>)}{ties > 0 && <>, with {ties} {ties === 1 ? 'tie' : 'ties'}</>}.
-      Prices checked {month}.
+      Prices checked {span}.
     </p>
   </header>
 

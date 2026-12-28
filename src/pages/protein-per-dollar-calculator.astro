@@ -95,7 +95,7 @@ const ld = {
     <ol class="bench">
       {leanBest.map((r) => <li><strong>{r.name}</strong>: {r.protein_per_dollar.toFixed(1)} g per $1, so 30 g of protein for {usd(r.cost_per_30g!)}, at <a href={rankUrl(r.store)}>{where(r.store)}</a></li>)}
     </ol>
-    <p><a href="/cheapest-protein">Every food at every store, ranked</a> · <a href="/protein-price-index">Protein Price Index</a></p>
+    <p><a href="/cheapest-protein-sources">Protein per dollar chart: the cheapest protein sources</a> · <a href="/cheapest-protein">Every food at every store, ranked</a> · <a href="/protein-price-index">Protein Price Index</a></p>
   </section>
 
   <section aria-labelledby="read" class="prose">

@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
     paths: ['src/**', 'data/**', 'public/**', 'tools/indexnow.py', '.github/workflows/indexnow.yml']
+  # The monthly price refresh commits as a bot, and bot pushes don't trigger the rule above: run after it instead.
+  workflow_run:
+    workflows: [kroger-prices]
+    types: [completed]
   workflow_dispatch:
     inputs:
       days: { description: 'Submit URLs changed in the last N days (0 = all)', default: '3' }
@@ -13,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: 'npm' }
       - name: Build (for the sitemap)

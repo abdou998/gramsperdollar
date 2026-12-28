@@ -15,6 +15,9 @@ export const MIN_RECIPES = 3;
 // for them to differ in a useful way, they stay out of Google's index (noindex, follow) and out of the sitemap.
 // Keep in step with astro.config.mjs.
 export const STORE_LISTS_INDEXED_FROM = 25;
+// Short lists nobody searches for (3 to 5 recipes each). Still there for readers, but noindex + out of the sitemap until the
+// site has STORE_LISTS_INDEXED_FROM recipes, so Google spends its visits on the strong pages. Keep in step with astro.config.mjs.
+export const LOW_DEMAND = ['/recipes/cost/3-dollars-plus', '/recipes/cost/under-3-dollars', '/recipes/protein/20g', '/recipes/style/single-serve'];
 
 type Value = { value: string; label: string; title: string; description: string; store?: string; icon?: string };
 type Facet = {

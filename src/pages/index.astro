@@ -4,7 +4,7 @@ import { publishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import Leaderboard from '../components/Leaderboard.astro';
 import RecipeList from '../components/RecipeList.astro';
-import { formatDate, leanness, usd, storeInfo, rankUrl, storeViews, bestFoods, states, storeRank, monthLabel, stateUrl, statePages, compareTally } from '../lib/data';
+import { formatDate, leanness, usd, storeInfo, rankUrl, storeViews, bestFoods, states, storeRank, checkedSpan, stateUrl, statePages, compareTally } from '../lib/data';
 import { unpricedRecipes } from '../lib/unpriced';
 
 const views = storeViews().map((v) => {
@@ -14,7 +14,7 @@ const views = storeViews().map((v) => {
 const nStores = views[0].ids.length;
 const groups = [...new Set(views.map((v) => v.group).filter(Boolean))] as string[];
 const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
-const checked = views[0].ids.flatMap((id) => storeRank(id).map((r) => r.checked)).sort()[0];
+const checkedAt = (ids: string[]) => checkedSpan(ids.flatMap((id) => storeRank(id).map((r) => r.checked)));
 // One card per state we price. 2+ stores: links to the state's head-to-head page. 1 store: links to that store's ranking
 // (a separate state page would only repeat it), until a second store is added.
 const hasPage = new Set(statePages().map((s) => s.slug));
@@ -72,7 +72,10 @@ const jsonLd = [
       <h2 id="best-value">Best-value recipes</h2>
       <p><a href="/recipes">All recipes</a></p>
     </div>
-    {views.map((v, i) => <div class="view" data-view={v.key} hidden={i > 0}><Leaderboard ids={v.ids} /></div>)}
+    {/* Other stores' lists wait in <template>: same instant switch, but the page's own content stays one clear list. */}
+    {views.map((v, i) => i === 0
+      ? <div class="view" data-view={v.key}><Leaderboard ids={v.ids} /></div>
+      : <div class="view" data-view={v.key} hidden><template><Leaderboard ids={v.ids} /></template></div>)}
     <p class="planner-cta panel">
       <span>Pick recipes, set the days, and get one shopping list with the checkout total.</span>
       <a class="btn" href="/planner">Plan your week</a>
@@ -80,7 +83,7 @@ const jsonLd = [
   </section>
 
   <section class="shelf panel" aria-labelledby="cheapest">
-    <h2 id="cheapest">Cheapest protein right now</h2>
+    <h2 id="cheapest"><a href="/cheapest-protein-sources">Cheapest protein sources</a> right now</h2>
     {views.map((v, i) => (
       <div class="view" data-view={v.key} hidden={i > 0}>
         <ol class="mini">
@@ -94,8 +97,8 @@ const jsonLd = [
         {v.lean && <p class="small">Cheapest lean protein: <strong>{v.lean.name.toLowerCase()}</strong>, {v.lean.protein_per_dollar.toFixed(1)} g per $1{v.ids.length > 1 && <> at {where(v.lean.store)}</>}.</p>}
         <p class="small">{v.ids.length === 1
           ? <a href={rankUrl(v.ids[0])}>All {v.n} foods at {storeInfo(v.ids[0]).store}, ranked</a>
-          : <a href="/cheapest-protein">All foods, store by store</a>}
-          <span class="muted"> Shelf prices checked {monthLabel(checked)}.</span>
+          : <a href="/cheapest-protein-sources">The full protein per dollar chart</a>}
+          <span class="muted"> Shelf prices checked {checkedAt(v.ids)}.</span>
         </p>
       </div>
     ))}
@@ -170,7 +173,12 @@ const jsonLd = [
   function show(key: string) {
     if (![...views].some((v) => v.dataset.view === key)) key = 'all';
     sel.value = key;
-    views.forEach((v) => (v.hidden = v.dataset.view !== key));
+    views.forEach((v) => {
+      const on = v.dataset.view === key;
+      const t = on ? v.querySelector(':scope > template') as HTMLTemplateElement | null : null;
+      if (t) t.replaceWith(t.content);
+      v.hidden = !on;
+    });
   }
   let start = 'all';
   try { start = localStorage.getItem('gpd-home-view') || localStorage.getItem('gpd-store') || 'all'; } catch {}

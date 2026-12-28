@@ -2,7 +2,7 @@
 // Recipes ranked by grams of protein per dollar. With several stores, each recipe shows its best-value store.
 import { Image } from 'astro:assets';
 import ShelfTag from './ShelfTag.astro';
-import { bestRecipes, allStoreIds, storeInfo, usd, num, monthLabel, priceBasis } from '../lib/data';
+import { bestRecipes, allStoreIds, storeInfo, usd, num, checkedSpan, priceBasis } from '../lib/data';
 import { recipeImage } from '../lib/images';
 
 interface Props { ids?: string[]; limit?: number }
@@ -10,7 +10,7 @@ const { ids = allStoreIds(), limit = 6 } = Astro.props;
 const all = bestRecipes(ids);
 const rows = all.slice(0, limit);
 const many = ids.length > 1;
-const checked = all.map((x) => x.s.prices_checked).filter(Boolean).sort()[0];
+const checked = checkedSpan(all.map((x) => x.s.prices_checked));
 ---
 <ol class="board">
   {rows.map(({ r, s, store }) => {
@@ -33,7 +33,7 @@ const checked = all.map((x) => x.s.prices_checked).filter(Boolean).sort()[0];
     );
   })}
 </ol>
-<p class="small muted">Ranked by grams of protein per $1. {many ? 'Each recipe at whichever of these stores makes it best value' : priceBasis(ids[0])}, checked {monthLabel(checked)}.</p>
+<p class="small muted">Ranked by grams of protein per $1. {many ? 'Each recipe at whichever of these stores makes it best value' : priceBasis(ids[0])}, checked {checked}.</p>
 
 <style>
   .board { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 1.5rem; }

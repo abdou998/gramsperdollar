@@ -10,6 +10,8 @@ const SITE = 'https://gramsperdollar.com';
 // Store recipe lists stay out of the sitemap until there are 25 recipes (see STORE_LISTS_INDEXED_FROM in src/lib/taxonomy.ts).
 const nRecipes = JSON.parse(fs.readFileSync('./src/data/recipes.json', 'utf8')).length;
 const hideStoreLists = nRecipes < 25;
+// Same list as LOW_DEMAND in src/lib/taxonomy.ts.
+const LOW_DEMAND = ['/recipes/cost/3-dollars-plus', '/recipes/cost/under-3-dollars', '/recipes/protein/20g', '/recipes/style/single-serve'];
 const lastmod = new Map();
 for (const r of JSON.parse(fs.readFileSync('./src/data/recipes.json', 'utf8'))) {
   if (r.published) lastmod.set(`/recipes/${r.slug}`, r.published);
@@ -43,7 +45,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' }, // /about instead of /about/ — one clean URL per page
   integrations: [mdx(), sitemap({
-    filter: (page) => !page.includes('/write') && !page.includes('/404') && !/\/my\/?$/.test(page) && !(hideStoreLists && page.includes('/recipes/store/')),
+    filter: (page) => !page.includes('/write') && !page.includes('/404') && !/\/my\/?$/.test(page) && !(hideStoreLists && (page.includes('/recipes/store/') || LOW_DEMAND.some((p) => page.replace(/\/$/, '').endsWith(p)))),
     serialize(item) {
       const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
       const d = lastmod.get(path);

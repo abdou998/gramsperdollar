@@ -269,3 +269,14 @@ Everything is plain files, so nothing is locked in.
 - Monthly (1st, 06:17 UTC) the Action prices every store in `data/kroger/stores.csv`: `kroger_fetch.py` → `kroger_pick.py` (relevance rules + own-brand/produce rules; pins in `data/kroger/picks.csv`) → `add_prices.py` → `mealmath.py` → commits → deploys.
 - New Kroger store in any state: put `locations <zip>` in `data/kroger/run.txt` and push → read `data/kroger/locations-<zip>.json` → add the store to `data/stores.csv` + `data/kroger/stores.csv` → put `products` in run.txt and push. Review the first pick list by hand.
 - Kroger Houston = Polk St 03400223 (77023), store id `kroger-tx`.
+
+## Update 28 Dec 2026: SEO audit
+- **New main page** `/cheapest-protein-sources` (protein per dollar chart, median of all stores via `typicalFoods()`; `ProteinChart` component).
+  It targets "protein per dollar chart/list/foods" and "cheapest protein sources", which no page answered before. Linked from the homepage,
+  footer, hub, calculator and every store page. `make_og.py` also draws its share card and a tall chart image.
+- **One page per search:** Walmart and Aldi store pages are now titled "… Protein Prices" so they don't compete with the
+  "Cheapest Protein at …" guides. New rule and a new topic list in `docs/ARTICLE_QUEUE.md`.
+- **Dates:** pages show the real range prices were checked (`checkedSpan()`), not the oldest month or "updated monthly".
+- **Thin lists** (`LOW_DEMAND` in taxonomy.ts) are noindex until there are 25 recipes, like the store recipe lists.
+- **Homepage:** the other stores' lists sit in `<template>` until picked (main text 3,750 → 1,390 words). Fonts preloaded: layout shift is now 0.
+- **IndexNow** now also runs after the monthly price job (bot pushes don't trigger workflows, so Bing never heard about price updates).

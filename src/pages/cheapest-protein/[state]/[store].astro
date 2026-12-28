@@ -6,7 +6,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CiteThis from '../../../components/CiteThis.astro';
 import { ogCard, OG_SIZE } from '../../../lib/og';
 import RecipeList from '../../../components/RecipeList.astro';
-import { rankStores, storeRank, leanness, usd, num, monthLabel, allRecipes, storeStats, storeInfo, rankUrl, stateSlug, states, stateUrl, getPlan } from '../../../lib/data';
+import { rankStores, storeRank, leanness, usd, num, checkedSpan, allRecipes, storeStats, storeInfo, rankUrl, stateSlug, states, stateUrl, getPlan } from '../../../lib/data';
 import { storeSlug } from '../../../lib/stores';
 
 
@@ -19,8 +19,7 @@ const info = storeInfo(id);
 const store = info.store;
 const siblings = (states().find((s) => s.market === info.market)?.ids ?? []).filter((x) => x !== id && storeRank(x).length >= 10);
 const rows = storeRank(id);
-const checked = rows.map((r) => r.checked).sort()[0];
-const month = monthLabel(checked);
+const month = checkedSpan(rows.map((r) => r.checked));
 const top = rows[0];
 const lean = rows.filter((r) => leanness(r.protein_share).key === 'lean');
 const firstOf = (g: string) => rows.find((r) => r.group === g);
@@ -35,8 +34,10 @@ const groups = [...new Set(rows.map((r) => r.group))];
 const clean = (n: string) => n.replace(/\s*\((?!dry\)|frozen\)|\d+ g drained\))[^)]*\)/gi, '').replace(/\s+/g, ' ').trim();
 const pct = (x: number | null) => (x == null ? '' : `${Math.round(x * 100)}%`);
 const url = rankUrl(id);
-const title = `Cheapest Protein at ${store}, ${info.state}: ${rows.length} Foods Ranked (${month.slice(0, 3)} ${month.split(' ')[1]})`;
-const description = `${top.name}: ${top.protein_per_dollar.toFixed(1)} g protein per $1, best of ${rows.length} ${store} staples ranked in ${info.city} (${month.slice(0, 3)} ${month.split(' ')[1]}).${lean[0] ? ` Cheapest lean protein: ${lean[0].name.toLowerCase()}.` : ''}`;
+// Stores with a full guide ("Cheapest Protein at Walmart") get a price-table title here, so the two pages don't compete for one search.
+const hasGuide = store === 'Walmart' || store === 'Aldi';
+const title = hasGuide ? `${store} ${info.city} Protein Prices: ${rows.length} Foods Compared` : `Cheapest Protein at ${store} ${info.city}: ${rows.length} Foods Ranked`;
+const description = `${top.name}: ${top.protein_per_dollar.toFixed(1)} g protein per $1, best of ${rows.length} ${store} staples ranked in ${info.city} (${month}).${lean[0] ? ` Cheapest lean protein: ${lean[0].name.toLowerCase()}.` : ''}`;
 
 const recipes = allRecipes().filter((r) => storeStats(r, id)).sort((a, b) => (storeStats(b, id)!.protein_g_per_dollar ?? 0) - (storeStats(a, id)!.protein_g_per_dollar ?? 0)).slice(0, 4);
 
@@ -71,7 +72,7 @@ const bestMeal = recipes[0];
 const bestMealStats = bestMeal ? storeStats(bestMeal, id) : undefined;
 const verdict = !myIndex ? '' : pctDiff >= 8 ? 'cheap' : pctDiff <= -8 ? 'expensive' : 'about average';
 const metaDesc = myIndex
-  ? `${top.name} is the best buy at ${top.protein_per_dollar.toFixed(1)} g protein per $1. ${store} ${info.city} ranks ${placeTxt} of ${ranked.length} US stores we track (${month.slice(0, 3)} ${month.split(' ')[1]}).`
+  ? `${top.name} is the best buy at ${top.protein_per_dollar.toFixed(1)} g protein per $1. ${store} ${info.city} ranks ${placeTxt} of ${ranked.length} US stores we track. Checked ${month}.`
   : description;
 const plain = (n: string) => n.replace(/\s*\([^)]*\)/g, '').toLowerCase();
 const city = (sid: string) => `${storeInfo(sid).store} (${storeInfo(sid).city})`;
@@ -87,7 +88,7 @@ const article = {
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: info.state, url: stateUrl(stateSlug(id)) }, { name: store, url }]} />
 
   <header class="head">
-    <h1>The cheapest protein at {store} in {info.state}</h1>
+    <h1>{hasGuide ? <>{store} protein prices in {info.city}</> : <>The cheapest protein at {store} in {info.city}</>}</h1>
     <p class="lede">
       {rows.length} everyday foods, ranked by how many grams of protein you get for each dollar at the till.
       Prices from {info.location}, checked {month}.
@@ -138,7 +139,7 @@ const article = {
         <strong>{pctDiff === 0 ? 'the same protein per dollar' : `${Math.abs(pctDiff)}% ${pctDiff > 0 ? 'more' : 'less'} protein per dollar`}</strong> {pctDiff === 0 ? 'as' : 'than'} the typical store on our list,
         which puts it <strong>{placeTxt} of the {ranked.length} stores</strong> we price (each in its own city, so local prices play a part).
         {ranked[0] && ranked[0].x !== id && <> The cheapest overall right now is <a href={rankUrl(ranked[0].x)}>{city(ranked[0].x)}</a>.</>}
-        {' '}See <a href="/cheapest-grocery-store-for-protein-by-state">every state side by side</a>.
+        {' '}See <a href="/cheapest-grocery-store-for-protein-by-state">every state side by side</a>, or the <a href="/cheapest-protein-sources">cheapest protein sources across all our stores</a>.
       </p>
       {bargains.length > 0 && (
         <p><strong>Where {store} beats other stores:</strong>{' '}

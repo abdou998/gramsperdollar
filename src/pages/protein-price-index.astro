@@ -77,8 +77,8 @@ const article = { '@context': 'https://schema.org', '@type': 'Article', headline
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Cheapest protein', url: '/cheapest-protein' }, { name: 'Protein Price Index', url: '/protein-price-index' }]} />
   <header class="head">
     <p class="kicker small">Updated monthly · {month}</p>
-    <h1>Protein Price Index</h1>
-    <p class="lede">What it costs to buy <strong>300 g of protein</strong> (30 g from each of 10 everyday foods) at {rows.length} real US supermarkets, checked every month.</p>
+    <h1>Protein Price Index: what 300 g of protein costs</h1>
+    <p class="lede">What it costs to buy <strong>300 g of protein</strong> (30 g from each of 10 everyday foods) at {rows.length} real US supermarkets. Kroger-owned stores are rechecked every month, the others every few months.</p>
   </header>
 
   <section class="facts" aria-labelledby="facts">
@@ -164,7 +164,7 @@ const article = { '@context': 'https://schema.org', '@type': 'Article', headline
       <li><strong>The basket:</strong> 30 g of protein from each of {basket.map((b, i) => <>{i > 0 && (i === basket.length - 1 ? ' and ' : ', ')}{low(food(b))}</>)}. Every store we track sells all 10.</li>
       <li><strong>Real stores, real shelf prices:</strong> one named store per chain per state, the store's own everyday brand, regular prices (not sales), whole packs. Meat is counted raw.</li>
       <li><strong>Protein</strong> from USDA FoodData Central or the product label.</li>
-      <li><strong>Monthly:</strong> prices are rechecked each month. A store's change is shown only when its prices were actually rechecked.</li>
+      <li><strong>When we check:</strong> Kroger-owned stores every month, the others every few months. Each row shows its own months. A store's change is shown only when its prices were actually rechecked.</li>
       <li><strong>Not a cost-of-living number.</strong> It's one store per chain in one city, so read each row as "this store", not the whole state.</li>
     </ul>
     <p>Want to check a product of your own? Use the <a href="/protein-per-dollar-calculator">protein per dollar calculator</a>.

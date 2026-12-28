@@ -4,6 +4,8 @@
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import bodyFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 
 interface Props {
   title: string;        // shown in Google results — keep under ~60 characters
@@ -41,6 +43,8 @@ const path = cleanPath;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : noindexFollow ? <meta name="robots" content="noindex, follow" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="max-image-preview:large" /></>}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -97,7 +101,8 @@ const path = cleanPath;
           <ul>
             <li><a href="/recipes">All recipes</a></li>
             <li><a href="/cheapest-protein">Cheapest protein by store</a></li>
-            <li><a href="/protein-price-index">Protein Price Index (monthly)</a></li>
+            <li><a href="/cheapest-protein-sources">Protein per dollar chart</a></li>
+            <li><a href="/protein-price-index">Protein Price Index</a></li>
             <li><a href="/protein-per-dollar-calculator">Protein per dollar calculator</a></li>
             <li><a href="/planner">Weekly meal planner</a></li>
             <li><a href="/guides">Guides</a></li>

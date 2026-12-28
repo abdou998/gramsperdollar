@@ -155,6 +155,25 @@ def main() -> None:
         card("cheapest-protein-at-walmart", f"Walmart · {mon}", f"Cheapest protein at Walmart: {len(rows)} foods ranked by protein per $1",
              [(plain(r["name"]), r["protein_per_dollar"], f"{r['protein_per_dollar']:.1f} g") for r in rows[:6]], "Grams of protein per $1, Walmart Houston")
 
+    # Aldi guide: same card as the Walmart one.
+    if "aldi-tx" in rank:
+        rows = rank["aldi-tx"]
+        card("cheapest-protein-at-aldi", f"Aldi · {month_label(max(r['checked'] for r in rows))}", f"Cheapest protein at Aldi: {len(rows)} foods ranked by protein per $1",
+             [(plain(r["name"]), r["protein_per_dollar"], f"{r['protein_per_dollar']:.1f} g") for r in rows[:6]], "Grams of protein per $1, Aldi Houston")
+
+    # Protein per dollar chart: the typical (median) store, foods sold at 5+ stores. Same rule as typicalFoods() in src/lib/data.ts.
+    foods: dict[str, list[dict]] = {}
+    for rows in rank.values():
+        for r in rows:
+            foods.setdefault(r["item"], []).append(r)
+    typical_foods = sorted(((statistics.median(x["protein_per_dollar"] for x in v), re.sub(r"\s*\((boneless|nonfat|extra firm|frozen raw)\)", "", v[0]["name"]))
+                            for v in foods.values() if len(v) >= 5), reverse=True)
+    chart = [(n, v, f"{v:.1f} g") for v, n in typical_foods]
+    card("cheapest-protein-sources", f"Protein per dollar chart · {mon}", f"The cheapest protein sources at {len(rank)} US supermarkets",
+         chart[:7], "Grams of protein per $1, typical store")
+    card("data-protein-per-dollar-chart", f"Protein per dollar chart · {mon}", "How much protein does $1 buy?",
+         chart, f"Typical price at {len(rank)} supermarkets", size=(1000, 1500), out=ROOT / "public" / "pins")
+
     # Houston head-to-head article.
     hou = [i for i in ("aldi-tx", "heb-tx", "walmart-tx") if i in cost]
     if len(hou) == 3:
@@ -191,7 +210,7 @@ def main() -> None:
          [(n, c, f"${c:.2f}") for c, n in cb], "Cost of 30 g protein, best store", best="min", **tall)
     card("data-protein-calculator", "Free calculator", "How much protein does $1 buy? Check any food in seconds",
          [(n, v, f"{v:.1f} g") for v, n in tb], "Best price found, g protein per $1", **tall)
-    print(f"wrote {len(list(OUT.glob('*.png')))} images to {OUT.relative_to(ROOT)} + 4 tall pins")
+    print(f"wrote {len(list(OUT.glob('*.png')))} images to {OUT.relative_to(ROOT)} + 5 tall pins")
 
 
 if __name__ == "__main__":
