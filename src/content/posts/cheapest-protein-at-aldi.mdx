@@ -1,0 +1,150 @@
+---
+title: "Cheapest Protein at Aldi: Foods Ranked by Protein per $1"
+description: "Which Aldi foods give the most protein per dollar? Real Houston Aldi prices, ranked, plus the few foods H-E-B, Walmart or Kroger sell cheaper."
+published: 2026-12-28
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+dataStores: [aldi-tx, heb-tx, walmart-tx, kroger-tx]
+---
+import RecipeList from '../../components/RecipeList.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { getPlan, storeRank, storeInfo, rankUrl, usd, leanness, monthLabel, allRecipes, storeStats, rankStores, compareTally, stateUrl } from '../../lib/data';
+
+export const A = 'aldi-tx';
+export const T = ['aldi-tx', 'heb-tx', 'walmart-tx', 'kroger-tx'];
+export const rows = storeRank(A);
+export const byItem = (id) => new Map(storeRank(id).map((r) => [r.item, r]));
+export const al = byItem(A);
+export const g = (item) => al.get(item);
+export const f1 = (x) => x.toFixed(1);
+export const low = (n) => n.replace(/\s*\((?!dry\)|canned\)|frozen\))[^)]*\)/gi, '').toLowerCase().replace(/\bgreek\b/g, 'Greek').replace(/^(.*) \((dry|canned|frozen)\)$/, '$2 $1');
+export const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const nm = (id) => storeInfo(id).store;
+export const yms = [...new Set(rows.map((r) => r.checked))].sort();
+export const span = yms.length === 1 ? monthLabel(yms[0]) : `${monthLabel(yms[0]).split(' ')[0]} to ${monthLabel(yms.at(-1))}`;
+export const top = rows.slice(0, 3);
+export const lean = rows.filter((r) => leanness(r.protein_share).key === 'lean');
+export const animal = rows.filter((r) => r.group === 'Meat and fish' || r.group === 'Dairy and eggs');
+
+export const t = compareTally(T);
+export const rowsA = t.rows.filter((r) => r.vals[A] != null);
+export const aWins = rowsA.filter((r) => r.winner === A);
+export const aLoses = rowsA.filter((r) => r.winner && r.winner !== A);
+export const aTies = rowsA.filter((r) => !r.winner);
+export const pctMore = (a, b) => Math.round((a / b - 1) * 100);
+
+export const allIds = rankStores().filter((s) => storeRank(s).length >= 10);
+export const maps = allIds.map((id) => [id, byItem(id)]);
+export const bestAnywhere = rows.filter((r) => maps.every(([id, m]) => id === A || !m.get(r.item) || m.get(r.item).protein_per_dollar < r.protein_per_dollar));
+
+export const chick = g('chicken breast');
+export const chickRow = rowsA.find((r) => r.item === 'chicken breast');
+export const perLb = (r) => r.price / r.pack_g * 453.6;
+export const chickBest = chickRow && chickRow.winner && chickRow.winner !== A ? byItem(chickRow.winner).get('chicken breast') : null;
+
+export const haul = ['chicken breast', 'egg whole', 'greek yogurt plain nonfat', 'black beans dry', 'peanut butter', 'rolled oats', 'tuna canned light drained'].map(g).filter(Boolean);
+export const haulCost = haul.reduce((a, r) => a + r.price, 0);
+export const haulProtein = Math.round(haul.reduce((a, r) => a + r.protein_per_pack, 0));
+
+export const meals = allRecipes().filter((r) => storeStats(r, A)?.protein_g_per_dollar).sort((a, b) => storeStats(b, A).protein_g_per_dollar - storeStats(a, A).protein_g_per_dollar).slice(0, 4);
+export const noLentils = !al.has('red lentils');
+export const plan = getPlan('january-cut');
+export const planBest = T.filter((id) => plan.stores[id]).sort((a, b) => plan.stores[a].cost_per_day - plan.stores[b].cost_per_day)[0];
+export const noWhey = !al.has('whey protein isolate');
+
+If you want the most protein for your money at Aldi, the short answer is:
+**{low(top[0].name)} ({f1(top[0].protein_per_dollar)} g of protein per $1), {low(top[1].name)} and {low(top[2].name)}**
+are the cheapest, and the best-value animal protein is **{low(animal[0].name)}** at {f1(animal[0].protein_per_dollar)} g per $1.
+Against H-E-B, Walmart and Kroger in the same city, Aldi gives the most protein per dollar on **{aWins.length} of {rowsA.length} foods**.
+
+We priced {rows.length} everyday protein foods at one real Aldi in Houston, always Aldi's own brand at the regular price,
+and worked out how many grams of protein each dollar buys. Prices were checked {span}.
+
+## The short answer
+
+- **Cheapest protein overall:** {list(top.map((r) => `${low(r.name)} (${f1(r.protein_per_dollar)} g per $1)`))}.
+  Cheap, but most of their calories are carbs or fat.
+- **Cheapest animal protein:** {low(animal[0].name)} ({f1(animal[0].protein_per_dollar)} g per $1), then {low(animal[1].name)} and {low(animal[2].name)}.
+- **Cheapest lean protein** (at least half the calories from protein): **{low(lean[0].name)}** at {f1(lean[0].protein_per_dollar)} g per $1,
+  or {usd(lean[0].cost_per_30g)} for 30 g of protein. {lean[1] && <>{low(lean[1].name)} is right behind at {f1(lean[1].protein_per_dollar)} g per $1.</>}
+- **Aldi vs the rest of Houston:** Aldi wins {aWins.length} of {rowsA.length} foods{aLoses.length > 0 && <>. It loses on {list(aLoses.map((r) => `${low(r.name)} (${nm(r.winner)})`))}</>}{aTies.length > 0 && <>, with {aTies.length} {aTies.length === 1 ? 'tie' : 'ties'}</>}.
+- **A {usd(haulCost)} basket** of seven Aldi staples gives you about **{haulProtein.toLocaleString('en-US')} g of protein** (more below).
+
+## All {rows.length} foods, ranked
+
+Higher is better: grams of protein for each $1 at the till. Prices from {storeInfo(A).location}.
+
+<ol class="wm-rank">
+  {rows.map((r) => (
+    <li>
+      <strong>{r.name}</strong> · {f1(r.protein_per_dollar)} g per $1
+      <span class="muted"> · 30 g protein costs {usd(r.cost_per_30g)} · {leanness(r.protein_share).key === 'lean' ? 'lean' : leanness(r.protein_share).label.toLowerCase()}</span>
+    </li>
+  ))}
+</ol>
+
+The full table, with pack sizes, product links and filters, is on our
+<a href={rankUrl(A)}>Aldi Houston protein ranking</a>.
+{noWhey && <> Aldi's whey powder is a blend rather than a straight isolate, so we leave it off the ranking.</>}
+
+## Lean protein at Aldi
+
+Beans, peanut butter and oats are cheap protein, but you eat a lot of carbs or fat to get it. If you're cutting, or just want
+protein without many extra calories, these are the Aldi foods where at least half the calories are protein, cheapest first:
+
+<ol>
+  {lean.map((r) => <li><strong>{r.name}</strong>: {f1(r.protein_per_dollar)} g per $1 ({usd(r.cost_per_30g)} for 30 g of protein, {Math.round(r.protein_share * 100)}% of calories from protein)</li>)}
+</ol>
+
+{lean.length >= 3 && <p>The top three are close: {list(lean.slice(0, 3).map((r) => low(r.name)))} all cost between {usd(Math.min(...lean.slice(0, 3).map((r) => r.cost_per_30g)))} and {usd(Math.max(...lean.slice(0, 3).map((r) => r.cost_per_30g)))} for 30 g of protein, so buy whichever suits the meal.</p>}
+
+## Aldi vs H-E-B, Walmart and Kroger in Houston
+
+All four stores are in Houston, so this is a fair, like-for-like comparison. Of the {rowsA.length} foods priced at Aldi and
+at least one of the others, **Aldi gives the most protein per dollar on {aWins.length}**.
+
+{bestAnywhere.length > 0 && <p>It's not just a Houston thing. Of the {allIds.length} stores we price across several states, this Aldi beats every one of them on <strong>{bestAnywhere.length} of its {rows.length} foods</strong>, including {list(bestAnywhere.slice(0, 4).map((r) => low(r.name)))}.</p>}
+
+{aLoses.length > 0 && <p><strong>Where Aldi loses:</strong></p>}
+
+{aLoses.length > 0 && <ul>
+  {aLoses.map((r) => <li><strong>{r.name}:</strong> {nm(r.winner)} gives {f1(r.vals[r.winner])} g per $1 against Aldi's {f1(r.vals[A])} g{pctMore(r.vals[r.winner], r.vals[A]) >= 1 && <> ({pctMore(r.vals[r.winner], r.vals[A])}% more)</>}.</li>)}
+</ul>}
+
+{chickBest && <p>Chicken breast is the one that matters. Aldi charged {usd(perLb(chick))} a pound, while {nm(chickRow.winner)}'s works out at {usd(perLb(chickBest))} a pound.{chick.product.includes("family pack isn't listed") && <> Aldi's bigger family pack wasn't listed online when we checked, so we priced the regular pack. A bigger pack in store may work out cheaper.</>} If chicken breast is your main protein, it's worth buying it at {nm(chickRow.winner)} and the rest at Aldi.</p>}
+
+For the full three-way breakdown with a week of meals, see <a href="/aldi-vs-heb-vs-walmart-houston">Aldi vs H-E-B vs Walmart in Houston</a>,
+the <a href={stateUrl('texas')}>Texas store comparison</a>, or the <a href="/cheapest-protein">ranking of every store we price</a>.
+
+## A {usd(haulCost)} Aldi protein basket
+
+Seven Aldi staples, regular prices at the Houston store:
+
+<ul>
+  {haul.map((r) => <li>{r.product.replace(/\s*\([^)]*\)/g, '').replace(/,\s*per lb$/, ', 1 lb')}: {usd(r.price)}, {Math.round(r.protein_per_pack)} g protein</li>)}
+</ul>
+
+**Total: {usd(haulCost)} for about {haulProtein.toLocaleString('en-US')} g of protein.** At 140 g of protein a day that's
+roughly {Math.round(haulProtein / 140)} days' worth, or about {usd(haulCost / (haulProtein / 140))} a day,
+before you add vegetables and other basics. The chicken, yogurt and tuna do the lean work; the beans, oats and peanut butter
+keep the cost down.
+
+## What to cook with it
+
+These recipes are costed at the same Aldi, best protein per dollar first:
+
+<RecipeList recipes={meals} store={A} />
+
+{noLentils && !plan.stores[A] && <p>Our <a href="/cheap-high-protein-meal-plan-for-cutting">7-day meal plan</a> isn't costed at Aldi, because its one-pot dinner needs dry red lentils and Aldi's site didn't list any. {planBest && <> If you want a full week in one trip, {nm(planBest)} was the cheapest Houston store for it at {usd(plan.stores[planBest].cost_per_day)} a day.</>}</p>}
+
+## How we priced it
+
+- **One real store:** {storeInfo(A).location}, using {storeInfo(A).source} prices for that store, checked {span}.
+  {storeInfo(A).note} Your Aldi may differ a little, and Aldis in other states may differ more.
+- **Aldi's own brands, regular price.** Weekly specials and Aldi Finds aren't included.
+- **Whole pack, as sold.** Meat, beans, rice and oats are counted raw or dry. Protein numbers come from USDA FoodData Central
+  or the product label.
+- Prices change. We recheck regularly and date every number.
+
+<CiteThis title="Cheapest Protein at Aldi: Foods Ranked by Protein per $1" path="/cheapest-protein-at-aldi" />
