@@ -1,0 +1,100 @@
+---
+// Bone-in or boneless: which is cheaper per pound of cooked meat? The reader's own prices, USDA yields.
+// Link: ?bonein=thighs&boneless=thighs&boneless_price=3.99&bonein_price=1.99&skin=1
+import ToolPage from '../components/ToolPage.astro';
+import { boneIn, boneless } from '../lib/chickencuts';
+import { cookFoods, storesPriced } from '../lib/cooked';
+import { usd } from '../lib/data';
+const price = (item: string) => cookFoods.find((f) => f.item === item)!.perLb;
+const bl = boneless.map((b) => ({ ...b, price: price(b.item) }));
+const [bt, bb] = bl, thigh = boneIn[0];
+const max = (b: { meat: number }, x: { meat: number; price: number }) => b.meat / x.meat * x.price;
+const pct = (b: { meat: number }, x: { meat: number }) => Math.round(b.meat / x.meat * 100);
+const oz = (x: number) => Math.round(x * 16 * 10) / 10;
+---
+<ToolPage path="/bone-in-vs-boneless-chicken-calculator" name="Bone-in vs boneless chicken"
+  title="Bone-In vs Boneless Chicken: Which Is Cheaper?"
+  description={`Bone-in chicken thighs only save you money below about ${pct(thigh, bt)}% of the boneless price. Type in your two prices and see the real cost per pound of cooked meat.`}
+  features={['Cost per pound of cooked chicken', 'Bone-in vs boneless break-even price', 'Meat from 1 lb of thighs, breasts, drumsticks, wings or a whole chicken']}>
+  <h1>Bone-in vs boneless chicken: which is cheaper?</h1>
+  <p class="lede">Bone-in thighs only save you money if they cost less than about <strong>{pct(thigh, bt)}% of the boneless price</strong>. The rest is bone, skin and trimmings.</p>
+
+  <form id="calc" novalidate data-typical={JSON.stringify(Object.fromEntries(bl.map((b) => [b.id, b.price.toFixed(2)])))}>
+    <div class="in">
+      <label class="f">Boneless <select id="bl">{bl.map((b) => <option value={b.id}>{b.name}</option>)}</select></label>
+      <label class="f">Boneless price per lb ($) <input id="blp" type="number" min="0" step="0.01" inputmode="decimal" value={bt.price.toFixed(2)} /></label>
+    </div>
+    <div class="in">
+      <label class="f">Bone-in <select id="bi">{boneIn.map((b) => <option value={b.id}>{b.name}</option>)}</select></label>
+      <label class="f">Bone-in price per lb ($) <input id="bip" type="number" min="0" step="0.01" inputmode="decimal" placeholder="optional" /></label>
+    </div>
+    <label class="check"><input type="checkbox" id="skin" /> I eat the skin</label>
+    <div class="out" id="out" aria-live="polite">
+      <p class="big">Buy bone-in under {usd(max(thigh, bt))} a lb</p>
+      <p>Above that, boneless at {usd(bt.price)} gives you more meat for your money.</p>
+    </div>
+    <p class="share"><button type="button" data-share>Copy a link to this answer</button> <span data-msg aria-live="polite"></span></p>
+  </form>
+
+  <section aria-labelledby="meat">
+    <h2 id="meat">How much meat do you get from 1 lb of chicken?</h2>
+    <table>
+      <thead><tr><th scope="col">1 lb of…</th><th scope="col" class="num">Cooked meat</th><th scope="col" class="num">With skin</th></tr></thead>
+      <tbody>
+        {[...bl].reverse().map((b) => <tr><th scope="row">{b.name}</th><td class="num">{oz(b.meat)} oz</td><td class="num">n/a</td></tr>)}
+        {[...boneIn].sort((a, b) => b.meat - a.meat).map((b) => <tr><th scope="row">{b.name}</th><td class="num">{oz(b.meat)} oz</td><td class="num">{oz(b.skin)} oz</td></tr>)}
+      </tbody>
+    </table>
+    <p class="note">What's missing is bone, skin, trimmed fat and the water that cooks off.</p>
+  </section>
+
+  <section aria-labelledby="max">
+    <h2 id="max">The most you should pay for bone-in</h2>
+    <p>At the prices we track, boneless thighs are {usd(bt.price)} a pound and boneless breasts {usd(bb.price)}. To beat them, bone-in has to cost less than this:</p>
+    <table>
+      <thead><tr><th scope="col">Bone-in cut</th><th scope="col" class="num">To beat boneless thighs</th><th scope="col" class="num">To beat boneless breasts</th></tr></thead>
+      <tbody>{boneIn.map((b) => <tr><th scope="row">{b.name}</th><td class="num">{usd(max(b, bt))} ({pct(b, bt)}%)</td><td class="num">{usd(max(b, bb))} ({pct(b, bb)}%)</td></tr>)}</tbody>
+    </table>
+    <p class="note">Prices per pound, eating the meat without the skin. The boneless prices are the middle ones across the {storesPriced} US stores we track.</p>
+  </section>
+
+  <section aria-labelledby="how" class="prose">
+    <h2 id="how">Good to know</h2>
+    <ul>
+      <li><strong>The numbers:</strong> the USDA Food Buying Guide, which lists how much cooked meat you get from a pound of each cut.</li>
+      <li><strong>Boneless thighs are counted trimmed.</strong> If you cook them as they come, you get more meat, and bone-in thighs need to be under about {Math.round(thigh.meat / (0.63 / 0.88) * 100)}% of the boneless price.</li>
+      <li><strong>Bones aren't worthless.</strong> If you make stock with them, bone-in is a better deal than it looks here.</li>
+      <li>We don't track bone-in prices, so use the ones on your store's shelf.</li>
+    </ul>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}<a href="?bonein=thighs&bonein_price=1.99&boneless=thighs&boneless_price=3.99">?bonein=thighs&amp;bonein_price=1.99&amp;boneless=thighs&amp;boneless_price=3.99</a>.</p>
+    <p>Next: <a href="/raw-to-cooked-chicken-calculator">work out how much raw chicken to cook</a>, or <a href="/recipes/main/chicken">pick a chicken recipe</a>.</p>
+  </section>
+</ToolPage>
+<script>
+  import { boneIn, boneless } from '../lib/chickencuts';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const bl = $<HTMLSelectElement>('bl'), bi = $<HTMLSelectElement>('bi'), blp = $<HTMLInputElement>('blp'), bip = $<HTMLInputElement>('bip'), skin = $<HTMLInputElement>('skin');
+  const usd = (n: number) => `$${n.toFixed(2)}`;
+  function draw(write = true) {
+    const x = boneless.find((b) => b.id === bl.value)!, b = boneIn.find((c) => c.id === bi.value)!, p = parseFloat(blp.value), q = parseFloat(bip.value);
+    const y = skin.checked ? b.skin : b.meat;
+    if (!(p > 0)) { $('out').innerHTML = '<p>Type the boneless price to see the most you should pay for bone-in.</p>'; return; }
+    const cut = p * y / x.meat;
+    if (q > 0) {
+      const A = q / y, B = p / x.meat, less = Math.round(Math.abs(1 - Math.min(A, B) / Math.max(A, B)) * 100);
+      $('out').innerHTML = `<p class="big">${less < 1 ? "It's a tie" : `${A < B ? 'Bone-in' : 'Boneless'} is ${less}% cheaper`}</p><p>Cooked meat costs ${usd(A)} a lb from bone-in and ${usd(B)} a lb from boneless. Bone-in wins below ${usd(cut)}.</p>`;
+    } else $('out').innerHTML = `<p class="big">Buy bone-in under ${usd(cut)} a lb</p><p>Above that, boneless at ${usd(p)} gives you more meat for your money.</p>`;
+    if (write) history.replaceState(null, '', `?bonein=${b.id}${q > 0 ? `&bonein_price=${q}` : ''}&boneless=${x.id}&boneless_price=${p}${skin.checked ? '&skin=1' : ''}`);
+  }
+  const typical: Record<string, string> = JSON.parse($('calc').dataset.typical ?? '{}');
+  const q = new URLSearchParams(location.search);
+  if (boneIn.some((b) => b.id === q.get('bonein'))) bi.value = q.get('bonein')!;
+  if (boneless.some((b) => b.id === q.get('boneless'))) { bl.value = q.get('boneless')!; blp.value = typical[bl.value] ?? blp.value; }
+  if (parseFloat(q.get('boneless_price') ?? '') > 0) blp.value = q.get('boneless_price')!;
+  if (parseFloat(q.get('bonein_price') ?? '') > 0) bip.value = q.get('bonein_price')!;
+  skin.checked = q.get('skin') === '1';
+  draw(false);
+  // Changing the boneless cut swaps in its typical price, unless the reader has typed their own.
+  bl.addEventListener('change', () => { if (Object.values(typical).includes(blp.value)) { blp.value = typical[bl.value]; draw(); } });
+  $('calc').addEventListener('input', () => draw());
+</script>

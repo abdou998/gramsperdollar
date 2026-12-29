@@ -1,0 +1,58 @@
+---
+// Shared frame for the small tools: breadcrumb, title, one-line answer, then the calculator and its tables. Styles live here so the tools match.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { ogCard, OG_SIZE } from '../lib/og';
+interface Props { path: string; title: string; description: string; name: string; features: string[] }
+const { path, title, description, name, features } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name, url, applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, description, featureList: features,
+  publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site!.href },
+};
+---
+<Base title={title} description={description} jsonLd={[ld]} image={ogCard(path.slice(1), Astro.site!)} imageSize={OG_SIZE}>
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name, url: path }]} />
+  <div class="tool"><slot /></div>
+</Base>
+<script>
+  // "Copy a link" button on every tool: the numbers are already in the address.
+  document.querySelector('.tool [data-share]')?.addEventListener('click', async () => {
+    const m = document.querySelector('.tool [data-msg]')!;
+    try { await navigator.clipboard.writeText(location.href); m.textContent = 'Link copied.'; } catch { m.textContent = 'Copy it from the address bar.'; }
+  });
+  document.querySelector('.tool form')?.addEventListener('submit', (e) => e.preventDefault());
+</script>
+<style is:global>
+  .tool h1 { font-size: var(--step-3); margin-bottom: 0.6rem; }
+  .tool .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); margin: 0; }
+  .tool form { display: grid; gap: 1.25rem; max-width: 40rem; margin: 1.75rem 0 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .tool .in { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; align-items: end; }
+  .tool .in.two { grid-template-columns: 1fr 1fr; }
+  .tool .f { display: grid; gap: 0.35rem; font-weight: 600; min-width: 0; }
+  .tool .f.wide { grid-column: 1 / -1; }
+  .tool .f select, .tool .f input { font: inherit; font-weight: 400; color: var(--ink); width: 100%; min-width: 0; border: 1.5px solid var(--basil); border-radius: 10px; text-overflow: ellipsis; }
+  .tool .f input { background: var(--paper); padding: 0.55rem 0.8rem; }
+  .tool .pair { display: grid; grid-template-columns: 1fr 4.75rem; gap: 0.4rem; }
+  .tool fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .tool legend { font-weight: 600; margin-bottom: 0.35rem; padding: 0; }
+  .tool fieldset label, .tool .check { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 1.75rem; cursor: pointer; }
+  .tool fieldset input, .tool .check input { accent-color: var(--basil); width: 1.1rem; height: 1.1rem; margin: 0; }
+  .tool .out { padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .tool .big { margin: 0; font-family: var(--display); font-weight: 750; font-size: var(--step-2); line-height: 1.2; }
+  .tool .out p { margin: 0.35rem 0 0; }
+  .tool .share { margin: 0; font-size: var(--step--1); }
+  .tool .share button { font: inherit; background: none; border: 0; padding: 0.2rem 0; color: var(--basil); text-decoration: underline; cursor: pointer; }
+  .tool section { margin-top: 3rem; max-width: 40rem; }
+  .tool section h2 { margin: 0 0 1rem; }
+  .tool .prose a { overflow-wrap: anywhere; }
+  .tool table { font-size: var(--step-0); }
+  .tool thead th { white-space: normal; vertical-align: bottom; }
+  .tool tbody th { font-family: var(--body); font-weight: 500; }
+  .tool th, .tool td { padding: 0.6rem 0; }
+  .tool th + th, .tool td { padding-left: 0.75rem; }
+  .tool .note { font-size: var(--step--1); color: var(--muted); margin-top: 0.9rem; }
+  @media (max-width: 34rem) { .tool form { padding: 1.1rem; } }
+  @media (max-width: 24rem) { .tool table { font-size: var(--step--1); } .tool th + th, .tool td { padding-left: 0.4rem; } }
+</style>

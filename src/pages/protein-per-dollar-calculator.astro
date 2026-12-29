@@ -32,7 +32,7 @@ const chicken = foods.find((r) => r.item === 'chicken breast')!;
 const tub = storeRank('walmart-ca').find((r) => r.item === 'whey protein isolate')!;
 const TUB_G = 20 * 25;
 
-const title = 'Protein per Dollar Calculator: Compare Any Food';
+const title = 'Protein per Dollar Calculator: Cost per Gram of Protein';
 const description = 'Free calculator: enter the price and the protein on the label to get the cost per gram of protein, grams per $1 and if it is a good price. Compare 3 products.';
 const ld = {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Protein per dollar calculator',
@@ -109,7 +109,7 @@ const ld = {
     <ul>
       <li><strong>Use the whole pack price</strong>, what you pay at the checkout.</li>
       <li><strong>Don't mix raw and cooked.</strong> Labels on raw meat are for raw weight. <a href="/raw-to-cooked-chicken-calculator">Convert raw to cooked here</a>.</li>
-      <li><strong>Cheap isn't always lean.</strong> Beans and peanut butter are great value, but most of their calories are carbs or fat.</li>
+      <li><strong>Cheap isn't always lean.</strong> Beans and peanut butter are great value, but most of their calories are carbs or fat. <a href="/protein-to-calorie-ratio-calculator">Check the protein to calorie ratio</a>.</li>
     </ul>
     <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}
       <a href="?price=39.99&servings=30&protein=25">?price=39.99&amp;servings=30&amp;protein=25</a> or{' '}

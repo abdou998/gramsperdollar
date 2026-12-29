@@ -37,6 +37,10 @@ Same city only. Read every product pair first and list the unfair ones in `skip`
 - Is Aldi cheaper than Walmart (Houston): big demand, but FinanceBuzz and MoneyLion already cover it well. Do it after the first two show results.
 - H-E-B vs Kroger, Aldi vs Kroger, Kroger vs Walmart prices: ON HOLD until the owner has read Kroger's API terms (developer.kroger.com/terms).
 
+### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
+- Done 29 Dec 2026: /drained-ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
+- Next: How much chicken for meal prep
+
 ### Waiting for prices (don't write until the data is in)
 - Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.
 - Cheapest protein powder per gram of protein: price 10+ tubs, including big ones (Google suggests it "per gram of protein", "per serving" and "per dollar").

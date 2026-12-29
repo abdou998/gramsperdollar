@@ -313,4 +313,11 @@ in the HTML without JavaScript, (3) needs no sign-up, and (4) can be linked with
 - `/protein-per-dollar-calculator`: rebuilt cleaner; says if a price is good against the stores we track. `?price=39.99&servings=30&protein=25`, `?price=8.99&size=3&unit=lb&food=chicken-breast`
 - `/tools` lists them all. New Pinterest chart: `public/pins/data-raw-to-cooked-chicken.png`.
 - Whether AI assistants pick them up can't be promised or measured directly: watch Search Console (AI Overview impressions) and Cloudflare referrers.
-- Cloudflare > Security > Settings > Bot traffic must keep Search and Agent on "Allow", or ChatGPT and others can't show the site.
+- Cloudflare AI bot settings: confirmed 29 Dec 2026 (Search, Training and Agents on Allow; Bot fight mode and AI Labyrinth off). Done, no need to ask the owner again.
+
+## Update 29 Dec 2026 (evening): three more tools
+- `/drained-ground-beef-calories-calculator` (data and sources in `src/lib/beef.ts`), `/protein-to-calorie-ratio-calculator` (reads `data/nutrition.csv`),
+  `/bone-in-vs-boneless-chicken-calculator` (USDA yields in `src/lib/chickencuts.ts`; the reader types the bone-in price because we don't track it).
+- They share `src/components/ToolPage.astro` (frame, schema, copy-link button, styles). Use it for any new tool.
+- Raw to cooked: ground beef yield corrected from 74% to 67% (drained crumbles).
+- `make_og.py` also draws their share cards and three tall Pinterest charts (`public/pins/data-*.png`).
