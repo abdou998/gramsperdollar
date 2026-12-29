@@ -7,6 +7,7 @@ export const foods = data as unknown as Food[];
 export type Line = {
   text: string; status: 'ok' | 'check' | 'unknown' | 'noamount' | 'skip';
   food?: Food; grams: number; buy: number; why?: string; k: number; p: number; c: number; f: number; cost?: number;
+  own?: boolean; // calories and protein typed from a label
 };
 
 const G: Record<string, number> = { g: 1, kg: 1000, oz: 28.35, lb: 453.6, mg: 0.001 };
@@ -39,23 +40,25 @@ ground cracked toasted roasted grilled baked boiled steamed sauteed rotisserie s
 canned can tin jar jarred bottled package packaged bag box each total weight weighed yellow white red green brown purple orange black golden colored mixed new old old-fashioned quick instant long short grain long-grain medium-grain short-grain thawed defrosted
 fire-roasted no added sugar all purpose all-purpose creamy smooth crunchy chunky light dark mild medium sharp aged block fat full full-fat free-range cage-free pasture-raised grass-fed wild wild-caught farmed fillet fillets filet filets steak steaks breast loin cutlets tender tenders
 matchsticks wedges rings rounds coins ribbons spears tips tops ends crumbled flaked mashed pureed puréed juiced zested squeezed fried pan-fried seasoned per person serving servings size sized inch inches from juice zest if using such not into then them it
-gluten-free gf vegan-friendly kosher non-gmo dash pinch handful drizzle splash spray garnish serving topping sprinkle`.split(/\s+/));
+gluten-free gf vegan-friendly kosher non-gmo dash pinch handful drizzle splash spray garnish serving topping sprinkle loosely tightly san marzano jumbo thumb`.split(/\s+/));
 // Words that make it a different food: without a match of its own, we don't count it.
-const OTHER = new Set(`oat cashew hazelnut macadamia pea hemp goat goats sheep vegan plant-based plantbased dairy-free imitation veggie vegetarian meatless beyond impossible sugar-free sugarfree keto low-carb zero-calorie carb-balance cassava semolina rye buckwheat spelt teff coconut almond
+const OTHER = new Set(`oat cashew hazelnut macadamia pea hemp goat goats sheep slider mini vegan plant-based plantbased dairy-free imitation veggie vegetarian meatless beyond impossible sugar-free sugarfree keto low-carb zero-calorie carb-balance cassava semolina rye buckwheat spelt teff coconut almond
 sunflower pumpkin cookie apple apricot mango chocolate caramel vanilla strawberry maple candied sweetened condensed evaporated powdered freeze-dried dehydrated smoked pickled fermented cured corned stuffed breaded battered marinated flavored lentil chickpea edamame protein collagen casein pudding duck goose quail bison venison elk turkey chicken beef pork lamb
 cauliflower zucchini konjac shirataki sorghum pistachio walnut pecan peanut tomato onion garlic egg cheese honey lemon lime orange butter milk cream rice corn potato bean soy tofu`.split(/\s+/));
 const COOKED = /\b(cooked|leftover|rotisserie|roasted|grilled|baked|boiled|steamed|poached|smoked)\b/, NOTCOOKED = /\b(uncooked|raw|dry|dried|to cook|before cooking)\b/;
 
 type Hit = { food: Food; alias: string; at: number };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const index: { food: Food; alias: string; re: RegExp; i: number }[] = foods.flatMap((food, i) => food.a.map((alias) => ({ food, alias, i, re: new RegExp(`(?:^|[^a-z0-9é%/-])${esc(alias)}(?![a-z0-9é-])`, 'g') })))
-  .sort((a, b) => b.alias.split(' ').length - a.alias.split(' ').length || b.alias.length - a.alias.length);
+type Entry = { food: Food; alias: string; re: RegExp; i: number };
+let index: Entry[] | undefined; // built on first use: a page that only shows its example never pays for it
+const names = (): Entry[] => (index ??= foods.flatMap((food, i) => food.a.map((alias) => ({ food, alias, i, re: new RegExp(`(?:^|[^a-z0-9é%/-])${esc(alias)}(?![a-z0-9é-])`, 'g') })))
+  .sort((a, b) => b.alias.split(' ').length - a.alias.split(' ').length || b.alias.length - a.alias.length));
 
 function match(t: string, want: string, volume: boolean): Hit | undefined {
   // Longest name in the phrase wins, then the one nearest the end ("tomato sauce", "chicken broth"), then the right state (dry, cooked, canned).
   let best: Hit | undefined, len = 0;
   const all: (Hit & { words: number; i: number })[] = [];
-  for (const x of index) {
+  for (const x of names()) {
     const words = x.alias.split(' ').length;
     if (len && words < len) break;
     x.re.lastIndex = 0;
@@ -85,7 +88,7 @@ export function weigh(l: Line, food: Food, grams: number, buy = grams): Line {
 export function parseLine(raw: string): Line {
   const text = raw.trim();
   let t = text.toLowerCase().replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, (x) => ` ${FRAC[x]} `).replace(/⁄/g, '/').replace(/[–—]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
-    .replace(/^[\s*•·▢☐□✓\-–]+/, '').replace(/^\[\s?[x ]?\]\s*/, '').replace(/^\d+[.)]\s+(?=[\da-z])/, '').replace(/(\d)\s*-\s*(\d+\/\d+)/g, '$1 $2').replace(/(\d),(\d{3})/g, '$1$2').replace(/\*+/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/^[\s*•·▢☐□✓\-–]+/, '').replace(/^\[\s?[x ]?\]\s*/, '').replace(/^\d+[.)]\s+(?=[\da-z])/, '').replace(/(\d)\s*-\s*(\d+\/\d+)/g, '$1 $2').replace(/(\d),(\d{3})/g, '$1$2').replace(/\*+/g, '').replace(/\b(sugar|dairy|gluten) free\b/g, '$1-free').replace(/\b(low|zero) (carb|calorie)\b/g, '$1-$2').replace(/\bplant based\b/g, 'plant-based').replace(/\s+/g, ' ').trim()
     .replace(/^(?:optional|to serve|for serving|garnish|toppings?)\s*:\s*/, '').replace(/^(an?|one|two|three|four|five|six)\s+(?=\d)/, (_, w) => `${COUNT[w]} `)
     // "juice of 1 lime", "zest of 1 lemon", "handful of spinach", "2 x 400g tins", "200g/7oz", "1T", "1 c."
     .replace(/^(?:the )?(?:freshly squeezed )?(juice|zest|grated zest) (?:of|from) (.+)$/, (_, w, r) => `${/^[\d]|^(an?|one|two|half) /.test(r) ? '' : '1 '}${r.replace(/s\b(?=\W*$)/, '')} ${w.replace('grated ', '')}`)
@@ -141,7 +144,7 @@ export function parseLine(raw: string): Line {
   // 3. The food. First the part before the comma, then the whole line.
   const whole = t.replace(/[@"]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!whole) return blank(text, 'unknown', "We can't see a food on this line.");
-  const first = t.split(/,| - |@$| for (?:the |serving|garnish|frying|topping|dusting|greasing|drizzling)/)[0].replace(/[@"]/g, ' ').replace(/\s+/g, ' ').trim();
+  const first = t.split(/,| - |@$| (?:mixed|whisked|dissolved|combined) (?:with|in|into) | for (?:the |serving|garnish|frying|topping|dusting|greasing|drizzling)/)[0].replace(/[@"]/g, ' ').replace(/\s+/g, ' ').trim();
   const canned = unit === 'can' || /\bcanned\b|\btinned\b/.test(whole), state = `${whole} ${aside}`;
   const want = canned ? 'canned' : noteRaw && !grams ? 'raw' : COOKED.test(state) && !NOTCOOKED.test(state) ? 'cooked' : /\b(dry|dried|uncooked)\b/.test(state) ? 'dry' : '';
   const vol = cups > 0 && !note;
@@ -154,7 +157,7 @@ export function parseLine(raw: string): Line {
   // A cup of chicken or beef only makes sense cooked.
   if (vol && !food.u?.cup) { const alsoCooked = foods.find((f) => f.s === 'cooked' && f.u?.cup && f.a.includes(hit!.alias)); if (alsoCooked) { food = alsoCooked; } }
   const start = part.indexOf(hit.alias), rest = [...part.slice(0, start).split(/[^a-z0-9%é'-]+/), '|', ...part.slice(start + hit.alias.length).split(/[^a-z0-9%é'-]+/)].filter(Boolean);
-  const bar = rest.indexOf('|'), strange = (w: string) => !PLAIN.has(w) && !/^\d/.test(w) && w.length > 1;
+  const bar = rest.indexOf('|'), kin = new Set(food.a.flatMap((a) => a.split(' '))), strange = (w: string) => !PLAIN.has(w) && !kin.has(w) && !/^\d/.test(w) && w.length > 1;
   const before = rest.slice(0, bar), after = rest.slice(bar + 1);
   // A new word after the food ("chicken nuggets") makes it something else. Describing words ("tightly packed") don't.
   const noun = (w: string) => strange(w) && !/(ed|ly|ing|en)$/.test(w);

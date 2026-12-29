@@ -336,3 +336,12 @@ Titles and headings now use the words people type. Check volume first; autocompl
 - Don't copy their links: about 155 of grocerychop's 224 linking sites are spam-like. The real ones came from seasonal price studies (ConsumerAffairs linked their holiday baking study), store comparisons and app lists.
   Our version: one short price study a month with a news reason (New Year, Super Bowl on 14 February, Easter on 28 March).
 - List pages (`/recipes/meal/*`, `/recipes/main/*`, `/recipes/cost/*`) only have 160 to 240 words each. Improve those before writing articles on the same searches.
+
+## Update 29 Dec 2026 (late): recipe calorie calculator, tofu fix
+- `/recipe-calorie-calculator`: paste a recipe, get calories, protein, carbs, fat and cost per serving. Main search "recipe calorie calculator" (22,200 US searches a month).
+  `?recipe=2 eggs;1 cup milk&servings=2&store=aldi-tx`
+- Foods it knows by name: `data/recipe_foods.psv` → `tools/make_foods.py` → `src/data/recipe_foods.json`, plus `public/data/usda-foods.json` (8,440 foods, loaded only when someone searches).
+  To add a food or another word for one, edit the .psv and run the script (needs the USDA files: `npm pack fda-nutrient-database`).
+- Reading a line: `src/lib/recipe.ts`. **Never guess silently:** unknown foods are left out and shown, doubtful ones carry a note. Tested on about 330 ingredient lines and against our own recipes (within 5% once optional ingredients are matched).
+- **Tofu was wrong.** `data/nutrition.csv` had 17.3 g of protein per 100 g (a denser tofu in USDA). The packs we price say 9 g per 85 g, so it's now 10.6 g. Tofu drops from about 7th to 14th at most stores. The Protein Price Index doesn't use tofu, so it's unchanged.
+

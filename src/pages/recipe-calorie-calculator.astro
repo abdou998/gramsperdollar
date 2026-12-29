@@ -72,13 +72,16 @@ const pot = 1800, bowl = 500;
   const { prices, names, usda: count } = JSON.parse($('data').textContent!) as { prices: Record<string, Record<string, number>>; names: Record<string, string>; usda: string };
   const box = $<HTMLTextAreaElement>('recipe'), serv = $<HTMLInputElement>('servings'), store = $<HTMLSelectElement>('store'), body = $('rows');
   // What the reader corrected, kept by the text of the line so it survives edits to other lines.
-  const fix = new Map<string, { food?: Food; grams?: number }>();
+  const fix = new Map<string, { food?: Food; grams?: number; own?: { k: number; p: number } }>();
   let lines: Line[] = [];
+  // The page arrives with its example worked out, so nothing is read until someone changes something.
+  const ready = () => { if (!lines.length) lines = readRecipe(box.value).map(apply); };
 
   // A drained can still costs a full can: keep that share when the weight changes.
   const bought = (l: Line, food: Food, grams: number) => (l.food === food && l.grams && l.buy ? grams * l.buy / l.grams : grams);
   const apply = (l: Line): Line => {
     const f = fix.get(l.text); if (!f) return l;
+    if (f.own) return { ...l, ...f.own, c: 0, f: 0, own: true, status: 'ok', why: 'Carbs and fat not counted.', food: { n: 'Items from a label', a: [], k: 0, p: 0, c: 0, f: 0 } };
     const food = f.food ?? l.food, grams = f.grams ?? l.grams;
     if (!food) return { ...l, grams };
     if (!grams) return { ...l, food, status: 'unknown', why: 'Type how many grams.' };
@@ -86,6 +89,7 @@ const pot = 1800, bowl = 500;
   };
   const servings = () => Math.max(1, Math.round(parseFloat(serv.value) || 1));
   function answer() {
+    ready();
     const t = total(lines, prices[store.value] ?? prices.typical);
     $('out').innerHTML = summary(t, servings(), store.value === 'typical' ? 'at a typical US store' : `at ${names[store.value]}`);
     $('foot').innerHTML = foot(t);
@@ -105,6 +109,7 @@ const pot = 1800, bowl = 500;
   // Grams typed in the table: update that row and the totals, and leave the field alone so typing isn't interrupted.
   body.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement; if (!el.matches('[data-g]')) return;
+    ready();
     const tr = el.closest('tr')!, i = +tr.dataset.i!, l = lines[i], grams = Math.max(0, parseFloat(el.value) || 0);
     fix.set(l.text, { ...fix.get(l.text), grams });
     lines[i] = l.food ? { ...weigh(l, l.food, grams, bought(l, l.food, grams)), status: grams ? 'ok' : 'noamount', why: undefined } : { ...l, grams };
@@ -131,13 +136,20 @@ const pot = 1800, bowl = 500;
   }
   body.addEventListener('click', async (e) => {
     const t = e.target as HTMLElement, tr = t.closest('tr') as HTMLTableRowElement | null; if (!tr) return;
+    ready();
     if (t.matches('[data-pick]')) {
       const old = body.querySelector('.pick'), mine = tr.nextElementSibling === old && old; old?.remove(); if (mine) return;
       const l = lines[+tr.dataset.i!];
-      tr.insertAdjacentHTML('afterend', `<tr class="pick" data-for="${tr.dataset.i}"><td colspan="4"><label class="f">Search ${count} USDA foods <input type="search" data-q autocomplete="off" /></label><ul data-hits></ul></td></tr>`);
+      tr.insertAdjacentHTML('afterend', `<tr class="pick" data-for="${tr.dataset.i}"><td colspan="4"><label class="f">Search ${count} USDA foods <input type="search" data-q autocomplete="off" /></label><ul data-hits></ul>
+        <div class="in label"><label class="f">Or from the label: calories <input type="number" min="0" step="any" inputmode="decimal" data-lk /></label><label class="f">Protein (g) <input type="number" min="0" step="any" inputmode="decimal" data-lp /></label><button type="button" data-own>Use these</button></div><p class="note">For the amount on this line.</p></td></tr>`);
       const inp = tr.nextElementSibling!.querySelector<HTMLInputElement>('[data-q]')!;
       inp.value = l.food ? '' : l.text.toLowerCase().replace(/\([^)]*\)/g, ' ').split(',')[0].replace(/[\d½¼¾⅓⅔⅛/.]+/g, ' ').replace(/\b(cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|cans?|packages?|pack|of|large|small|medium|fresh|chopped|diced)\b/g, ' ').replace(/\s+/g, ' ').trim();
       inp.focus(); if (inp.value) hits(inp);
+    }
+    if (t.matches('[data-own]')) {
+      const v = (s: string) => parseFloat(tr.querySelector<HTMLInputElement>(s)!.value), k = v('[data-lk]');
+      if (!(k >= 0)) { tr.querySelector<HTMLInputElement>('[data-lk]')!.focus(); return; }
+      fix.set(lines[+tr.dataset.for!].text, { own: { k, p: v('[data-lp]') || 0 } }); draw(); return;
     }
     const b = t.closest<HTMLButtonElement>('[data-hit]');
     if (b) {
@@ -164,7 +176,6 @@ const pot = 1800, bowl = 500;
   const q = new URLSearchParams(location.search), given = q.get('recipe');
   if (given) { box.value = given.split(/;|\n/).map((x) => x.trim()).filter(Boolean).join('\n'); if (parseFloat(q.get('servings') ?? '') > 0) serv.value = String(Math.round(parseFloat(q.get('servings')!))); else serv.value = '1'; }
   if (q.get('store') && prices[q.get('store')!]) store.value = q.get('store')!;
-  lines = readRecipe(box.value).map(apply);
   if (given || q.get('store') || box.value !== box.defaultValue) draw(false);
 </script>
 <style is:global>
@@ -184,6 +195,8 @@ const pot = 1800, bowl = 500;
   #lines .pick ul { list-style: none; margin: 0.6rem 0 0; padding: 0; max-height: 16rem; overflow: auto; }
   #lines .pick li { margin: 0; padding: 0.35rem 0; }
   #lines .pick li span { display: block; font-size: var(--step--1); color: var(--muted); }
+  #lines .label { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin-top: 0.9rem; }
+  #lines .label button { padding: 0.55rem 0; }
   #lines tfoot th, #lines tfoot td { font-family: var(--body); font-weight: 700; border-top: 2px solid var(--ink); }
   @media (max-width: 34rem) { #lines input[data-g] { width: 3.9rem; } }
 </style>
