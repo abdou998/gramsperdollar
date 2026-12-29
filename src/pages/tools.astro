@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 const tools = [
+  { url: '/recipe-calorie-calculator', name: 'Recipe calorie calculator', text: 'Paste a recipe. Get calories, protein, carbs, fat and cost for one serving.' },
   { url: '/cheapest-way-to-get-protein', name: '100, 150 or 200 grams of protein a day', text: 'Say how much protein you want. Get the cheapest foods for it, with the cost at your store.' },
   { url: '/raw-to-cooked-chicken-calculator', name: 'Chicken protein calculator', text: 'Protein in raw or cooked chicken, and what it weighs once cooked. Also does ground beef, turkey and rice.' },
   { url: '/protein-per-dollar-calculator', name: 'Protein per dollar calculator', text: 'Is that pack or tub good value? Enter the price and the label, and compare up to three.' },
@@ -16,7 +17,7 @@ const tools = [
 const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free protein and grocery tools', url: new URL('/tools', Astro.site).href,
   mainEntity: { '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(t.url, Astro.site).href, name: t.name })) } };
 ---
-<Base title="Free Protein and Grocery Calculators" description="Free calculators for protein, meal prep and grocery costs: raw to cooked chicken, protein per dollar, a weekly shopping list and store prices. No sign-up." jsonLd={[ld]}>
+<Base title="Free Protein and Grocery Calculators" description="Free calculators for meal prep and groceries: recipe calories, raw to cooked chicken, protein per dollar, a shopping list and store prices. No sign-up." jsonLd={[ld]}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }]} />
   <h1>Free tools</h1>
   <p class="lede">For protein, meal prep and grocery costs. No sign-up.</p>
