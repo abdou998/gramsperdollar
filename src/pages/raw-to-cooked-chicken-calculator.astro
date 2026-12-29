@@ -20,7 +20,7 @@ const title = 'Raw to Cooked Chicken Calculator: Weight and Protein';
 const description = `Free calculator: turn raw chicken weight into cooked weight, or back, and see the protein and cost. 1 lb of raw breast is about ${r1(16 * c.y)} oz cooked.`;
 const url = new URL('/raw-to-cooked-chicken-calculator', Astro.site).href;
 const ld = {
-  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Raw to cooked chicken calculator', url,
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Raw to cooked chicken calculator', alternateName: 'Cooked to raw calculator', url,
   applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, description,
   featureList: ['Raw weight to cooked weight', 'Cooked weight to raw weight', 'Protein in raw or cooked chicken', 'How much chicken for a protein target', 'Typical cost at US supermarkets'],
   publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site!.href },
@@ -83,17 +83,18 @@ const ld = {
   </section>
 
   <section aria-labelledby="other">
-    <h2 id="other">Other foods</h2>
+    <h2 id="other">Cooked to raw: ground beef, turkey and rice</h2>
+    <p>Weighed it after cooking? This is what 4 oz cooked was before it went in the pan.</p>
     <table>
-      <thead><tr><th scope="col">1 lb raw or dry</th><th scope="col" class="num">Cooked</th><th scope="col" class="num">Protein</th></tr></thead>
-      <tbody>{cookFoods.map((f) => <tr><th scope="row">{f.name}</th><td class="num">{f.y > 1 ? `${r1(f.y)} lb` : `${r1(16 * f.y)} oz`}</td><td class="num">{r0(prot(LB, f))} g</td></tr>)}</tbody>
+      <thead><tr><th scope="col">4 oz cooked</th><th scope="col" class="num">Raw or dry</th><th scope="col" class="num">Protein</th></tr></thead>
+      <tbody>{cookFoods.map((f) => <tr><th scope="row">{f.name.replace(' (dry to cooked)', '')}</th><td class="num">{r1(4 / f.y)} oz</td><td class="num">{r0(prot(4 * OZ / f.y, f))} g</td></tr>)}</tbody>
     </table>
   </section>
 
   <section aria-labelledby="how" class="prose">
     <h2 id="how">Where the numbers come from</h2>
     <ul>
-      <li><strong>Cooked weight:</strong> the USDA Food Buying Guide, which measures how much is left after cooking. For thighs we compare USDA's raw and roasted protein, because the guide's figure includes trimming.</li>
+      <li><strong>Cooked weight:</strong> the USDA Food Buying Guide, which measures how much is left after cooking. For thighs we compare USDA's raw and roasted protein, because the guide's figure includes trimming. Ground beef is browned, crumbled and drained, from USDA's cooking yields table.</li>
       <li><strong>Protein:</strong> USDA FoodData Central, for the raw food.</li>
       <li><strong>Cost:</strong> the middle price per pound at the {storesPriced} US supermarkets we track, checked {span}. <a href="/cheapest-protein-sources">See the full price chart</a>.</li>
       <li>These are averages. Longer cooking, or chicken with added water, leaves you with less.</li>
