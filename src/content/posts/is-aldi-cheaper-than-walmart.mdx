@@ -1,0 +1,84 @@
+---
+title: "Is Aldi Cheaper Than Walmart? Prices Compared"
+description: "The same groceries priced at an Aldi and a Walmart in Houston. See how much you save at Aldi, aisle by aisle, and the few things that are cheaper at Walmart."
+published: 2026-12-29
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+showPriceDates: false
+dataStores: [aldi-tx, walmart-tx]
+---
+import BasketTable from '../../components/BasketTable.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { compareBasket } from '../../lib/basket';
+import { storeInfo, usd, stateUrl } from '../../lib/data';
+
+{/* Left out: tomatoes (vine vs Roma), lemons (weights estimated differently), walnuts (chopped vs halves), pumpkin seeds (salted vs raw), avocados (sizes not stated the same way),
+red pepper (from a three-pack vs a single), granola (protein vs plain), cheddar (shredded vs block), tofu (Aldi's own brand vs a name brand). Yellow pepper stays: three-packs at both. */}
+export const c = compareBasket('aldi-tx', 'walmart-tx', ['tomato', 'lemon juice and zest', 'walnuts', 'pumpkin seeds', 'avocado', 'red bell pepper', 'granola', 'cheddar cheese', 'tofu firm']);
+export const n = c.rows.length;
+export const save = Math.round((1 - c.total.a / c.total.b) * 100);
+export const low = (s) => s.replace(/\s*\((?:boneless|nonfat|extra firm)\)/, '').replace(/^[A-Z]/, (x) => x.toLowerCase()).replace(/^greek/, 'Greek');
+export const off = (r) => Math.round((1 - Math.min(r.a, r.b) / Math.max(r.a, r.b)) * 100);
+export const name = (r) => (r.item === 'yellow bell pepper' ? 'Bell peppers (from a three-pack)' : r.name);
+export const aldi = c.rows.filter((r) => r.winner === 'a').sort((p, q) => q.saving - p.saving);
+export const wal = c.rows.filter((r) => r.winner === 'b').sort((p, q) => q.saving - p.saving);
+export const food = (r) => !['Oils and spices', 'Baking'].includes(r.aisle);
+export const chicken = c.rows.find((r) => r.item === 'chicken breast');
+export const beef = c.rows.find((r) => r.item === 'ground beef 80/20');
+export const eggs = c.rows.find((r) => r.item === 'egg whole');
+export const milk = c.rows.find((r) => r.item === 'milk whole');
+export const aisles = c.aisles.filter((g) => g.rows.length >= 3);
+
+**Yes. Aldi is about {save}% cheaper than Walmart** for the everyday groceries we checked in Houston. The same {n} items, in the same amounts, cost
+**{usd(c.total.a)} at Aldi and {usd(c.total.b)} at Walmart**. Aldi had the lower price on {c.wins.a} of them, Walmart on {c.wins.b}{c.wins.tie > 0 && <>, and {c.wins.tie} cost the same</>}.
+
+<p>Not everything is a big saving. Milk is {usd(milk.a)} a gallon at Aldi and {usd(milk.b)} at Walmart, and eggs are {usd(eggs.a)} and {usd(eggs.b)} a dozen. The gap comes from produce, meat and pantry food.</p>
+
+## Where Aldi saves you the most
+
+Biggest savings first.
+
+<ul>{aldi.filter(food).slice(0, 8).map((r) => <li>{name(r)}: {usd(r.a)} vs {usd(r.b)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+{beef && beef.winner === 'a' && <p>The ground beef gap is partly pack size: Aldi's is a 5 lb roll and Walmart's is 1 lb.</p>}
+
+## What's cheaper at Walmart
+
+<ul>{wal.map((r) => <li>{name(r)}: {usd(r.b)} vs {usd(r.a)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+{chicken && chicken.winner === 'b' && <p>Walmart's chicken breast is a frozen 5 lb bag and Aldi's is fresh, so that one is a choice as much as a saving.</p>}
+
+## Aisle by aisle
+
+<ul>
+  {aisles.map((g) => { const k = g.a <= g.b ? 'Aldi' : 'Walmart'; const d = Math.round((1 - Math.min(g.a, g.b) / Math.max(g.a, g.b)) * 100); return (
+    <li><strong>{g.name}:</strong> {d < 1 ? 'about the same at both' : `${k} is ${d}% cheaper`} ({g.rows.length} items)</li>
+  ); })}
+</ul>
+
+## All {n} prices, side by side
+
+The cheaper one is in green. Prices are for the same amount at both stores.
+
+<BasketTable cmp={c} a="Aldi" b="Walmart" />
+
+## Is it worth going to Aldi?
+
+If one is nearby, yes, for the basics. Walmart has far more brands and sizes, and some things Aldi's site didn't list, such as dry red lentils.
+A simple split is Aldi for the staples and Walmart for whatever Aldi doesn't have.
+
+To see it for your own meals, pick them on our <a href="/planner">shopping list</a>. It adds up the whole list at every store that sells it all.
+
+More comparisons: <a href="/is-aldi-cheaper-than-heb">Aldi vs H-E-B</a>, <a href="/heb-vs-walmart-prices">H-E-B vs Walmart</a>, and
+<a href="/aldi-vs-heb-vs-walmart-houston">all three for protein</a>. Or see <a href={stateUrl('texas')}>every Texas store we price</a>.
+
+## How we compared them
+
+- **One store each, same city:** {storeInfo('aldi-tx').location}, and {storeInfo('walmart-tx').location}. Prices differ from place to place, so yours may too.
+- **When:** Aldi prices were checked in {c.checked.a}, Walmart's in {c.checked.b}. Some will have moved since.
+- **Regular prices,** not sales or Rollbacks. Aldi's are from aldi.us in its in-store mode, which can differ from the shelf.
+- **Like for like:** store brands where both have one. We left out {c.left} items that weren't a fair match, such as shredded cheese against a block.
+- **Everyday cooking ingredients.** This isn't a full weekly shop: no snacks, drinks, cleaning products or name brands.
+
+<CiteThis title="Is Aldi Cheaper Than Walmart? Prices Compared" path="/is-aldi-cheaper-than-walmart" />

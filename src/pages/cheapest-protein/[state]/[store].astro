@@ -176,6 +176,7 @@ const article = {
     {store === 'Aldi' && <p class="small">Guide: <a href="/cheapest-protein-at-aldi">the cheapest protein at Aldi, and the few foods to buy elsewhere</a></p>}
     {(id === 'heb-tx' || id === 'walmart-tx') && <p class="small">All groceries: <a href="/heb-vs-walmart-prices">H-E-B vs Walmart prices, item by item</a></p>}
     {(id === 'heb-tx' || id === 'aldi-tx') && <p class="small">All groceries: <a href="/is-aldi-cheaper-than-heb">is Aldi cheaper than H-E-B?</a></p>}
+    {(id === 'walmart-tx' || id === 'aldi-tx') && <p class="small">All groceries: <a href="/is-aldi-cheaper-than-walmart">is Aldi cheaper than Walmart?</a></p>}
     {(id === 'kroger-tx' || id === 'walmart-tx') && <p class="small">Head to head: <a href="/kroger-vs-walmart-protein">Kroger vs Walmart in Houston, food by food and a week of meals</a></p>}
     {cutPlan && <p class="small">Meal plan: <a href="/cheap-high-protein-meal-plan-for-cutting">a 7-day high-protein meal plan</a> costs {usd(cutPlan.cost_per_day)} a day here</p>}
     {rows.length >= 10 && <p class="small">Shopping list: <a href={`/cheap-high-protein-grocery-list#gl-${id}`}>the top 10 protein foods here, next to every other store we price</a></p>}

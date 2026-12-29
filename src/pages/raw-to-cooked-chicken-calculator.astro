@@ -16,8 +16,10 @@ const prot = (rawG: number, f = c) => rawG / 100 * f.p;
 const span = checkedSpan(rankStores().flatMap((id) => storeRank(id).filter((r) => r.item === c.item).map((r) => r.checked)));
 const weights: [string, number][] = [['4 oz', 4 * OZ], ['6 oz', 6 * OZ], ['8 oz', 8 * OZ], ['12 oz', 12 * OZ], ['1 lb', LB], ['2 lb', 2 * LB], ['3 lb', 3 * LB], ['5 lb', 5 * LB]];
 const targets = [20, 25, 30, 40, 50, 100];
-const title = 'Raw to Cooked Chicken Calculator: Weight and Protein';
-const description = `Free calculator: turn raw chicken weight into cooked weight, or back, and see the protein and cost. 1 lb of raw breast is about ${r1(16 * c.y)} oz cooked.`;
+const title = 'Chicken Protein Calculator: Raw to Cooked Weight';
+const per100 = Math.round(c.p / c.y); // protein in 100 g cooked
+const cookedOz = [3, 4, 5, 6, 8, 10];
+const description = `100 g of cooked chicken breast has about ${per100} g of protein. Work out the protein in raw or cooked chicken, and how much raw chicken weighs once it's cooked.`;
 const url = new URL('/raw-to-cooked-chicken-calculator', Astro.site).href;
 const ld = {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Raw to cooked chicken calculator', alternateName: 'Cooked to raw calculator', url,
@@ -29,8 +31,8 @@ const ld = {
 <Base title={title} description={description} jsonLd={[ld]} image={ogCard('raw-to-cooked-chicken-calculator', Astro.site!)} imageSize={OG_SIZE}>
   <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Raw to cooked chicken calculator', url: '/raw-to-cooked-chicken-calculator' }]} />
   <header class="head">
-    <h1>Raw to cooked chicken calculator</h1>
-    <p class="lede">1 lb of raw chicken breast cooks down to about <strong>{r1(16 * c.y)} oz</strong>, with about <strong>{r0(prot(LB))} g of protein</strong>.</p>
+    <h1>Chicken protein calculator, raw to cooked</h1>
+    <p class="lede">100 g of cooked chicken breast has about <strong>{per100} g of protein</strong>. 1 lb raw cooks down to about <strong>{r1(16 * c.y)} oz</strong>, with {r0(prot(LB))} g.</p>
   </header>
 
   <form class="calc" id="calc" novalidate>
@@ -57,6 +59,14 @@ const ld = {
     <p class="share"><button type="button" id="share">Copy a link to this answer</button> <span id="msg" aria-live="polite"></span></p>
   </form>
 
+  <section aria-labelledby="protein">
+    <h2 id="protein">How much protein is in cooked chicken breast?</h2>
+    <table>
+      <thead><tr><th scope="col">Cooked weight</th><th scope="col" class="num">Protein</th></tr></thead>
+      <tbody>{cookedOz.map((o) => <tr><th scope="row">{o} oz ({r0(o * OZ)} g)</th><td class="num">{r0(prot(o * OZ / c.y))} g</td></tr>)}</tbody>
+    </table>
+  </section>
+
   <section aria-labelledby="chart">
     <h2 id="chart">Raw to cooked chicken breast chart</h2>
     <table>
@@ -79,12 +89,11 @@ const ld = {
     <p>Either works, as long as the protein number matches. Cooking mostly removes water, not protein, so the same piece weighs less but keeps its protein:
       100 g raw has about {c.p} g, and 100 g cooked has about {r0(100 / c.y * c.p / 100)} g. The mistake is weighing it cooked and using the raw number, which
       counts too little.</p>
-    <p>Raw is a bit more exact, because the cooked weight depends on how long you cook it.</p>
   </section>
 
   <section aria-labelledby="other">
     <h2 id="other">Cooked to raw: ground beef, turkey and rice</h2>
-    <p>Weighed it after cooking? This is what 4 oz cooked was before it went in the pan. For beef, see also <a href="/drained-ground-beef-calories-calculator">calories after draining</a>.</p>
+    <p>Weighed it after cooking? This is what 4 oz cooked was before it went in the pan. For beef, see also <a href="/ground-beef-calories-calculator">ground beef calories, raw and drained</a>.</p>
     <table>
       <thead><tr><th scope="col">4 oz cooked</th><th scope="col" class="num">Raw or dry</th><th scope="col" class="num">Protein</th></tr></thead>
       <tbody>{cookFoods.map((f) => <tr><th scope="row">{f.name.replace(' (dry to cooked)', '')}</th><td class="num">{r1(4 / f.y)} oz</td><td class="num">{r0(prot(4 * OZ / f.y, f))} g</td></tr>)}</tbody>
