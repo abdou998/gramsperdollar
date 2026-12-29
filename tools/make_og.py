@@ -205,7 +205,7 @@ def main() -> None:
     for tall_pin in (False, True):
         kw = dict(size=(1000, 1500), out=ROOT / "public" / "pins") if tall_pin else {}
         nm = lambda a, b: b if tall_pin else a
-        card(nm("drained-ground-beef-calories-calculator", "data-drained-ground-beef-calories"), "Drained ground beef", "Calories in 3 oz of cooked, drained ground beef", beef, "USDA FoodData Central", best="min", **kw)
+        card(nm("ground-beef-calories-calculator", "data-drained-ground-beef-calories"), "Ground beef calories", "Calories in 3 oz of cooked, drained ground beef", beef, "USDA FoodData Central", best="min", **kw)
         card(nm("bone-in-vs-boneless-chicken-calculator", "data-meat-from-1-lb-chicken"), "Bone-in vs boneless", "How much cooked meat do you get from 1 lb of chicken?", meat, "USDA, meat without skin", **kw)
         card(nm("protein-to-calorie-ratio-calculator", "data-protein-to-calorie-ratio"), "The 10 to 1 protein rule", "Calories per gram of protein: under 10 passes", ratio if tall_pin else [ratio[i] for i in (0, 2, 3, 4, 6, 7, 8)], "Lower is better", best="min", **kw)
     # Tall versions for Pinterest (public/pins/data-*.png).

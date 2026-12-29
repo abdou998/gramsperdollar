@@ -14,8 +14,8 @@ const cheapPass = [...pass].sort((a, b) => a.cost - b.cost)[0];
 const low = (s: string) => s.replace(/\s*\([^)]*\)/g, '').toLowerCase();
 ---
 <ToolPage path="/protein-to-calorie-ratio-calculator" name="Protein to calorie ratio calculator"
-  title="Protein to Calorie Ratio Calculator: The 10:1 Rule"
-  description={`Type the calories and protein from any label to see if it passes the 10 to 1 protein rule. Plus a chart of ${foods.length} foods: chicken breast ${chicken.ratio}, eggs ${eggs.ratio}.`}
+  title="Protein to Calorie Ratio: Calculator and Best Foods"
+  description={`A good protein to calorie ratio is 1 g of protein for every 10 calories or fewer. Check any label, and see ${foods.length} foods ranked from best to worst, with prices.`}
   features={['Protein to calorie ratio', '10 to 1 protein rule check', 'Protein per 100 calories', 'Chart of everyday foods with prices']}>
   <h1>Protein to calorie ratio calculator</h1>
   <p class="lede">Divide the calories by the grams of protein. <strong>10 or less</strong> passes the 10 to 1 rule, which means it's high in protein for its calories.</p>
@@ -32,8 +32,14 @@ const low = (s: string) => s.replace(/\s*\([^)]*\)/g, '').toLowerCase();
     <p class="share"><button type="button" data-share>Copy a link to this answer</button> <span data-msg aria-live="polite"></span></p>
   </form>
 
+  <section aria-labelledby="good" class="prose">
+    <h2 id="good">What is a good protein to calorie ratio?</h2>
+    <p>A common target is <strong>1 g of protein for every 10 calories</strong>, or 10 to 1. Around 5 to 1 is very lean, like chicken breast ({chicken.ratio}) or shrimp ({g('shrimp raw').ratio}).
+      Over 10 means more of the calories come from fat or carbs, like eggs ({eggs.ratio}) or 80/20 ground beef ({g('ground beef 80/20').ratio}).</p>
+  </section>
+
   <section aria-labelledby="chart">
-    <h2 id="chart">Protein to calorie ratio chart</h2>
+    <h2 id="chart">Foods with the best protein to calorie ratio</h2>
     <p>{pass.length} of these {foods.length} everyday foods pass. The cheapest that does is <strong>{low(cheapPass.name)}</strong>, at about {usd(cheapPass.cost)} for 30 g of protein.</p>
     <table>
       <thead><tr><th scope="col">Food</th><th scope="col" class="num">Calories per 1 g protein</th><th scope="col" class="num">Protein per 100 calories</th><th scope="col" class="num">30 g protein costs</th></tr></thead>

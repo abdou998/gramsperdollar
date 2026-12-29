@@ -34,12 +34,13 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 
 ### Store vs store, all groceries (Google suggests "is <store> cheaper than <store>" for the whole US)
 Same city only. Read every product pair first and list the unfair ones in `skip` with the reason. One page per pair, only where the answer is worth reading.
-- Is Aldi cheaper than Walmart (Houston): big demand, but FinanceBuzz and MoneyLion already cover it well. Do it after the first two show results.
+- [x] Is Aldi cheaper than Walmart (29 Dec 2026; 6,600 US searches a month in Ubersuggest) → /is-aldi-cheaper-than-walmart
 - H-E-B vs Kroger, Aldi vs Kroger, Kroger vs Walmart prices: ON HOLD until the owner has read Kroger's API terms (developer.kroger.com/terms).
 
 ### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
-- Done 29 Dec 2026: /drained-ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
-- Next: How much chicken for meal prep
+- Done 29 Dec 2026: /ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
+- Next: a protein in food calculator (eggs by number, chicken and beef by weight). "Protein in food calculator" gets 2,400 US searches a month and a site with almost no authority ranks 6th.
+- Dropped: how much chicken for meal prep (under 90 searches a month)
 
 ### Waiting for prices (don't write until the data is in)
 - Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.

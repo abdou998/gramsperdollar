@@ -316,8 +316,16 @@ in the HTML without JavaScript, (3) needs no sign-up, and (4) can be linked with
 - Cloudflare AI bot settings: confirmed 29 Dec 2026 (Search, Training and Agents on Allow; Bot fight mode and AI Labyrinth off). Done, no need to ask the owner again.
 
 ## Update 29 Dec 2026 (evening): three more tools
-- `/drained-ground-beef-calories-calculator` (data and sources in `src/lib/beef.ts`), `/protein-to-calorie-ratio-calculator` (reads `data/nutrition.csv`),
+- `/ground-beef-calories-calculator` (data and sources in `src/lib/beef.ts`), `/protein-to-calorie-ratio-calculator` (reads `data/nutrition.csv`),
   `/bone-in-vs-boneless-chicken-calculator` (USDA yields in `src/lib/chickencuts.ts`; the reader types the bone-in price because we don't track it).
 - They share `src/components/ToolPage.astro` (frame, schema, copy-link button, styles). Use it for any new tool.
 - Raw to cooked: ground beef yield corrected from 74% to 67% (drained crumbles).
 - `make_og.py` also draws their share cards and three tall Pinterest charts (`public/pins/data-*.png`).
+
+## Update 29 Dec 2026 (night): pages re-aimed with real search volumes (Ubersuggest, US)
+Titles and headings now use the words people type. Check volume first; autocomplete alone misled us ("drained ground beef calories" = 30 a month, "ground beef calories" = 14,800).
+- `/protein-to-calorie-ratio-calculator`: "protein to calorie ratio" 2,400, "best protein to calorie ratio" 1,000. Sites with authority 3 to 11 are on page one: best chance we have.
+- `/cheapest-way-to-get-protein`: now titled "How to Get 100, 150 or 200 Grams of Protein a Day".
+- `/raw-to-cooked-chicken-calculator`: now titled "Chicken Protein Calculator" (880) and answers "100g cooked chicken breast protein" (2,400).
+- `/ground-beef-calories-calculator`: renamed from `/drained-...` (redirect in place), raw figures first.
+- New: `/is-aldi-cheaper-than-walmart` (6,600).

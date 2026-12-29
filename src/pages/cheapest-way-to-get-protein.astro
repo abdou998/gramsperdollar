@@ -18,8 +18,10 @@ const stores = dayStores.map((id) => { const d = dayPlan(dayFoods, dayPrices[id]
 const lo = stores[0], hi = stores.at(-1)!;
 const items = new Set(dayFoods.map((f) => f.item));
 const span = checkedSpan(dayStores.flatMap((id) => storeRank(id).filter((r) => items.has(r.item)).map((r) => r.checked)));
-const title = 'Cheapest Way to Get 100g or 150g of Protein a Day';
-const description = `150 g of protein a day costs about ${usd(now.cost)} at a typical US supermarket. Free calculator: pick your target, store and diet and get the shopping list.`;
+const title = 'How to Get 100, 150 or 200 Grams of Protein a Day';
+const plans = [100, 150, 200].map((t) => targets.find((x) => x.t === t)!);
+const list = (a: string[]) => `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const description = `What to eat to get 100, 150 or 200 grams of protein a day, for as little as possible. 150 g costs about ${usd(now.cost)}. Pick your store and diet to get your list.`;
 const url = new URL('/cheapest-way-to-get-protein', Astro.site).href;
 const ld = {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cheapest way to get protein calculator', url,
@@ -29,10 +31,10 @@ const ld = {
 };
 ---
 <Base title={title} description={description} jsonLd={[ld]} image={ogCard('cheapest-way-to-get-protein', Astro.site!)} imageSize={OG_SIZE}>
-  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Cheapest way to get protein', url: '/cheapest-way-to-get-protein' }]} />
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Protein a day', url: '/cheapest-way-to-get-protein' }]} />
   <header class="head">
-    <h1>The cheapest way to get your protein</h1>
-    <p class="lede">{T} g of protein a day costs about <strong>{usd(now.cost)}</strong> at a typical US supermarket. Pick your number and your store.</p>
+    <h1>How to get 100, 150 or 200 grams of protein a day</h1>
+    <p class="lede">Here's the cheapest way to do it. {T} g costs about <strong>{usd(now.cost)}</strong> a day at a typical US supermarket.</p>
   </header>
 
   <form class="calc" id="calc" novalidate>
@@ -50,6 +52,12 @@ const ld = {
     <p class="small muted plus">This is the protein part of your day. Add your own vegetables, fruit, rice or bread.</p>
     <p class="share"><button type="button" id="share">Copy a link to this list</button> <span id="msg" aria-live="polite"></span></p>
   </form>
+
+  <section aria-labelledby="eat" class="prose">
+    <h2 id="eat">What to eat in a day</h2>
+    {plans.map((r) => <><h3>{r.t} grams of protein</h3><p>{list(r.rows.map((x) => x.amount.replace(', raw', ' (raw)')))}. About {usd(r.cost)}.</p></>)}
+    <p>Vegetarian or vegan? Change the diet above.</p>
+  </section>
 
   <section aria-labelledby="cost">
     <h2 id="cost">What does your protein goal cost?</h2>

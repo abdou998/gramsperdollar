@@ -1,20 +1,22 @@
 ---
-// Calories in ground beef after draining, from the raw weight or the drained weight. Link: ?beef=80-20&raw=1&unit=lb  or  ?beef=93-7&drained=4&unit=oz
+// Calories in ground beef, raw and after draining, by lean percentage. Link: ?beef=80-20&raw=1&unit=lb  or  ?beef=93-7&drained=4&unit=oz
+// Aimed at "93/7 ground beef calories", "1 lb of ground beef calories" and so on (Ubersuggest, Dec 2026): far more searched than "drained".
 import ToolPage from '../components/ToolPage.astro';
 import { beef, drained } from '../lib/beef';
 const LB = 453.592, OZ = 28.3495;
 const n = (x: number) => x.toLocaleString('en-US');
 const b80 = beef.find((b) => b.id === '80-20')!;
-const lb = drained(b80, LB);
+const lb = drained(b80, LB), lean = drained(beef.find((b) => b.id === '93-7')!, LB);
+const r4 = (x: number) => Math.round(4 * OZ / 100 * x);
 const range = ([a, b]: [number, number]) => (a === b ? n(a) : `${n(a)} to ${n(b)}`);
 const oz1 = (g: number) => (g / OZ).toFixed(1).replace(/\.0$/, '');
 ---
-<ToolPage path="/drained-ground-beef-calories-calculator" name="Drained ground beef calories"
-  title="Drained Ground Beef Calories Calculator (80/20 to 93/7)"
-  description={`1 lb of raw 80/20 ground beef has about ${n(lb.rawK)} calories, or about ${n(lb.kcal)} once browned and drained. Free calculator for 70/30 to 95/5, raw or drained weight.`}
-  features={['Calories in drained ground beef', 'Raw weight to drained weight', 'Protein after cooking', 'Calories saved by draining']}>
-  <h1>Drained ground beef calories calculator</h1>
-  <p class="lede">1 lb of raw 80/20 ground beef has about {n(lb.rawK)} calories. Brown it, drain it, and about <strong>{n(lb.kcal)}</strong> are left in the meat.</p>
+<ToolPage path="/ground-beef-calories-calculator" name="Ground beef calories calculator"
+  title="Ground Beef Calories Calculator: Raw, Cooked, Drained"
+  description={`1 lb of raw ground beef has about ${n(lb.rawK)} calories if it's 80/20 and ${n(lean.rawK)} if it's 93/7. Calories and protein for 70/30 to 95/5, raw or cooked and drained.`}
+  features={['Calories in ground beef by lean percentage', 'Calories in drained ground beef', 'Raw weight to drained weight', 'Protein after cooking', 'Calories saved by draining']}>
+  <h1>Ground beef calories calculator</h1>
+  <p class="lede">1 lb of raw ground beef has about <strong>{n(lb.rawK)} calories</strong> if it's 80/20, and about <strong>{n(lean.rawK)}</strong> if it's 93/7.</p>
 
   <form id="calc" novalidate>
     <div class="in">
@@ -29,14 +31,23 @@ const oz1 = (g: number) => (g / OZ).toFixed(1).replace(/\.0$/, '');
       <label><input type="radio" name="when" value="drained" /> cooked and drained</label>
     </fieldset>
     <div class="out" id="out" aria-live="polite">
-      <p class="big">About {n(lb.kcal)} calories drained</p>
-      <p>{oz1(lb.cookedG)} oz of cooked beef with {lb.protein} g of protein. It was about {n(lb.rawK)} calories raw.</p>
+      <p class="big">About {n(lb.rawK)} calories</p>
+      <p>That's raw, with {lb.protein} g of protein. Browned and drained, about {n(lb.kcal)} calories are left in {oz1(lb.cookedG)} oz of beef.</p>
     </div>
     <p class="share"><button type="button" data-share>Copy a link to this answer</button> <span data-msg aria-live="polite"></span></p>
   </form>
 
+  <section aria-labelledby="raw">
+    <h2 id="raw">Ground beef calories and protein, raw</h2>
+    <table>
+      <thead><tr><th scope="col">Beef</th><th scope="col" class="num">4 oz calories</th><th scope="col" class="num">4 oz protein</th><th scope="col" class="num">1 lb calories</th><th scope="col" class="num">1 lb protein</th></tr></thead>
+      <tbody>{beef.map((b) => <tr><th scope="row">{b.name}</th><td class="num">{r4(b.raw)}</td><td class="num">{r4(b.rp)} g</td><td class="num">{n(drained(b, LB).rawK)}</td><td class="num">{Math.round(LB / 100 * b.rp)} g</td></tr>)}</tbody>
+    </table>
+    <p class="note">The first number is the lean part: 93/7 is 93% lean meat and 7% fat. More fat means more calories.</p>
+  </section>
+
   <section aria-labelledby="chart">
-    <h2 id="chart">Calories in 1 lb of ground beef, raw and drained</h2>
+    <h2 id="chart">How many calories does draining ground beef save?</h2>
     <table>
       <thead><tr><th scope="col">Beef</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Drained</th><th scope="col" class="num">Draining saves</th></tr></thead>
       <tbody>{beef.map((b) => { const d = drained(b, LB); return <tr><th scope="row">{b.name}</th><td class="num">{n(d.rawK)}</td><td class="num">{n(d.kcal)}</td><td class="num">{range(d.saves)}</td></tr>; })}</tbody>
@@ -45,7 +56,7 @@ const oz1 = (g: number) => (g / OZ).toFixed(1).replace(/\.0$/, '');
   </section>
 
   <section aria-labelledby="cooked">
-    <h2 id="cooked">Calories in 4 oz of cooked, drained ground beef</h2>
+    <h2 id="cooked">Calories in 4 oz of cooked ground beef, drained</h2>
     <table>
       <thead><tr><th scope="col">Beef</th><th scope="col" class="num">Calories</th><th scope="col" class="num">Protein</th></tr></thead>
       <tbody>{beef.map((b) => <tr><th scope="row">{b.name}</th><td class="num">{Math.round(4 * OZ / 100 * b.k)}</td><td class="num">{Math.round(4 * OZ / 100 * b.p)} g</td></tr>)}</tbody>
@@ -79,7 +90,7 @@ const oz1 = (g: number) => (g / OZ).toFixed(1).replace(/\.0$/, '');
     const g = v * G[unit.value];
     if (when() === 'raw') {
       const d = drained(b, g);
-      $('out').innerHTML = `<p class="big">About ${n(d.kcal)} calories drained</p><p>${w(d.cookedG)} of cooked beef with ${d.protein} g of protein. It was about ${n(d.rawK)} calories raw.</p>`;
+      $('out').innerHTML = `<p class="big">About ${n(d.rawK)} calories</p><p>That's raw, with ${d.protein} g of protein. Browned and drained, about ${n(d.kcal)} calories are left in ${w(d.cookedG)} of beef.</p>`;
     } else {
       $('out').innerHTML = `<p class="big">About ${n(Math.round(g / 100 * b.k))} calories</p><p>${Math.round(g / 100 * b.p)} g of protein. It was about ${w(g / b.y)} before cooking.</p>`;
     }
