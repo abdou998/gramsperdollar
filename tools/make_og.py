@@ -194,6 +194,20 @@ def main() -> None:
     cooked = lambda ounces: [(f"{oz} oz raw", oz * 0.73, f"{oz * 0.73:.1f} oz, {oz * 28.3495 * 0.225:.0f} g protein") for oz in ounces]
     for nm, kw in (("raw-to-cooked-chicken-calculator", {}), ("data-raw-to-cooked-chicken", dict(size=(1000, 1500), out=ROOT / "public" / "pins"))):
         card(nm, "Raw to cooked chart", "How much does chicken breast weigh once it's cooked?", cooked((4, 5, 6, 7, 8, 10, 12, 14, 16) if kw else (4, 6, 8, 12, 16)), "USDA cooking yields", text_w=390 if kw else 270, **kw)
+    # The other small tools: same figures as src/lib/beef.ts, src/lib/chickencuts.ts and data/nutrition.csv.
+    beef = [(n, k * 0.85, f"{k * 0.85:.0f}") for n, k in (("70/30", 270), ("80/20", 272), ("85/15", 256), ("90/10", 230), ("93/7", 209), ("95/5", 193))]
+    cuts = [("Boneless breasts", 0.73), ("Boneless thighs", 0.63), ("Bone-in breasts", 0.56), ("Bone-in thighs", 0.43), ("Drumsticks", 0.41), ("Whole chicken", 0.36), ("Whole wings", 0.26)]
+    meat = [(n, v, f"{v * 16:.1f} oz") for n, v in cuts]
+    nut = {l.split(",")[0]: l.split(",") for l in (ROOT / "data" / "nutrition.csv").read_text().splitlines()[1:]}
+    show = [("Canned light tuna", "tuna canned light drained"), ("Shrimp", "shrimp raw"), ("Chicken breast", "chicken breast"), ("Greek yogurt", "greek yogurt plain nonfat"),
+            ("Ground turkey 93/7", "ground turkey 93"), ("Tofu", "tofu firm"), ("Cottage cheese", "cottage cheese"), ("Eggs", "egg whole"), ("Ground beef 80/20", "ground beef 80/20"), ("Black beans", "black beans dry"), ("Whole milk", "milk whole")]
+    ratio = [(n, float(nut[i][2]) / float(nut[i][1]), f"{float(nut[i][2]) / float(nut[i][1]):.1f}") for n, i in show]
+    for tall_pin in (False, True):
+        kw = dict(size=(1000, 1500), out=ROOT / "public" / "pins") if tall_pin else {}
+        nm = lambda a, b: b if tall_pin else a
+        card(nm("drained-ground-beef-calories-calculator", "data-drained-ground-beef-calories"), "Drained ground beef", "Calories in 3 oz of cooked, drained ground beef", beef, "USDA FoodData Central", best="min", **kw)
+        card(nm("bone-in-vs-boneless-chicken-calculator", "data-meat-from-1-lb-chicken"), "Bone-in vs boneless", "How much cooked meat do you get from 1 lb of chicken?", meat, "USDA, meat without skin", **kw)
+        card(nm("protein-to-calorie-ratio-calculator", "data-protein-to-calorie-ratio"), "The 10 to 1 protein rule", "Calories per gram of protein: under 10 passes", ratio if tall_pin else [ratio[i] for i in (0, 2, 3, 4, 6, 7, 8)], "Lower is better", best="min", **kw)
     # Tall versions for Pinterest (public/pins/data-*.png).
     PINS = ROOT / "public" / "pins"
     tall = dict(size=(1000, 1500), out=PINS)

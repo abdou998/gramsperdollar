@@ -1,0 +1,94 @@
+---
+// Calories in ground beef after draining, from the raw weight or the drained weight. Link: ?beef=80-20&raw=1&unit=lb  or  ?beef=93-7&drained=4&unit=oz
+import ToolPage from '../components/ToolPage.astro';
+import { beef, drained } from '../lib/beef';
+const LB = 453.592, OZ = 28.3495;
+const n = (x: number) => x.toLocaleString('en-US');
+const b80 = beef.find((b) => b.id === '80-20')!;
+const lb = drained(b80, LB);
+const range = ([a, b]: [number, number]) => (a === b ? n(a) : `${n(a)} to ${n(b)}`);
+const oz1 = (g: number) => (g / OZ).toFixed(1).replace(/\.0$/, '');
+---
+<ToolPage path="/drained-ground-beef-calories-calculator" name="Drained ground beef calories"
+  title="Drained Ground Beef Calories Calculator (80/20 to 93/7)"
+  description={`1 lb of raw 80/20 ground beef has about ${n(lb.rawK)} calories, or about ${n(lb.kcal)} once browned and drained. Free calculator for 70/30 to 95/5, raw or drained weight.`}
+  features={['Calories in drained ground beef', 'Raw weight to drained weight', 'Protein after cooking', 'Calories saved by draining']}>
+  <h1>Drained ground beef calories calculator</h1>
+  <p class="lede">1 lb of raw 80/20 ground beef has about {n(lb.rawK)} calories. Brown it, drain it, and about <strong>{n(lb.kcal)}</strong> are left in the meat.</p>
+
+  <form id="calc" novalidate>
+    <div class="in">
+      <label class="f">Beef <select id="beef">{beef.map((b) => <option value={b.id} selected={b.id === '80-20'}>{b.name}</option>)}</select></label>
+      <div class="f"><label for="amount">Weight</label>
+        <span class="pair"><input id="amount" type="number" min="0" step="any" inputmode="decimal" value="1" />
+        <select id="unit" aria-label="Unit"><option value="lb">lb</option><option value="oz">oz</option><option value="g">g</option></select></span></div>
+    </div>
+    <fieldset>
+      <legend>I weighed it…</legend>
+      <label><input type="radio" name="when" value="raw" checked /> raw</label>
+      <label><input type="radio" name="when" value="drained" /> cooked and drained</label>
+    </fieldset>
+    <div class="out" id="out" aria-live="polite">
+      <p class="big">About {n(lb.kcal)} calories drained</p>
+      <p>{oz1(lb.cookedG)} oz of cooked beef with {lb.protein} g of protein. It was about {n(lb.rawK)} calories raw.</p>
+    </div>
+    <p class="share"><button type="button" data-share>Copy a link to this answer</button> <span data-msg aria-live="polite"></span></p>
+  </form>
+
+  <section aria-labelledby="chart">
+    <h2 id="chart">Calories in 1 lb of ground beef, raw and drained</h2>
+    <table>
+      <thead><tr><th scope="col">Beef</th><th scope="col" class="num">Raw</th><th scope="col" class="num">Drained</th><th scope="col" class="num">Draining saves</th></tr></thead>
+      <tbody>{beef.map((b) => { const d = drained(b, LB); return <tr><th scope="row">{b.name}</th><td class="num">{n(d.rawK)}</td><td class="num">{n(d.kcal)}</td><td class="num">{range(d.saves)}</td></tr>; })}</tbody>
+    </table>
+    <p class="note">For 1 lb weighed raw. Draining saves a lot with fatty beef and very little with 90/10 or leaner.</p>
+  </section>
+
+  <section aria-labelledby="cooked">
+    <h2 id="cooked">Calories in 4 oz of cooked, drained ground beef</h2>
+    <table>
+      <thead><tr><th scope="col">Beef</th><th scope="col" class="num">Calories</th><th scope="col" class="num">Protein</th></tr></thead>
+      <tbody>{beef.map((b) => <tr><th scope="row">{b.name}</th><td class="num">{Math.round(4 * OZ / 100 * b.k)}</td><td class="num">{Math.round(4 * OZ / 100 * b.p)} g</td></tr>)}</tbody>
+    </table>
+    <p class="note">Weighing it after draining is the more exact way: it doesn't matter how much fat you poured off.</p>
+  </section>
+
+  <section aria-labelledby="how" class="prose">
+    <h2 id="how">Where the numbers come from</h2>
+    <ul>
+      <li><strong>Calories and protein:</strong> USDA FoodData Central, for raw beef and for browned crumbles.</li>
+      <li><strong>Drained weight:</strong> USDA's cooking yields table. 80/20 and 85/15 keep about 67% of their weight, fattier beef 62%, leaner beef 69%.</li>
+      <li><strong>Why "draining saves" is a range:</strong> USDA's measured fat loss gives the lower number, and raw minus drained calories gives the higher one. Your pan will land somewhere around there.</li>
+      <li>If you cook the beef in a sauce and keep the fat, use the raw number.</li>
+    </ul>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}<a href="?beef=80-20&raw=1&unit=lb">?beef=80-20&amp;raw=1&amp;unit=lb</a> or{' '}<a href="?beef=93-7&drained=4&unit=oz">?beef=93-7&amp;drained=4&amp;unit=oz</a>.</p>
+    <p>Next: <a href="/raw-to-cooked-chicken-calculator">convert raw to cooked chicken, turkey and rice</a>, or <a href="/cheapest-protein-sources">see which protein is cheapest</a>.</p>
+  </section>
+</ToolPage>
+<script>
+  import { beef, drained } from '../lib/beef';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const G: Record<string, number> = { g: 1, oz: 28.3495, lb: 453.592 };
+  const sel = $<HTMLSelectElement>('beef'), amount = $<HTMLInputElement>('amount'), unit = $<HTMLSelectElement>('unit');
+  const when = () => document.querySelector<HTMLInputElement>('[name=when]:checked')!.value;
+  const n = (x: number) => x.toLocaleString('en-US');
+  const w = (g: number) => (unit.value === 'g' ? `${Math.round(g)} g` : `${(g / G.oz).toFixed(1).replace(/\.0$/, '')} oz`);
+  function draw(write = true) {
+    const b = beef.find((x) => x.id === sel.value)!, v = parseFloat(amount.value);
+    if (!(v > 0)) { $('out').innerHTML = '<p>Type a weight to see the calories.</p>'; return; }
+    const g = v * G[unit.value];
+    if (when() === 'raw') {
+      const d = drained(b, g);
+      $('out').innerHTML = `<p class="big">About ${n(d.kcal)} calories drained</p><p>${w(d.cookedG)} of cooked beef with ${d.protein} g of protein. It was about ${n(d.rawK)} calories raw.</p>`;
+    } else {
+      $('out').innerHTML = `<p class="big">About ${n(Math.round(g / 100 * b.k))} calories</p><p>${Math.round(g / 100 * b.p)} g of protein. It was about ${w(g / b.y)} before cooking.</p>`;
+    }
+    if (write) history.replaceState(null, '', `?beef=${b.id}&${when()}=${v}&unit=${unit.value}`);
+  }
+  const q = new URLSearchParams(location.search);
+  if (beef.some((b) => b.id === q.get('beef'))) sel.value = q.get('beef')!;
+  if (G[q.get('unit') ?? '']) unit.value = q.get('unit')!;
+  for (const k of ['raw', 'drained']) { const v = parseFloat(q.get(k) ?? ''); if (v > 0) { amount.value = String(v); document.querySelector<HTMLInputElement>(`[name=when][value=${k}]`)!.checked = true; } }
+  draw(false);
+  $('calc').addEventListener('input', () => draw());
+</script>

@@ -1,0 +1,79 @@
+---
+// Calories per gram of protein, the 10:1 rule, and protein per 100 calories: one page for all three. Link: ?calories=190&protein=20
+import ToolPage from '../components/ToolPage.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { typicalFoods, usd } from '../lib/data';
+const nut = new Map(fs.readFileSync(path.join(process.cwd(), 'data', 'nutrition.csv'), 'utf8').split('\n').slice(1).map((l) => l.split(',')).map((c) => [c[0], { p: Number(c[1]), k: Number(c[2]) }]));
+const foods = typicalFoods().map((f) => { const x = nut.get(f.item)!; return { name: f.name.replace(/ \((boneless|nonfat|extra firm|frozen raw)\)/, ''), ratio: Math.round(x.k / x.p * 10) / 10, per100: x.p / x.k * 100, cost: f.cost30, item: f.item }; })
+  .sort((a, b) => a.ratio - b.ratio);
+const pass = foods.filter((f) => f.ratio <= 10);
+const g = (item: string) => foods.find((f) => f.item === item)!;
+const chicken = g('chicken breast'), eggs = g('egg whole');
+const cheapPass = [...pass].sort((a, b) => a.cost - b.cost)[0];
+const low = (s: string) => s.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+---
+<ToolPage path="/protein-to-calorie-ratio-calculator" name="Protein to calorie ratio calculator"
+  title="Protein to Calorie Ratio Calculator: The 10:1 Rule"
+  description={`Type the calories and protein from any label to see if it passes the 10 to 1 protein rule. Plus a chart of ${foods.length} foods: chicken breast ${chicken.ratio}, eggs ${eggs.ratio}.`}
+  features={['Protein to calorie ratio', '10 to 1 protein rule check', 'Protein per 100 calories', 'Chart of everyday foods with prices']}>
+  <h1>Protein to calorie ratio calculator</h1>
+  <p class="lede">Divide the calories by the grams of protein. <strong>10 or less</strong> passes the 10 to 1 rule, which means it's high in protein for its calories.</p>
+
+  <form id="calc" novalidate>
+    <div class="in two">
+      <label class="f">Calories <input id="calories" type="number" min="0" step="any" inputmode="decimal" value="190" /></label>
+      <label class="f">Protein (g) <input id="protein" type="number" min="0" step="any" inputmode="decimal" value="20" /></label>
+    </div>
+    <div class="out" id="out" aria-live="polite">
+      <p class="big">9.5 to 1: passes the 10:1 rule</p>
+      <p>That's 10.5 g of protein per 100 calories. Protein makes up about 42% of the calories.</p>
+    </div>
+    <p class="share"><button type="button" data-share>Copy a link to this answer</button> <span data-msg aria-live="polite"></span></p>
+  </form>
+
+  <section aria-labelledby="chart">
+    <h2 id="chart">Protein to calorie ratio chart</h2>
+    <p>{pass.length} of these {foods.length} everyday foods pass. The cheapest that does is <strong>{low(cheapPass.name)}</strong>, at about {usd(cheapPass.cost)} for 30 g of protein.</p>
+    <table>
+      <thead><tr><th scope="col">Food</th><th scope="col" class="num">Calories per 1 g protein</th><th scope="col" class="num">Protein per 100 calories</th><th scope="col" class="num">30 g protein costs</th></tr></thead>
+      <tbody>{foods.map((f) => <tr class:list={{ yes: f.ratio <= 10 }}><th scope="row">{f.name}</th><td class="num">{f.ratio.toFixed(1)}</td><td class="num">{f.per100.toFixed(1)} g</td><td class="num">{usd(f.cost)}</td></tr>)}</tbody>
+    </table>
+    <p class="note">Bold foods pass 10:1. Raw meat and dry beans, as sold. Costs are the middle price across the US stores we track.</p>
+  </section>
+
+  <section aria-labelledby="rule" class="prose">
+    <h2 id="rule">What is the 10 to 1 protein rule?</h2>
+    <p>For every 10 calories, look for at least 1 g of protein. A bar with 200 calories needs 20 g to pass. It's a quick way to read a label, not a science-backed cut-off.</p>
+    <p><strong>Failing doesn't make a food bad.</strong> Eggs, beans, lentils and milk all miss it, and they're some of the cheapest protein you can buy. Use it to compare two similar products, like two yogurts or two protein bars.</p>
+    <h2>How to work it out yourself</h2>
+    <ul>
+      <li><strong>Ratio:</strong> calories ÷ grams of protein. Lower is leaner. Pure protein is about 4.</li>
+      <li><strong>Protein per 100 calories:</strong> grams of protein ÷ calories × 100. 10 g or more is the same as passing 10:1.</li>
+    </ul>
+    <p>Our chart uses USDA FoodData Central, and the product label for tuna, canned chicken, canned beans and whey.</p>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}<a href="?calories=190&protein=20">?calories=190&amp;protein=20</a>.</p>
+    <p>Next: <a href="/protein-per-dollar-calculator">check if it's a good price too</a>, or <a href="/cheapest-way-to-get-protein">get the cheapest foods for your protein goal</a>.</p>
+  </section>
+</ToolPage>
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const cal = $<HTMLInputElement>('calories'), pro = $<HTMLInputElement>('protein');
+  const f1 = (x: number) => x.toFixed(1).replace(/\.0$/, '');
+  function draw(write = true) {
+    const k = parseFloat(cal.value), p = parseFloat(pro.value);
+    if (!(k > 0) || !(p > 0)) { $('out').innerHTML = '<p>Type the calories and protein from the label.</p>'; return; }
+    const r = k / p;
+    if (r < 3.5) { $('out').innerHTML = '<p>Check those numbers: protein alone has about 4 calories a gram, so the calories look too low.</p>'; return; }
+    const need = Math.ceil(k / 10);
+    $('out').innerHTML = `<p class="big">${f1(r)} to 1: ${r <= 10.0499 ? 'passes the 10:1 rule' : 'misses the 10:1 rule'}</p><p>That's ${f1(p / k * 100)} g of protein per 100 calories. Protein makes up about ${Math.min(100, Math.round(p * 4 / k * 100))}% of the calories.${r <= 10.0499 ? '' : ` It would need ${need} g of protein to pass.`}</p>`;
+    if (write) history.replaceState(null, '', `?calories=${k}&protein=${p}`);
+  }
+  const q = new URLSearchParams(location.search);
+  if (parseFloat(q.get('calories') ?? '') > 0 && parseFloat(q.get('protein') ?? '') > 0) { cal.value = q.get('calories')!; pro.value = q.get('protein')!; }
+  draw(false);
+  $('calc').addEventListener('input', () => draw());
+</script>
+<style>
+  .yes th { font-weight: 700; }
+</style>

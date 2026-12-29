@@ -38,10 +38,8 @@ Same city only. Read every product pair first and list the unfair ones in `skip`
 - H-E-B vs Kroger, Aldi vs Kroger, Kroger vs Walmart prices: ON HOLD until the owner has read Kroger's API terms (developer.kroger.com/terms).
 
 ### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
-1. Drained ground beef calories calculator
-2. Protein to calorie ratio calculator (one page for "10:1 rule" and "protein per 100 calories" too)
-3. Bone-in vs boneless chicken: which is cheaper (reader's own prices + USDA yields)
-4. How much chicken for meal prep
+- Done 29 Dec 2026: /drained-ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
+- Next: How much chicken for meal prep
 
 ### Waiting for prices (don't write until the data is in)
 - Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.
