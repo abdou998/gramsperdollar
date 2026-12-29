@@ -313,4 +313,4 @@ in the HTML without JavaScript, (3) needs no sign-up, and (4) can be linked with
 - `/protein-per-dollar-calculator`: rebuilt cleaner; says if a price is good against the stores we track. `?price=39.99&servings=30&protein=25`, `?price=8.99&size=3&unit=lb&food=chicken-breast`
 - `/tools` lists them all. New Pinterest chart: `public/pins/data-raw-to-cooked-chicken.png`.
 - Whether AI assistants pick them up can't be promised or measured directly: watch Search Console (AI Overview impressions) and Cloudflare referrers.
-- Cloudflare > Security > Settings > Bot traffic must keep Search and Agent on "Allow", or ChatGPT and others can't show the site.
+- Cloudflare AI bot settings: confirmed 29 Dec 2026 (Search, Training and Agents on Allow; Bot fight mode and AI Labyrinth off). Done, no need to ask the owner again.
