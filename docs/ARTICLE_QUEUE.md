@@ -15,6 +15,15 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
   If one does, improve that page instead. Prefer topics Google's autocomplete suggests for the whole US over single-store ones.
 - Build must pass with no broken internal links. Check the rendered text reads naturally (no "0%", no broken grammar).
 
+### Food page rules (new, 29 Dec 2026)
+One page per food. Each must hold something a nutrition database doesn't: what that protein costs at the stores we price.
+1. First line: the number people searched for, with its amount and state (raw or cooked, drained or not).
+2. A short table by amount (the amounts people type: 1, 2, 3 eggs; 4, 6, 8 oz; per 100 g). Use US amounts first.
+3. Price: cheapest store, cost of 30 g of protein from it, and its rank in our list (live from `src/lib/data.ts`).
+4. Two or three of our recipes that use it.
+- Nutrition only from `data/nutrition.csv`, or USDA with the FDC number written in the page's sources. Never from memory. Cooked weights from `src/lib/cooked.ts`.
+- Link to the matching calculator instead of repeating its table. No health claims, no diet targets.
+
 ## Queue
 - [x] Cheapest Protein at Walmart: 21 foods ranked (2 Dec 2026) → /cheapest-protein-at-walmart
 - [x] Cheapest grocery store for protein, state by state (4 Dec 2026) → /cheapest-grocery-store-for-protein-by-state (updates itself as states are added)
@@ -26,11 +35,20 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] Cheapest protein sources: protein per dollar chart (28 Dec 2026) → /cheapest-protein-sources (national page, all stores; the main page for "protein per dollar" and "cheapest protein sources")
 - [x] H-E-B vs Walmart prices, all groceries (29 Dec 2026) → /heb-vs-walmart-prices (`compareBasket()` in src/lib/basket.ts + `BasketTable`)
 - [x] Is Aldi cheaper than H-E-B? all groceries (29 Dec 2026) → /is-aldi-cheaper-than-heb
-- [ ] High-protein meal prep under 600 calories (Google suggests "high protein meal prep under 600 calories" and "under 400"). Our recipes with 30 g+ protein and under 600 kcal, cheapest first, with cost, calories and one shopping list. Say plainly how many are under 400.
+- [ ] **Low-calorie high-protein meal prep** ("low calorie high protein meal prep", 2,900 US searches a month, difficulty 21). Our recipes with 30 g+ protein and under 600 kcal, cheapest first, with cost, calories and one shopping list. Say plainly how many are under 400. Use the search's words in the title and H1. (Was "under 600 calories", which has almost no searches.)
+- [ ] **Chicken thigh calories and protein** ("chicken thigh calories" 33,100, difficulty 23; "chicken thigh protein" 18,100, difficulty 17). First food page: follow the food page rules below.
+- [ ] **Chicken breast calories** ("chicken breast calories" 27,100, difficulty 21; "4 oz of chicken breast calories" 9,900). Food page. Protein from raw to cooked stays on /raw-to-cooked-chicken-calculator: link to it, don't repeat its table.
+- [ ] **Tofu protein** (22,200, difficulty 23). Food page: firm, extra firm, silken; per 100 g, per block, per dollar.
+- [ ] **How much protein in one egg** (22,200, difficulty 23). Food page: by number (1, 2, 3, 6) and by size.
+- [ ] **How much protein in cottage cheese** (9,900, difficulty 20). Food page: per half cup, per cup, per tub.
+- [ ] **How much protein in a can of tuna** ("how much protein in a tuna can" 8,100, difficulty 28). Food page: per can, drained.
+- [ ] **How much protein in peanut butter** (4,400, difficulty 14). Food page: per tablespoon, per 2 tablespoons.
+- [ ] **How much protein in Greek yogurt** (5,400, difficulty 29). Food page.
+- [ ] **How much protein in black beans** (4,400, difficulty 19). Food page: dry, canned, cooked.
 - [x] 100 or 150 grams of protein a day, cheaply (29 Dec 2026) → /cheapest-way-to-get-protein (a calculator, not an article: target, store and diet in, shopping list and cost out). Don't write a separate article on it.
 - [x] Raw to cooked chicken weight and protein (29 Dec 2026) → /raw-to-cooked-chicken-calculator
-- [ ] Cheap high-protein breakfasts: our breakfasts plus no-recipe combos (eggs, oats, Greek yogurt, milk, cottage cheese) with cost and protein.
-- [ ] Walmart vs Aldi prices for a week of high-protein food: only if it can be made clearly different from /aldi-vs-heb-vs-walmart-houston; otherwise skip.
+- Not an article: high-protein breakfasts, lunches, chicken meal prep and budget meals. We already have list pages for them (/recipes/meal/breakfast, /recipes/meal/lunch, /recipes/main/chicken, /recipes/cost/under-2-dollars), so those pages get improved in live sessions. An article would compete with them.
+- Dropped: Walmart vs Aldi for a week of high-protein food. /is-aldi-cheaper-than-walmart now covers it.
 
 ### Store vs store, all groceries (Google suggests "is <store> cheaper than <store>" for the whole US)
 Same city only. Read every product pair first and list the unfair ones in `skip` with the reason. One page per pair, only where the answer is worth reading.
@@ -39,7 +57,9 @@ Same city only. Read every product pair first and list the unfair ones in `skip`
 
 ### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
 - Done 29 Dec 2026: /ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
-- Next: a protein in food calculator (eggs by number, chicken and beef by weight). "Protein in food calculator" gets 2,400 US searches a month and a site with almost no authority ranks 6th.
+- Next: **recipe calorie calculator** ("recipe calorie calculator" 22,200, difficulty 21; sites with authority 10 and 13 on page one). Paste a recipe, get calories, protein and cost per serving, no sign-up. USDA SR28 with household measures: npm package `fda-nutrient-database` (`data/ABBREV.txt`, 8,789 foods, public domain data).
+- Then: grocery budget calculator (2,900, difficulty 8; USDA monthly food plans), protein in food calculator (2,400, difficulty 12), macro calculator from calories (3,600, difficulty 13).
+- The full 12-week plan with dates is a sheet the owner has ("Grams per Dollar publishing plan 2027").
 - Dropped: how much chicken for meal prep (under 90 searches a month)
 
 ### Waiting for prices (don't write until the data is in)
