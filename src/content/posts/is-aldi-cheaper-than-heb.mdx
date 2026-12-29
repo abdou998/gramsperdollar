@@ -1,0 +1,78 @@
+---
+title: "Is Aldi Cheaper Than H-E-B? Prices Compared"
+description: "The same groceries priced at an Aldi and an H-E-B in Houston. See how much you save at Aldi, and the few things that are cheaper at H-E-B."
+published: 2026-12-29
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+showPriceDates: false
+dataStores: [aldi-tx, heb-tx]
+---
+import BasketTable from '../../components/BasketTable.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { compareBasket } from '../../lib/basket';
+import { storeInfo, usd, stateUrl } from '../../lib/data';
+
+{/* Left out: tomatoes (vine vs Roma), lemons (weights estimated differently), walnuts (chopped vs halves), pumpkin seeds (salted vs raw), avocados (sizes not stated the same way), yellow pepper (same Aldi multipack as the red one). */}
+export const c = compareBasket('aldi-tx', 'heb-tx', ['tomato', 'lemon juice and zest', 'walnuts', 'pumpkin seeds', 'avocado', 'yellow bell pepper', 'whey protein isolate']);
+export const n = c.rows.length;
+export const save = Math.round((1 - c.total.a / c.total.b) * 100);
+export const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const low = (s) => s.replace(/\s*\((?:boneless|nonfat|extra firm)\)/, '').replace(/^[A-Z]/, (x) => x.toLowerCase()).replace(/^greek/, 'Greek');
+export const off = (r) => Math.round((1 - Math.min(r.a, r.b) / Math.max(r.a, r.b)) * 100);
+export const aldi = c.rows.filter((r) => r.winner === 'a').sort((p, q) => q.saving - p.saving);
+export const heb = c.rows.filter((r) => r.winner === 'b').sort((p, q) => q.saving - p.saving);
+export const food = (r) => !['Oils and spices', 'Baking'].includes(r.aisle);
+export const chicken = c.rows.find((r) => r.item === 'chicken breast');
+export const beef = c.rows.find((r) => r.item === 'ground beef 80/20');
+export const aisles = c.aisles.filter((g) => g.rows.length >= 3);
+
+**Yes. Aldi is about {save}% cheaper than H-E-B** for the everyday groceries we checked in Houston. The same {n} items, in the same amounts, cost
+**{usd(c.total.a)} at Aldi and {usd(c.total.b)} at H-E-B**. Aldi had the lower price on {c.wins.a} of them and H-E-B on {c.wins.b}.
+
+{chicken && chicken.winner === 'b' && <p><strong>The big exception is chicken breast:</strong> {usd(chicken.b)} a pound at H-E-B in a value pack, against {usd(chicken.a)} at Aldi. If you buy a lot of it, H-E-B wins some of that saving back.</p>}
+
+## Where Aldi saves you the most
+
+Biggest savings first.
+
+<ul>{aldi.filter(food).slice(0, 8).map((r) => <li>{r.name}: {usd(r.a)} vs {usd(r.b)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+## What's cheaper at H-E-B
+
+<ul>{heb.map((r) => <li>{r.name}: {usd(r.b)} vs {usd(r.a)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+## Aisle by aisle
+
+<ul>
+  {aisles.map((g) => { const k = g.a <= g.b ? 'Aldi' : 'H-E-B'; const d = Math.round((1 - Math.min(g.a, g.b) / Math.max(g.a, g.b)) * 100); return (
+    <li><strong>{g.name}:</strong> {d < 1 ? 'about the same at both' : `${k} is ${d}% cheaper`} ({g.rows.length} items)</li>
+  ); })}
+</ul>
+
+## All {n} prices, side by side
+
+The cheaper one is in green. Prices are for the same amount at both stores.
+
+<BasketTable cmp={c} a="Aldi" b="H-E-B" />
+
+## Can you do your whole shop at Aldi?
+
+For basics, mostly. The catch is choice. Aldi's site didn't list a few things our recipes need, such as dry red lentils, and some items only come one way:
+peppers in a three-pack, for example. H-E-B stocks far more brands and sizes. A simple split is Aldi for the staples, and H-E-B for chicken breast and
+whatever Aldi doesn't have.
+
+To see it for your own meals, pick them on our <a href="/planner">shopping list</a>. It adds up the whole list at every store that sells it all.
+
+More comparisons: <a href="/heb-vs-walmart-prices">H-E-B vs Walmart</a>, <a href="/cheapest-protein-at-aldi">the cheapest protein at Aldi</a> and
+<a href={stateUrl('texas')}>every Texas store we price</a>.
+
+## How we compared them
+
+- **One store each, same city:** {storeInfo('aldi-tx').location}, and {storeInfo('heb-tx').location}. Yours may differ a little.
+- **When:** Aldi prices were checked in {c.checked.a}, H-E-B's in {c.checked.b}. Some will have moved since.
+- **Where the prices come from:** aldi.us in its in-store mode, which can differ from the shelf, and heb.com's in-store prices. Regular prices, not sales.
+- **Like for like:** store brands where both have one. We left out {c.left} items that weren't a fair match, such as salted seeds against raw.
+- **Everyday cooking ingredients.** This isn't a full weekly shop: no snacks, drinks, cleaning products or name brands.
+
+<CiteThis title="Is Aldi Cheaper Than H-E-B? Prices Compared" path="/is-aldi-cheaper-than-heb" />

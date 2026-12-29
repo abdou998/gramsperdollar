@@ -1,9 +1,9 @@
 # Grams are as weighed/bought. `amount` is what readers see.
 # Whey: Dymatize ISO100, protein from the product label (see data/nutrition.csv).
 published = "2026-10-13"
-seo_name = "Whey Protein Pancakes"  # short, search-style name used in the Google title
+seo_name = "Whey Protein Pancakes (No Flour)"  # short, search-style name used in the Google title
 name = "High-protein whey pancake"
-description = "One big whey pancake that takes five minutes and keeps you full until lunch."
+description = "One big whey protein pancake with no flour and no oats, made with whey, an egg and milk. Ready in seven minutes."
 servings = 1
 cuisine = "American"
 meal = "breakfast"

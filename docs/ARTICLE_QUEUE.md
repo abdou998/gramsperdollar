@@ -24,10 +24,17 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] Kroger vs Walmart for protein, Houston (21 Dec 2026) → /kroger-vs-walmart-protein (linked from the Kroger and Walmart Houston ranking pages)
 - [x] Cheapest protein at Aldi: foods ranked (28 Dec 2026) → /cheapest-protein-at-aldi (Houston Aldi vs H-E-B/Walmart/Kroger; linked from the Aldi ranking page)
 - [x] Cheapest protein sources: protein per dollar chart (28 Dec 2026) → /cheapest-protein-sources (national page, all stores; the main page for "protein per dollar" and "cheapest protein sources")
+- [x] H-E-B vs Walmart prices, all groceries (29 Dec 2026) → /heb-vs-walmart-prices (`compareBasket()` in src/lib/basket.ts + `BasketTable`)
+- [x] Is Aldi cheaper than H-E-B? all groceries (29 Dec 2026) → /is-aldi-cheaper-than-heb
 - [ ] High-protein meal prep under 600 calories (Google suggests "high protein meal prep under 600 calories" and "under 400"). Our recipes with 30 g+ protein and under 600 kcal, cheapest first, with cost, calories and one shopping list. Say plainly how many are under 400.
 - [ ] 100 grams of protein a day for under $5: 3 example days from priced foods and recipes, cost at a typical store and at the cheapest one. No diet or weight-loss claims.
 - [ ] Cheap high-protein breakfasts: our breakfasts plus no-recipe combos (eggs, oats, Greek yogurt, milk, cottage cheese) with cost and protein.
 - [ ] Walmart vs Aldi prices for a week of high-protein food: only if it can be made clearly different from /aldi-vs-heb-vs-walmart-houston; otherwise skip.
+
+### Store vs store, all groceries (Google suggests "is <store> cheaper than <store>" for the whole US)
+Same city only. Read every product pair first and list the unfair ones in `skip` with the reason. One page per pair, only where the answer is worth reading.
+- Is Aldi cheaper than Walmart (Houston): big demand, but FinanceBuzz and MoneyLion already cover it well. Do it after the first two show results.
+- H-E-B vs Kroger, Aldi vs Kroger, Kroger vs Walmart prices: ON HOLD until the owner has read Kroger's API terms (developer.kroger.com/terms).
 
 ### Waiting for prices (don't write until the data is in)
 - Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.

@@ -294,3 +294,11 @@ Owner's brief: "clean, easy on the eye, recipes first, a simple to-do shopping l
 - Removed: TagKey, value pills on cards, recipe-by-store links under recipes.
 - `LOW_DEMAND` (hide four short recipe lists from Google) is built but switched off: ask the owner first.
 - Not added on purpose: pop-ups, autoplay video, a search box (15 recipes), invented ratings.
+
+## Update 29 Dec 2026: store vs store, all groceries
+- Google suggests "is Aldi / H-E-B / Walmart cheaper than ..." nationwide, and results for the H-E-B pairs are weak (spam pages, one honest 38-item check from 2022).
+- `src/lib/basket.ts` compares every item in `data/prices.csv` at two stores in the same city: same amount, swaps and organic mismatches left out automatically,
+  other unfair pairs listed by hand in `skip`. `BasketTable.astro` shows it by aisle. Pages: `/heb-vs-walmart-prices`, `/is-aldi-cheaper-than-heb`.
+- Aisles tidied in `data/aisles.csv` (no more "Pantry"/"Other"), which also groups the weekly shopping list better.
+- Homepage `WebSite` schema has `alternateName`: Google "corrected" gramsperdollar to the unit "grams per dollar". `favicon.ico` added for Bing.
+- Whey pancake retitled "(No Flour)", a search Google suggests and the recipe answers.
