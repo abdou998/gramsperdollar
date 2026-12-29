@@ -1,0 +1,90 @@
+---
+title: "H-E-B vs Walmart Prices: Is H-E-B Cheaper?"
+description: "We compared the same groceries at an H-E-B and a Walmart in Houston, aisle by aisle, using real shelf prices. See who wins, and what to buy where."
+published: 2026-12-29
+recipes: []
+listRecipesAtEnd: false
+liveData: true
+showPriceDates: false
+dataStores: [heb-tx, walmart-tx]
+---
+import BasketTable from '../../components/BasketTable.astro';
+import CiteThis from '../../components/CiteThis.astro';
+import { compareBasket } from '../../lib/basket';
+import { getPlan, storeInfo, rankUrl, usd, stateUrl } from '../../lib/data';
+
+{/* Left out: cheddar (shredded vs block), canned chicken (different cuts), paprika (Hungarian vs plain), avocados (different sizes), whey (a supplement). */}
+export const c = compareBasket('heb-tx', 'walmart-tx', ['cheddar cheese', 'chicken canned', 'paprika', 'avocado', 'whey protein isolate']);
+export const [A, B] = ['H-E-B', 'Walmart'];
+export const n = c.rows.length;
+export const pct = (x, y) => Math.round((1 - x / y) * 100);
+export const cheap = c.total.a <= c.total.b ? 'a' : 'b';
+export const win = cheap === 'a' ? A : B;
+export const lose = cheap === 'a' ? B : A;
+export const typical = Math.max(1, Math.round(Math.abs(1 - c.typical) * 100));
+export const gap = Math.abs(pct(Math.min(c.total.a, c.total.b), Math.max(c.total.a, c.total.b)));
+export const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+export const low = (s) => s.replace(/\s*\((?:boneless|nonfat|extra firm)\)/, '').replace(/^[A-Z]/, (x) => x.toLowerCase()).replace(/^greek/, 'Greek');
+export const food = (r) => !['Oils and spices', 'Baking'].includes(r.aisle);
+export const best = (k) => c.rows.filter((r) => r.winner === k).filter(food).sort((p, q) => q.saving - p.saving);
+export const off = (r) => Math.round((1 - Math.min(r.a, r.b) / Math.max(r.a, r.b)) * 100);
+export const aisles = c.aisles.filter((g) => g.rows.length >= 3);
+export const aisleWin = (k) => aisles.filter((g) => (k === 'a' ? g.a < g.b * 0.99 : g.b < g.a * 0.99)).map((g) => g.name.toLowerCase());
+export const plan = getPlan('january-cut').stores;
+export const chicken = c.rows.find((r) => r.item === 'chicken breast');
+export const milk = c.rows.find((r) => r.item === 'milk whole');
+
+**{win} is cheaper than {lose}, by about {gap}%.** We compared the same {n} groceries at one H-E-B and one Walmart in Houston. In the same amounts,
+they come to **{usd(c.total.a)} at H-E-B and {usd(c.total.b)} at Walmart**. H-E-B has the lower price on {c.wins.a} items, Walmart on {c.wins.b}, and {c.wins.tie} cost the same.
+
+{typical <= 5 && <p>On a typical item the gap is only about {typical}%. The savings come from a few things, so it pays to know which.</p>}
+
+## What to buy where
+
+Biggest savings first.
+
+**Cheaper at H-E-B:**
+
+<ul>{best('a').slice(0, 7).map((r) => <li>{r.name}: {usd(r.a)} vs {usd(r.b)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+**Cheaper at Walmart:**
+
+<ul>{best('b').slice(0, 7).map((r) => <li>{r.name}: {usd(r.b)} vs {usd(r.a)} {r.unit === 'each' ? 'each' : `per ${r.unit}`} ({off(r)}% less)</li>)}</ul>
+
+## Aisle by aisle
+
+<ul>
+  {aisles.map((g) => { const k = g.a <= g.b ? 'a' : 'b'; const d = Math.round((1 - Math.min(g.a, g.b) / Math.max(g.a, g.b)) * 100); return (
+    <li><strong>{g.name}:</strong> {d < 1 ? 'about the same at both' : `${k === 'a' ? A : B} is ${d}% cheaper`} ({g.rows.length} items)</li>
+  ); })}
+</ul>
+
+{chicken && chicken.winner === 'a' && <p><strong>Meat is where H-E-B stands out.</strong> Its fresh chicken breast value pack works out at {usd(chicken.a)} a pound, less than Walmart's frozen Great Value bag at {usd(chicken.b)}.</p>}
+
+## All {n} prices, side by side
+
+The cheaper one is in green. Prices are for the same amount at both stores, so a bigger pack doesn't get an unfair advantage.
+
+<BasketTable cmp={c} a={A} b={B} />
+
+## What a week of meals costs at each
+
+Item prices only tell you so much, so we also priced our <a href="/cheap-high-protein-meal-plan-for-cutting">7-day high-protein meal plan</a> at both:
+**{usd(plan['heb-tx'].cost_per_day)} a day at H-E-B and {usd(plan['walmart-tx'].cost_per_day)} at Walmart**.
+
+Want this for your own meals? Pick them on our <a href="/planner">shopping list</a> and it shows the cheapest store for the whole list.
+
+## Is Aldi cheaper than both?
+
+For most things, yes. See <a href="/is-aldi-cheaper-than-heb">Aldi vs H-E-B, item by item</a>. If you mostly care about protein,
+we've compared <a href="/aldi-vs-heb-vs-walmart-houston">all three in Houston</a> and every store we price <a href={stateUrl('texas')}>in Texas</a>.
+
+## How we compared them
+
+- **One store each, same city:** {storeInfo('heb-tx').location}, and {storeInfo('walmart-tx').location}. Yours may differ a little.
+- **When:** H-E-B prices were checked in {c.checked.a}, Walmart's in {c.checked.b}. Some will have moved since.
+- **Regular prices,** not sales, coupons or Rollbacks. H-E-B's are its in-store prices; curbside costs a little more.
+- **Like for like:** store brands where both have one. We left out {c.left} items that weren't a fair match, such as shredded cheese against a block.
+- **Everyday cooking ingredients.** This isn't a full weekly shop: no snacks, drinks, cleaning products or name brands.
+
+<CiteThis title="H-E-B vs Walmart Prices: Is H-E-B Cheaper?" path="/heb-vs-walmart-prices" />

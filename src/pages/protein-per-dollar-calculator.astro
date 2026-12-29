@@ -2,15 +2,16 @@
 // Protein per dollar calculator: grams of protein for every $1, and what 30 g of protein costs, for any product.
 // Two ways in: the US nutrition label (servings x protein per serving) or pack weight x protein per 100 g
 // (presets from data/nutrition.csv, our USDA/label values). Compare up to 3 products; the comparison lives in the URL
-// so it can be shared. Benchmarks come from our own store prices.
+// so it can be shared. One product can also be linked with plain numbers in the address (people and AI assistants can write these):
+//   ?price=39.99&servings=30&protein=25   ?price=8.99&size=3&unit=lb&food=chicken-breast
+// Pick a food and it says how the price compares with the stores we track. The example table is in the HTML, readable without JavaScript.
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import ShelfTag from '../components/ShelfTag.astro';
 import { ogCard, OG_SIZE } from '../lib/og';
 import { TIERS } from '../lib/value';
-import { bestFoods, rankStores, storeRank, storeInfo, rankUrl, usd, leanness, monthLabel } from '../lib/data';
+import { rankStores, storeRank, usd, typicalFoods, checkedSpan } from '../lib/data';
 
 // Presets: the foods we rank, with protein per 100 g as sold (raw meat, dry beans and grains).
 const csv = (f: string) => fs.readFileSync(path.join(process.cwd(), 'data', f), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
@@ -20,37 +21,40 @@ const presets = csv('protein_sources.csv').slice(1).map((l) => l.split(','))
   .filter((x): x is { item: string; name: string; p: number } => !!x.p && x.p > 0)
   .sort((a, b) => a.name.localeCompare(b.name));
 
-// Benchmarks: the best price we've found for each food, across every store we track.
+// What every food costs at the stores we track: protein per $1, best first (for "is this a good price?").
 const ids = rankStores().filter((id) => storeRank(id).length >= 10);
-const best = bestFoods(ids);
-const bench = best.slice(0, 8);
-const leanBest = best.filter((r) => leanness(r.protein_share).key === 'lean').slice(0, 5);
-const checked = ids.flatMap((id) => storeRank(id).map((r) => r.checked)).sort().at(-1);
-const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
+const stores = Object.fromEntries(presets.map(({ item }) => [item, ids.flatMap((id) => storeRank(id).filter((r) => r.item === item).map((r) => r.protein_per_dollar)).sort((a, b) => b - a)]));
+const SHOW = ['chicken breast', 'egg whole', 'black beans dry', 'milk whole', 'tuna canned light drained', 'greek yogurt plain nonfat', 'ground beef 80/20', 'whey protein isolate'];
+const foods = typicalFoods().filter((r) => SHOW.includes(r.item)); // the full list is on /cheapest-protein-sources
+const span = checkedSpan(ids.flatMap((id) => storeRank(id).map((r) => r.checked)));
+const chicken = foods.find((r) => r.item === 'chicken breast')!;
+// Worked example: a real tub at a real price (20 servings x 25 g, from the label).
+const tub = storeRank('walmart-ca').find((r) => r.item === 'whey protein isolate')!;
+const TUB_G = 20 * 25;
 
 const title = 'Protein per Dollar Calculator: Compare Any Food';
-const description = 'Free calculator: enter the price and the protein on the label to get grams of protein per $1 and the cost of 30 g of protein. Compare up to 3 products.';
+const description = 'Free calculator: enter the price and the protein on the label to get the cost per gram of protein, grams per $1 and if it is a good price. Compare 3 products.';
 const ld = {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Protein per dollar calculator',
   url: new URL('/protein-per-dollar-calculator', Astro.site).href, applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, description,
+  featureList: ['Grams of protein per dollar', 'Cost per gram of protein', 'Cost of 30 g of protein', 'Compare up to 3 products', 'Compare a price with US supermarkets'],
   publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site!.href },
 };
 ---
 <Base title={title} description={description} jsonLd={[ld]} image={ogCard('protein-per-dollar-calculator', Astro.site!)} imageSize={OG_SIZE}>
-  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Protein per dollar calculator', url: '/protein-per-dollar-calculator' }]} />
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Protein per dollar calculator', url: '/protein-per-dollar-calculator' }]} />
   <header class="head">
     <h1>Protein per dollar calculator</h1>
-    <p class="lede">How much protein does $1 buy? Type in the price and the protein from the label, and see grams of protein per dollar and
-      what 30 g of protein costs. Add a second and third product to compare.</p>
+    <p class="lede">Type in the price and the protein on the label. See what each gram costs, and if it's a good price.</p>
   </header>
 
-  <script type="application/json" id="calc-data" set:html={JSON.stringify({ presets, tiers: TIERS })} />
+  <script type="application/json" id="calc-data" set:html={JSON.stringify({ presets, tiers: TIERS, stores })} />
 
   <form class="calc" id="calc" novalidate>
     <div class="rows" id="rows"></div>
     <p class="calc-actions">
-      <button type="button" class="btn-ghost" id="add-row">+ Compare another product</button>
+      <button type="button" class="btn-ghost" id="add-row">+ Compare another</button>
       <button type="button" class="linkish small" id="share" hidden>Copy a link to this comparison</button>
       <span class="small muted" id="share-msg" aria-live="polite"></span>
     </p>
@@ -58,26 +62,28 @@ const ld = {
   </form>
 
   <template id="row-tpl">
-    <fieldset class="row panel">
+    <fieldset class="row">
       <legend class="sr-only">Product</legend>
-      <div class="row-top">
-        <label class="f name">Product <input type="text" data-f="name" placeholder="e.g. chicken breast, 3 lb" autocomplete="off" /></label>
-        <label class="f price">Price ($) <input type="number" data-f="price" min="0" step="0.01" inputmode="decimal" placeholder="8.99" /></label>
+      <div class="name-row" data-name hidden>
+        <label class="f">Name (optional) <input type="text" data-f="name" autocomplete="off" /></label>
         <button type="button" class="remove linkish small" data-remove>Remove</button>
       </div>
       <div class="mode" role="radiogroup" aria-label="Where the protein number comes from">
-        <label><input type="radio" value="label" data-mode checked /> From the nutrition label</label>
-        <label><input type="radio" value="weight" data-mode /> By weight (fresh meat, loose foods)</label>
+        <label><input type="radio" value="label" data-mode checked /> It has a nutrition label</label>
+        <label><input type="radio" value="weight" data-mode /> It's sold by weight (meat, beans)</label>
       </div>
-      <div class="m m-label">
-        <label class="f">Servings per container <input type="number" data-f="servings" min="0" step="0.1" inputmode="decimal" placeholder="12" /></label>
-        <label class="f">Protein per serving (g) <input type="number" data-f="pps" min="0" step="0.1" inputmode="decimal" placeholder="6" /></label>
-      </div>
-      <div class="m m-weight" hidden>
-        <label class="f">Pack size <span class="pack"><input type="number" data-f="size" min="0" step="0.01" inputmode="decimal" placeholder="3" />
-          <select data-f="unit" aria-label="Unit"><option value="lb">lb</option><option value="oz">oz</option><option value="kg">kg</option><option value="g">g</option></select></span></label>
-        <label class="f">Food <select data-f="food"><option value="">Choose a food…</option></select></label>
-        <label class="f">Protein per 100 g <input type="number" data-f="p100" min="0" step="0.1" inputmode="decimal" placeholder="22.5" /></label>
+      <div class="fields">
+        <label class="f">Price ($) <input type="number" data-f="price" min="0" step="0.01" inputmode="decimal" placeholder="8.99" /></label>
+        <div class="m m-label">
+          <label class="f">Servings in the pack <input type="number" data-f="servings" min="0" step="0.1" inputmode="decimal" placeholder="12" /></label>
+          <label class="f">Protein per serving (g) <input type="number" data-f="pps" min="0" step="0.1" inputmode="decimal" placeholder="25" /></label>
+        </div>
+        <div class="m m-weight" hidden>
+          <label class="f food">Food <select data-f="food"><option value="">Choose a food…</option></select></label>
+          <label class="f">Weight <span class="pack"><input type="number" data-f="size" min="0" step="0.01" inputmode="decimal" placeholder="3" />
+            <select data-f="unit" aria-label="Unit"><option value="lb">lb</option><option value="oz">oz</option><option value="kg">kg</option><option value="g">g</option></select></span></label>
+          <label class="f">Protein per 100 g <input type="number" data-f="p100" min="0" step="0.1" inputmode="decimal" placeholder="22.5" /></label>
+        </div>
       </div>
       <output class="result" data-out>
         <span class="r-empty small muted">Fill in the price and protein to see the result.</span>
@@ -86,44 +92,35 @@ const ld = {
   </template>
 
   <section aria-labelledby="bench">
-    <h2 id="bench">How does your number compare?</h2>
-    <p>The best prices we've found for everyday protein foods, across the {ids.length} US stores we track (prices checked up to {monthLabel(checked)}):</p>
-    <ol class="bench">
-      {bench.map((r) => <li><strong>{r.name}</strong>: {r.protein_per_dollar.toFixed(1)} g per $1 at <a href={rankUrl(r.store)}>{where(r.store)}</a></li>)}
-    </ol>
-    <p>Mostly protein (lean) and cheapest:</p>
-    <ol class="bench">
-      {leanBest.map((r) => <li><strong>{r.name}</strong>: {r.protein_per_dollar.toFixed(1)} g per $1, so 30 g of protein for {usd(r.cost_per_30g!)}, at <a href={rankUrl(r.store)}>{where(r.store)}</a></li>)}
-    </ol>
-    <p><a href="/cheapest-protein-sources">Protein per dollar chart: the cheapest protein sources</a> · <a href="/cheapest-protein">Every food at every store, ranked</a> · <a href="/protein-price-index">Protein Price Index</a></p>
+    <h2 id="bench">What's a good price for protein?</h2>
+    <p>Under <strong>$1.20 for 30 g of protein</strong> is great value. Over $2 is pricey. This is what everyday foods cost at a typical US store:</p>
+    <table>
+      <thead><tr><th scope="col">Food</th><th scope="col" class="num">30 g protein</th><th scope="col" class="num">Protein per $1</th></tr></thead>
+      <tbody>{foods.map((r) => <tr><th scope="row">{r.name}</th><td class="num">{usd(r.cost30)}</td><td class="num">{r.ppd.toFixed(0)} g</td></tr>)}</tbody>
+    </table>
+    <p class="small muted note">Middle price across the {ids.length} stores we track, checked {span}. <a href="/cheapest-protein-sources">See all the foods</a> or <a href="/cheapest-protein">pick your store</a>.</p>
   </section>
 
-  <section aria-labelledby="read" class="prose">
-    <h2 id="read">How to read the result</h2>
-    <p class="tag-line"><ShelfTag value={20} /> <span>This is the yellow tag you'll see all over the site: grams of protein for every $1 you spend. Higher is better.</span></p>
-    <ul>{TIERS.map((t) => <li><span class:list={['tier', `tier-${t.key}`]}>{t.label}</span> {t.blurb}</li>)}</ul>
-    <p><strong>Cost of 30 g of protein</strong> is the same number turned around: about what a high-protein meal needs. It's easier to
-      picture: "$0.70 for 30 g" beats "43 g per $1" when you're standing in the aisle.</p>
-    <h2>Cheap protein vs lean protein</h2>
-    <p>Dry beans, peanut butter and oats often win on protein per dollar, but most of their calories are carbs or fat. If you're
-      cutting, compare lean foods with each other (chicken breast, tuna, egg whites, nonfat Greek yogurt, cottage cheese,
-      whey). The label tells you: if the grams of protein × 4 come to about half the calories or more, it's lean.</p>
-    <h2>Getting the numbers right</h2>
+  <section aria-labelledby="formula" class="prose">
+    <h2 id="formula">How to work out the cost per gram of protein</h2>
+    <p><strong>Price ÷ (servings per container × protein per serving).</strong></p>
+    <p>Example: a tub of whey isolate with 20 servings of 25 g has {TUB_G} g of protein. At {usd(tub.price)} that's
+      {' '}{(tub.price / TUB_G * 100).toFixed(1)}¢ a gram, or {usd(tub.price / TUB_G * 30)} for 30 g. Chicken breast at a typical store is {usd(chicken.cost30)} for the same 30 g.</p>
     <ul>
-      <li><strong>Use the whole pack price</strong>, the one you pay at the till. Sales count if you'd really buy at that price.</li>
-      <li><strong>Raw vs cooked:</strong> labels and our presets use the food as sold (raw meat, dry beans). Don't mix raw and cooked numbers.</li>
-      <li><strong>Protein powder:</strong> servings per container × protein per scoop, from the tub.</li>
-      <li><strong>Eggs:</strong> a large egg has about 6 g of protein, so a dozen is roughly 75 g.</li>
+      <li><strong>Use the whole pack price</strong>, what you pay at the checkout.</li>
+      <li><strong>Don't mix raw and cooked.</strong> Labels on raw meat are for raw weight. <a href="/raw-to-cooked-chicken-calculator">Convert raw to cooked here</a>.</li>
+      <li><strong>Cheap isn't always lean.</strong> Beans and peanut butter are great value, but most of their calories are carbs or fat.</li>
     </ul>
-    <p>Want this worked out for whole meals? Every <a href="/recipes">recipe on the site</a> shows its own number, and the
-      <a href="/planner">meal planner</a> does it for a whole week.</p>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}
+      <a href="?price=39.99&servings=30&protein=25">?price=39.99&amp;servings=30&amp;protein=25</a> or{' '}
+      <a href="?price=8.99&size=3&unit=lb&food=chicken-breast">?price=8.99&amp;size=3&amp;unit=lb&amp;food=chicken-breast</a>.</p>
   </section>
 </Base>
 
 <script>
   type Preset = { item: string; name: string; p: number };
   type Tier = { key: string; label: string; min: number };
-  const { presets, tiers } = JSON.parse(document.getElementById('calc-data')!.textContent || '{}') as { presets: Preset[]; tiers: Tier[] };
+  const { presets, tiers, stores } = JSON.parse(document.getElementById('calc-data')!.textContent || '{}') as { presets: Preset[]; tiers: Tier[]; stores: Record<string, number[]> };
   const rows = document.getElementById('rows')!;
   const tpl = document.getElementById('row-tpl') as HTMLTemplateElement;
   const addBtn = document.getElementById('add-row') as HTMLButtonElement;
@@ -134,8 +131,19 @@ const ld = {
   const FIELDS = ['name', 'price', 'servings', 'pps', 'size', 'unit', 'food', 'p100'];
   let n = 0;
   const num = (v: string) => { const x = parseFloat(v); return Number.isFinite(x) && x > 0 ? x : 0; };
+  const slug = (s: string) => s.replace(/[^a-z0-9]+/g, '-');
   const tierOf = (v: number) => tiers.find((t) => v >= t.min)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  // "Is this a good price?": where this price sits among the stores we track, for a food from the list.
+  function against(item: string, ppd: number) {
+    const all = stores[item] ?? [];
+    if (all.length < 5) return '';
+    const beats = all.filter((x) => ppd > x * 1.005).length;
+    const word = beats === all.length ? 'Great' : beats >= all.length / 2 ? 'Good' : beats ? 'Fair' : 'High';
+    const why = beats === all.length ? `better than all ${all.length} stores we track` : beats ? `better than ${beats} of the ${all.length} stores we track` : `all ${all.length} stores we track are as cheap or cheaper`;
+    return `<span><strong>${word} price for this food:</strong> ${why}.</span>`;
+  }
 
   function addRow(vals: Record<string, string> = {}, mode = 'label') {
     if (rows.children.length >= 3) return;
@@ -143,14 +151,14 @@ const ld = {
     const id = ++n;
     node.querySelectorAll<HTMLInputElement>('[data-mode]').forEach((r) => { r.name = `mode-${id}`; r.checked = r.value === mode; });
     const food = node.querySelector<HTMLSelectElement>('[data-f="food"]')!;
-    presets.forEach((p) => food.add(new Option(`${p.name} (${p.p} g per 100 g)`, p.item)));
+    presets.forEach((p) => food.add(new Option(p.name, p.item)));
     for (const f of FIELDS) { const el = node.querySelector<HTMLInputElement>(`[data-f="${f}"]`); if (el && vals[f] != null) el.value = vals[f]; }
     node.querySelector('[data-remove]')!.addEventListener('click', () => { node.remove(); update(); });
     food.addEventListener('change', () => {
       const p = presets.find((x) => x.item === food.value);
       if (p) node.querySelector<HTMLInputElement>('[data-f="p100"]')!.value = String(p.p);
       const name = node.querySelector<HTMLInputElement>('[data-f="name"]')!;
-      if (p && !name.value) name.value = p.name;
+      if (p && (!name.value || presets.some((x) => x.name === name.value))) name.value = p.name;
     });
     rows.append(node);
     update();
@@ -168,16 +176,17 @@ const ld = {
     const list = [...rows.children] as HTMLElement[];
     const res = list.map((row) => {
       row.querySelectorAll<HTMLElement>('.m').forEach((m) => { m.hidden = !m.classList.contains(`m-${row.querySelector<HTMLInputElement>('[data-mode]:checked')!.value}`); });
-      (row.querySelector('[data-remove]') as HTMLElement).hidden = list.length < 2;
+      (row.querySelector('[data-name]') as HTMLElement).hidden = list.length < 2; // names only matter when comparing
       const r = read(row);
       const out = row.querySelector('[data-out]')!;
       if (!r.price || !r.protein) { out.innerHTML = '<span class="r-empty small muted">Fill in the price and protein to see the result.</span>'; return { ...r, ppd: 0 }; }
       const ppd = r.protein / r.price;
       const t = tierOf(ppd);
-      out.innerHTML = `<span class="tag" role="img" aria-label="${ppd.toFixed(1)} grams of protein per dollar"><span class="tag-number" aria-hidden="true">${ppd.toFixed(1)}</span><span class="tag-unit" aria-hidden="true">g protein<br>per $1</span></span>
+      out.innerHTML = `<span class="tag" role="img" aria-label="${ppd.toFixed(1)} grams of protein per dollar"><span class="tag-number" aria-hidden="true">${ppd.toFixed(1)}</span><span class="tag-unit" aria-hidden="true">g per $1</span></span>
         <span class="r-text"><span class="tier tier-${t.key}">${t.label}</span>
-        <span>30 g of protein costs <strong>$${(30 / ppd).toFixed(2)}</strong></span>
-        <span class="small muted">${Math.round(r.protein).toLocaleString('en-US')} g of protein in the pack for $${r.price.toFixed(2)}</span></span>`;
+        <span>30 g of protein costs <strong>$${(30 / ppd).toFixed(2)}</strong> (${(100 / ppd).toFixed(1)}¢ a gram)</span>
+        ${r.mode === 'weight' ? against(r.vals.food, ppd) : ''}
+        <span class="small muted">${Math.round(r.protein).toLocaleString('en-US')} g of protein in the pack</span></span>`;
       return { ...r, ppd };
     });
     addBtn.hidden = list.length >= 3;
@@ -190,9 +199,18 @@ const ld = {
         : `<strong>${label(s[0], 0)} wins:</strong> ${more}% more protein for your money than ${label(s[1], 1)}.`;
     } else verdict.textContent = '';
     share.hidden = done.length === 0;
-    // Keep the comparison in the URL so it can be bookmarked or shared.
-    const state = res.map((r) => [r.mode === 'label' ? 'l' : 'w', ...FIELDS.map((f) => r.vals[f] ?? '')].map(encodeURIComponent).join('~')).join('|');
-    history.replaceState(null, '', done.length ? `#c=${state}` : location.pathname);
+    // Keep it in the URL so it can be bookmarked or shared: plain numbers for one product, a packed #c= for a comparison.
+    let to = location.pathname;
+    if (done.length && res.length === 1) {
+      const v = res[0].vals, w = res[0].mode === 'weight', q = new URLSearchParams();
+      const preset = w && presets.find((p) => p.item === v.food);
+      if (v.name && !(preset && preset.name === v.name)) q.set('name', v.name);
+      q.set('price', v.price);
+      if (w) { q.set('size', v.size); q.set('unit', v.unit); if (preset) q.set('food', slug(preset.item)); if (!preset || String(preset.p) !== v.p100) q.set('per100', v.p100); }
+      else { q.set('servings', v.servings); q.set('protein', v.pps); }
+      to += `?${q}`;
+    } else if (done.length) to += `#c=${res.map((r) => [r.mode === 'label' ? 'l' : 'w', ...FIELDS.map((f) => r.vals[f] ?? '')].map(encodeURIComponent).join('~')).join('|')}`;
+    history.replaceState(null, '', to);
   }
 
   rows.addEventListener('input', update);
@@ -209,35 +227,49 @@ const ld = {
       addRow(Object.fromEntries(FIELDS.map((f, i) => [f, rest[i] ?? ''])), mode === 'w' ? 'weight' : 'label');
     });
   }
-  if (!rows.children.length) { addRow(); addRow({}, 'weight'); }
+  // Plain numbers in the address: ?price=39.99&servings=30&protein=25 or ?price=8.99&size=3&unit=lb&food=chicken-breast
+  const q = new URLSearchParams(location.search);
+  if (!rows.children.length && num(q.get('price') ?? '')) {
+    const g = (k: string) => q.get(k) ?? '', food = presets.find((p) => slug(p.item) === g('food'));
+    addRow({ name: g('name') || (food?.name ?? ''), price: g('price'), servings: g('servings'), pps: g('protein'), size: g('size'), unit: G[g('unit')] ? g('unit') : 'lb', food: food?.item ?? '', p100: g('per100') || String(food?.p ?? '') }, num(g('size')) ? 'weight' : 'label');
+  }
+  if (!rows.children.length) addRow();
 </script>
 
 <style>
-  .head { max-width: 46rem; }
-  .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); }
-  .calc { max-width: 46rem; margin: 1.5rem 0 2.5rem; }
+  .head h1 { font-size: var(--step-3); margin-bottom: 0.6rem; }
+  .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); }
+  .calc { max-width: 40rem; margin: 1.75rem 0 0; }
   .rows { display: grid; gap: 1rem; }
-  .row { border: 0; margin: 0; padding: 1rem 1.15rem; display: grid; gap: 0.75rem; }
-  .row-top { display: grid; grid-template-columns: 1fr 9rem auto; gap: 0.6rem; align-items: end; }
-  .f { display: grid; gap: 0.25rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
-  .f input, .f select { font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.6rem; width: 100%; min-width: 0; }
-  .pack { display: grid; grid-template-columns: 1fr 5rem; gap: 0.4rem; }
-  .mode { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: var(--step--1); }
-  .mode label { display: inline-flex; gap: 0.35rem; align-items: center; cursor: pointer; }
-  .m { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
-  .m[hidden] { display: none; }
-  .result { display: flex; gap: 1rem; align-items: center; min-height: 3.5rem; }
-  .result :global(.r-text) { display: grid; gap: 0.15rem; justify-items: start; }
+  .row { margin: 0; padding: 1.5rem; display: grid; gap: 1.25rem; min-width: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .name-row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
+  .name-row[hidden], .m[hidden] { display: none; }
+  .fields { display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; gap: 1rem; align-items: end; }
+  .m { display: contents; }
+  .food { grid-column: 1 / -1; order: -1; }
+  .f { display: grid; gap: 0.35rem; font-weight: 600; min-width: 0; }
+  .f input, .f select { font: inherit; font-weight: 400; color: var(--ink); border: 1.5px solid var(--basil); border-radius: 10px; width: 100%; min-width: 0; }
+  .f input { background: var(--paper); padding: 0.55rem 0.8rem; }
+  .pack { display: grid; grid-template-columns: 1fr 4.75rem; gap: 0.4rem; }
+  .mode { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .mode label { display: inline-flex; gap: 0.45rem; align-items: center; min-height: 1.75rem; cursor: pointer; }
+  .mode input { accent-color: var(--basil); width: 1.1rem; height: 1.1rem; margin: 0; }
+  .result { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .result :global(.r-text) { display: grid; gap: 0.2rem; justify-items: start; flex: 1 1 15rem; }
   .calc-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 1rem; }
   .verdict { font-size: var(--step-1); margin-top: 0.5rem; }
   .verdict:empty { display: none; }
   .btn-ghost { font: inherit; font-weight: 600; background: var(--paper); border: 1.5px solid var(--basil); color: var(--basil); border-radius: 999px; padding: 0.4rem 0.95rem; cursor: pointer; }
-  .linkish { background: none; border: 0; padding: 0; color: var(--basil); text-decoration: underline; cursor: pointer; font: inherit; }
-  .remove { align-self: center; }
-  .bench { padding-left: 1.4rem; max-width: var(--measure); }
-  .bench li { margin: 0.25rem 0; }
-  section { margin-top: 2.25rem; }
-  .tag-line { display: flex; gap: 1rem; align-items: center; }
+  .linkish { background: none; border: 0; padding: 0.2rem 0; color: var(--basil); text-decoration: underline; cursor: pointer; font: inherit; }
+  section { margin-top: 3rem; max-width: 40rem; }
+  .prose a { overflow-wrap: anywhere; }
+  thead th { white-space: normal; vertical-align: bottom; }
+  section h2 { margin: 0 0 1rem; }
+  table { font-size: var(--step-0); }
+  tbody th { font-family: var(--body); font-weight: 500; }
+  .note { margin-top: 0.9rem; }
+  th, td { padding: 0.6rem 0; } th + th, td { padding-left: 0.75rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 34rem) { .row-top { grid-template-columns: 1fr 7rem; } .remove { grid-column: 1 / -1; justify-self: start; } }
+  @media (max-width: 34rem) { .row { padding: 1.1rem; } .fields { grid-template-columns: 1fr 1fr; } .fields > .f { grid-column: 1 / -1; } }
+  @media (max-width: 24rem) { table { font-size: var(--step--1); } th + th, td { padding-left: 0.4rem; } }
 </style>

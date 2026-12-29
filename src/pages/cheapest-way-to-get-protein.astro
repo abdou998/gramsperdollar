@@ -1,0 +1,142 @@
+---
+// "What's the cheapest way to get 150 g of protein a day?" Pick a target, a store and a diet; get a short list with the cost.
+// The 150 g answer, the cost per target and the cost per store are all in the HTML. Any answer can be linked:
+//   ?protein=150   ?protein=120&store=aldi-tx   ?protein=100&diet=vegetarian
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { dayFoods, dayPrices, dayStores } from '../lib/dayprices';
+import { dayPlan } from '../lib/dayplan';
+import { checkedSpan, rankUrl, storeInfo, storeRank, usd } from '../lib/data';
+import { ogCard, OG_SIZE } from '../lib/og';
+
+const T = 150;
+const now = dayPlan(dayFoods, dayPrices.typical, T);
+const targets = [100, 120, 150, 180, 200].map((t) => ({ t, ...dayPlan(dayFoods, dayPrices.typical, t) }));
+const where = (id: string) => `${storeInfo(id).store}, ${storeInfo(id).city}`;
+// Same target everywhere: price per gram of protein in the plan x 150, so a plan that lands on 155 g isn't marked up for it.
+const stores = dayStores.map((id) => { const d = dayPlan(dayFoods, dayPrices[id], T); return { id, cost: d.cost / d.protein * T }; }).sort((a, b) => a.cost - b.cost);
+const lo = stores[0], hi = stores.at(-1)!;
+const items = new Set(dayFoods.map((f) => f.item));
+const span = checkedSpan(dayStores.flatMap((id) => storeRank(id).filter((r) => items.has(r.item)).map((r) => r.checked)));
+const title = 'Cheapest Way to Get 100g or 150g of Protein a Day';
+const description = `150 g of protein a day costs about ${usd(now.cost)} at a typical US supermarket. Free calculator: pick your target, store and diet and get the shopping list.`;
+const url = new URL('/cheapest-way-to-get-protein', Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cheapest way to get protein calculator', url,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, description,
+  featureList: ['Cheapest foods for a daily protein target', 'Cost per day and per week', 'Prices from US supermarkets', 'Vegetarian and vegan options'],
+  publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site!.href },
+};
+---
+<Base title={title} description={description} jsonLd={[ld]} image={ogCard('cheapest-way-to-get-protein', Astro.site!)} imageSize={OG_SIZE}>
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Cheapest way to get protein', url: '/cheapest-way-to-get-protein' }]} />
+  <header class="head">
+    <h1>The cheapest way to get your protein</h1>
+    <p class="lede">{T} g of protein a day costs about <strong>{usd(now.cost)}</strong> at a typical US supermarket. Pick your number and your store.</p>
+  </header>
+
+  <form class="calc" id="calc" novalidate>
+    <div class="in">
+      <label class="f">Protein a day (g) <input id="protein" type="number" min="30" max="250" step="5" inputmode="numeric" value={T} /></label>
+      <label class="f">Store
+        <select id="store"><option value="typical">Typical US store</option>{dayStores.map((id) => ({ id, n: where(id) })).sort((a, b) => a.n.localeCompare(b.n)).map((s) => <option value={s.id}>{s.n}</option>)}</select></label>
+      <label class="f">Diet
+        <select id="diet"><option value="any">Anything</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></label>
+    </div>
+    <ul class="list" id="list" aria-live="polite">
+      {now.rows.map((r) => <li><strong>{r.amount}</strong><span>{Math.round(r.protein)} g protein</span><span>{usd(r.cost)}</span></li>)}
+    </ul>
+    <p class="total" id="total"><strong>{usd(now.cost)} a day</strong> for {Math.round(now.protein)} g of protein, about {(Math.round(now.kcal / 10) * 10).toLocaleString('en-US')} calories. {usd(now.cost * 7)} a week.</p>
+    <p class="small muted plus">This is the protein part of your day. Add your own vegetables, fruit, rice or bread.</p>
+    <p class="share"><button type="button" id="share">Copy a link to this list</button> <span id="msg" aria-live="polite"></span></p>
+  </form>
+
+  <section aria-labelledby="cost">
+    <h2 id="cost">What does your protein goal cost?</h2>
+    <table>
+      <thead><tr><th scope="col">Protein a day</th><th scope="col" class="num">A day</th><th scope="col" class="num">A week</th></tr></thead>
+      <tbody>{targets.map((r) => <tr><th scope="row">{r.t} g</th><td class="num">{usd(r.cost)}</td><td class="num">{usd(r.cost * 7)}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where is it cheapest?</h2>
+    <p>{T} g of protein costs from {usd(lo.cost)} a day at {where(lo.id)} to {usd(hi.cost)} at {where(hi.id)}.</p>
+    <table>
+      <thead><tr><th scope="col">Store</th><th scope="col" class="num">{T} g a day</th></tr></thead>
+      <tbody>{stores.map((s) => <tr><th scope="row"><a href={rankUrl(s.id)}>{where(s.id)}</a></th><td class="num">{usd(s.cost)}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="how" class="prose">
+    <h2 id="how">How we work it out</h2>
+    <ul>
+      <li>We start with the food that gives the most protein per $1, in a normal amount for one day, then add the next one until you reach your number.</li>
+      <li>The daily limits are our own judgment, like {dayFoods[0].max} oz of raw chicken breast or 4 eggs. Nobody wants a pound of beans.</li>
+      <li>The cost is for what you eat, not the full packs you pay for at the checkout.</li>
+      <li>Prices are shelf prices checked {span}. "Typical" is the middle price across the {dayStores.length} stores we track. Protein is from USDA and product labels.</li>
+    </ul>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like{' '}
+      <a href="?protein=120&store=aldi-tx">?protein=120&amp;store=aldi-tx</a> or{' '}<a href="?protein=100&diet=vegetarian">?protein=100&amp;diet=vegetarian</a>.</p>
+    <p>Next: <a href="/recipes">turn it into meals</a>, or see <a href="/cheapest-protein-sources">every food ranked by protein per dollar</a>.</p>
+  </section>
+  <script type="application/json" id="data" set:html={JSON.stringify({ foods: dayFoods, prices: dayPrices })} />
+</Base>
+
+<script>
+  import { dayPlan, type DayFood, type Diet } from '../lib/dayplan';
+  const { foods, prices } = JSON.parse(document.getElementById('data')!.textContent!) as { foods: DayFood[]; prices: Record<string, Record<string, number>> };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const protein = $<HTMLInputElement>('protein'), store = $<HTMLSelectElement>('store'), diet = $<HTMLSelectElement>('diet');
+  const usd = (n: number) => `$${n.toFixed(2)}`;
+
+  function draw(write = true) {
+    const v = parseFloat(protein.value);
+    if (!(v > 0)) { $('list').innerHTML = ''; $('total').textContent = 'Type how much protein you want in a day.'; return; }
+    const t = Math.min(250, v), d = dayPlan(foods, prices[store.value], t, diet.value as Diet);
+    $('list').innerHTML = d.rows.map((r) => `<li><strong>${r.amount}</strong><span>${Math.round(r.protein)} g protein</span><span>${usd(r.cost)}</span></li>`).join('');
+    $('total').innerHTML = `<strong>${usd(d.cost)} a day</strong> for ${Math.round(d.protein)} g of protein, about ${(Math.round(d.kcal / 10) * 10).toLocaleString('en-US')} calories. ${usd(d.cost * 7)} a week.`
+      + (d.short ? ` That's as far as normal portions of the foods we price go, so it stops short of ${t} g.` : '');
+    if (write) history.replaceState(null, '', `?protein=${t}${store.value === 'typical' ? '' : `&store=${store.value}`}${diet.value === 'any' ? '' : `&diet=${diet.value}`}`);
+  }
+
+  const q = new URLSearchParams(location.search), p = parseFloat(q.get('protein') ?? '');
+  if (p > 0) protein.value = String(Math.min(250, p));
+  if (prices[q.get('store') ?? '']) store.value = q.get('store')!;
+  if (['any', 'vegetarian', 'vegan'].includes(q.get('diet') ?? '')) diet.value = q.get('diet')!;
+  if (q.size) draw(false);
+  $('calc').addEventListener('input', () => draw());
+  $('calc').addEventListener('submit', (e) => e.preventDefault());
+  $('share').addEventListener('click', async () => {
+    draw();
+    try { await navigator.clipboard.writeText(location.href); $('msg').textContent = 'Link copied.'; } catch { $('msg').textContent = 'Copy it from the address bar.'; }
+  });
+</script>
+
+<style>
+  .head h1 { font-size: var(--step-3); margin-bottom: 0.6rem; }
+  .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); }
+  .calc { display: grid; gap: 1.25rem; max-width: 40rem; margin: 1.75rem 0 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .in { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 1rem; align-items: end; }
+  .f { display: grid; gap: 0.35rem; font-weight: 600; min-width: 0; }
+  .f select, .f input { font: inherit; font-weight: 400; color: var(--ink); width: 100%; min-width: 0; border: 1.5px solid var(--basil); border-radius: 10px; text-overflow: ellipsis; }
+  .f input { background: var(--paper); padding: 0.55rem 0.8rem; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .calc :global(.list li) { display: grid; grid-template-columns: 1fr 6.5rem 3.5rem; gap: 0.75rem; margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--rule); align-items: baseline; }
+  .calc :global(.list span) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .calc :global(.list span:last-child) { color: var(--ink); }
+  .total { margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+  .total :global(strong) { display: block; font-family: var(--display); font-size: var(--step-2); line-height: 1.2; margin-bottom: 0.25rem; }
+  .plus { margin: -0.6rem 0 0; }
+  .share { margin: 0; font-size: var(--step--1); }
+  .share button { font: inherit; background: none; border: 0; padding: 0.2rem 0; color: var(--basil); text-decoration: underline; cursor: pointer; }
+  section { margin-top: 3rem; max-width: 40rem; }
+  .prose a { overflow-wrap: anywhere; }
+  thead th { white-space: normal; vertical-align: bottom; }
+  section h2 { margin: 0 0 1rem; }
+  table { font-size: var(--step-0); }
+  tbody th { font-family: var(--body); font-weight: 500; }
+  th, td { padding: 0.6rem 0; } th + th, td { padding-left: 0.75rem; }
+  @media (max-width: 34rem) { .calc { padding: 1.1rem; } .in { grid-template-columns: 1fr 1fr; } .in .f:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } .calc :global(.list li) { grid-template-columns: 1fr auto 3rem; gap: 0.5rem; } }
+  @media (max-width: 24rem) { table { font-size: var(--step--1); } th + th, td { padding-left: 0.4rem; } }
+</style>

@@ -294,3 +294,23 @@ Owner's brief: "clean, easy on the eye, recipes first, a simple to-do shopping l
 - Removed: TagKey, value pills on cards, recipe-by-store links under recipes.
 - `LOW_DEMAND` (hide four short recipe lists from Google) is built but switched off: ask the owner first.
 - Not added on purpose: pop-ups, autoplay video, a search box (15 recipes), invented ratings.
+
+## Update 29 Dec 2026: store vs store, all groceries
+- Google suggests "is Aldi / H-E-B / Walmart cheaper than ..." nationwide, and results for the H-E-B pairs are weak (spam pages, one honest 38-item check from 2022).
+- `src/lib/basket.ts` compares every item in `data/prices.csv` at two stores in the same city: same amount, swaps and organic mismatches left out automatically,
+  other unfair pairs listed by hand in `skip`. `BasketTable.astro` shows it by aisle. Pages: `/heb-vs-walmart-prices`, `/is-aldi-cheaper-than-heb`.
+- Aisles tidied in `data/aisles.csv` (no more "Pantry"/"Other"), which also groups the weekly shopping list better.
+- Homepage `WebSite` schema has `alternateName`: Google "corrected" gramsperdollar to the unit "grams per dollar". `favicon.ico` added for Bing.
+- Whey pancake retitled "(No Flour)", a search Google suggests and the recipe answers.
+
+## Update 29 Dec 2026: small tools
+Idea: be the thing a person or an AI assistant hands over when someone asks a small question. So each tool (1) is named after the question, (2) has the answer
+in the HTML without JavaScript, (3) needs no sign-up, and (4) can be linked with the numbers already filled in (plain `?key=value`; the canonical is always the bare page).
+- `/cheapest-way-to-get-protein`: daily target + store + diet → shopping list and cost. Logic in `src/lib/dayplan.ts` (shared by build and browser), prices in `src/lib/dayprices.ts`.
+  Daily limits per food are our judgment. Canned tuna and shrimp are left out on purpose. `?protein=120&store=aldi-tx&diet=vegetarian`
+- `/raw-to-cooked-chicken-calculator`: raw weight, cooked weight or protein wanted → the others plus cost. Yields and sources in `src/lib/cooked.ts`.
+  `?food=chicken-breast&raw=1&unit=lb`, `&cooked=200&unit=g`, `&protein=30`
+- `/protein-per-dollar-calculator`: rebuilt cleaner; says if a price is good against the stores we track. `?price=39.99&servings=30&protein=25`, `?price=8.99&size=3&unit=lb&food=chicken-breast`
+- `/tools` lists them all. New Pinterest chart: `public/pins/data-raw-to-cooked-chicken.png`.
+- Whether AI assistants pick them up can't be promised or measured directly: watch Search Console (AI Overview impressions) and Cloudflare referrers.
+- Cloudflare > Security > Settings > Bot traffic must keep Search and Agent on "Allow", or ChatGPT and others can't show the site.

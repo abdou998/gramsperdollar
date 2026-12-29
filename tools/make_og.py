@@ -58,7 +58,7 @@ def wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
     return lines + [cur] if cur else lines
 
 
-def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]], unit_note: str, best: str = "max", size: tuple[int, int] = (1200, 675), out: Path | None = None) -> None:
+def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]], unit_note: str, best: str = "max", size: tuple[int, int] = (1200, 675), out: Path | None = None, text_w: int = 120) -> None:
     """bars: (label, value, value text). best: which bar is highlighted yellow ('max' or 'min').
     size: (1200, 675) share card, or (1000, 1500) for a Pinterest pin; out: folder (default public/og)."""
     W, H = size
@@ -87,7 +87,7 @@ def card(name: str, kicker: str, title: str, bars: list[tuple[str, float, str]],
     label_w = min(label_w, 470 if tall else 430)
     vmax = max(b[1] for b in bars) or 1
     pick = max(bars, key=lambda b: b[1]) if best == "max" else min(bars, key=lambda b: b[1])
-    span = W - x0 - label_w - x0 - 120
+    span = W - x0 - label_w - x0 - text_w
     for i, (lab, v, vt) in enumerate(bars):
         yy = top + i * row
         cy = yy + row / 2
@@ -190,6 +190,10 @@ def main() -> None:
     tb = sorted(best.values(), reverse=True)[:6]
     card("protein-per-dollar-calculator", "Free calculator", "How much protein does $1 buy? Check any food in seconds",
          [(n, v, f"{v:.1f} g") for v, n in tb], "Best prices we've found, g protein per $1")
+    # Raw to cooked chicken breast: same figures as src/lib/cooked.ts (USDA cooking yield 0.73, 22.5 g protein per 100 g raw).
+    cooked = lambda ounces: [(f"{oz} oz raw", oz * 0.73, f"{oz * 0.73:.1f} oz, {oz * 28.3495 * 0.225:.0f} g protein") for oz in ounces]
+    for nm, kw in (("raw-to-cooked-chicken-calculator", {}), ("data-raw-to-cooked-chicken", dict(size=(1000, 1500), out=ROOT / "public" / "pins"))):
+        card(nm, "Raw to cooked chart", "How much does chicken breast weigh once it's cooked?", cooked((4, 5, 6, 7, 8, 10, 12, 14, 16) if kw else (4, 6, 8, 12, 16)), "USDA cooking yields", text_w=390 if kw else 270, **kw)
     # Tall versions for Pinterest (public/pins/data-*.png).
     PINS = ROOT / "public" / "pins"
     tall = dict(size=(1000, 1500), out=PINS)

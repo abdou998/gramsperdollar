@@ -65,6 +65,7 @@ const chicken = isWhey ? cheapest('chicken breast') : undefined;
       </ul>
     </section>
   )}
+  {c.facet === 'main' && c.value === 'chicken' && <p>Weighing your chicken after cooking? The <a href="/raw-to-cooked-chicken-calculator">raw to cooked chicken calculator</a> gives you the raw weight and the protein.</p>}
   <CategoryLinks categories={siblings} heading={`Other ${c.facetName.toLowerCase()} options`} />
 </Base>
 

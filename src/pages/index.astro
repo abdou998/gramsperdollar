@@ -27,7 +27,8 @@ const posts = await publishedPosts();
 
 const site = Astro.site!.href;
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Grams per Dollar', url: site,
+  // alternateName: people (and Google) also write the name as one word; without it Google shows the domain and "corrects" the search.
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Grams per Dollar', alternateName: ['GramsPerDollar', 'gramsperdollar.com'], url: site,
     description: 'High-protein meal prep on a budget, with real supermarket prices and grams of protein per dollar.' },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Grams per Dollar', url: site,
     logo: new URL('/favicon.svg', site).href, description: 'Independent site pricing high-protein recipes and groceries at US supermarkets.' },

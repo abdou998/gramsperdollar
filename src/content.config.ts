@@ -21,6 +21,7 @@ const posts = defineCollection({
       listRecipesAtEnd: z.boolean().default(true), // set false if the post places <RecipeList> itself (.mdx)
       draft: z.boolean().default(false),
       liveData: z.boolean().default(false), // numbers come live from the price data (.mdx): dated by the newest prices
+      showPriceDates: z.boolean().default(true), // false: the article gives its own price dates (it uses more than the protein ranking)
       dataStores: z.array(z.string()).optional(), // with liveData: only these stores' prices date the article
     }),
 });
