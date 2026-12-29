@@ -329,3 +329,10 @@ Titles and headings now use the words people type. Check volume first; autocompl
 - `/raw-to-cooked-chicken-calculator`: now titled "Chicken Protein Calculator" (880) and answers "100g cooked chicken breast protein" (2,400).
 - `/ground-beef-calories-calculator`: renamed from `/drained-...` (redirect in place), raw figures first.
 - New: `/is-aldi-cheaper-than-walmart` (6,600).
+
+## Update 29 Dec 2026 (late): 12-week plan from search volumes
+- Two sites like ours show what works. grocerychop.com (authority 16): about 71,000 visits a month in November, 60% from a homepage aimed at one big search. mealprepmanual.com (authority 17): about 322,000, most of it from its homepage. (Ubersuggest estimates.)
+- So: homepage aimed at "high protein meal prep" (18,100, difficulty 26), `/recipes` keeps "high protein meal prep recipes" (5,400). One page per food. Price pages kept fresh.
+- Don't copy their links: about 155 of grocerychop's 224 linking sites are spam-like. The real ones came from seasonal price studies (ConsumerAffairs linked their holiday baking study), store comparisons and app lists.
+  Our version: one short price study a month with a news reason (New Year, Super Bowl on 14 February, Easter on 28 March).
+- List pages (`/recipes/meal/*`, `/recipes/main/*`, `/recipes/cost/*`) only have 160 to 240 words each. Improve those before writing articles on the same searches.
