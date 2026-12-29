@@ -27,7 +27,8 @@ publishes it, then ticks it here with the date and URL. Add topics at the bottom
 - [x] H-E-B vs Walmart prices, all groceries (29 Dec 2026) → /heb-vs-walmart-prices (`compareBasket()` in src/lib/basket.ts + `BasketTable`)
 - [x] Is Aldi cheaper than H-E-B? all groceries (29 Dec 2026) → /is-aldi-cheaper-than-heb
 - [ ] High-protein meal prep under 600 calories (Google suggests "high protein meal prep under 600 calories" and "under 400"). Our recipes with 30 g+ protein and under 600 kcal, cheapest first, with cost, calories and one shopping list. Say plainly how many are under 400.
-- [ ] 100 grams of protein a day for under $5: 3 example days from priced foods and recipes, cost at a typical store and at the cheapest one. No diet or weight-loss claims.
+- [x] 100 or 150 grams of protein a day, cheaply (29 Dec 2026) → /cheapest-way-to-get-protein (a calculator, not an article: target, store and diet in, shopping list and cost out). Don't write a separate article on it.
+- [x] Raw to cooked chicken weight and protein (29 Dec 2026) → /raw-to-cooked-chicken-calculator
 - [ ] Cheap high-protein breakfasts: our breakfasts plus no-recipe combos (eggs, oats, Greek yogurt, milk, cottage cheese) with cost and protein.
 - [ ] Walmart vs Aldi prices for a week of high-protein food: only if it can be made clearly different from /aldi-vs-heb-vs-walmart-houston; otherwise skip.
 

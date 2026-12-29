@@ -30,7 +30,7 @@ const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
 const nav = [
   { href: '/recipes', label: 'Recipes', short: 'Recipes', on: cleanPath.startsWith('/recipes') },
   { href: '/planner', label: 'Shopping list', short: 'List', on: cleanPath === '/planner' },
-  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Prices', on: /^\/(cheapest-protein|protein-price-index|protein-per-dollar-calculator)/.test(cleanPath) },
+  { href: '/cheapest-protein', label: 'Cheapest protein', short: 'Prices', on: /^\/(cheapest-protein|cheapest-way-to-get-protein|protein-price-index|protein-per-dollar-calculator)/.test(cleanPath) },
   { href: '/guides', label: 'Guides', short: 'Guides', on: cleanPath === '/guides' || (type === 'article' && !/^\/(recipes|cheapest-protein|protein-price-index)/.test(cleanPath)) },
 ];
 const path = cleanPath;
@@ -106,6 +106,9 @@ const path = cleanPath;
             <li><a href="/cheapest-protein-sources">Protein per dollar chart</a></li>
             <li><a href="/protein-price-index">Protein Price Index</a></li>
             <li><a href="/protein-per-dollar-calculator">Protein per dollar calculator</a></li>
+            <li><a href="/cheapest-way-to-get-protein">Cheapest way to get your protein</a></li>
+            <li><a href="/raw-to-cooked-chicken-calculator">Raw to cooked chicken calculator</a></li>
+            <li><a href="/tools">All free tools</a></li>
             <li><a href="/planner">Weekly shopping list and meal planner</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/about">About us and how we check prices</a></li>

@@ -1,0 +1,29 @@
+---
+// All the free tools in one list.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+const tools = [
+  { url: '/cheapest-way-to-get-protein', name: 'Cheapest way to get your protein', text: 'Say how much protein you want in a day. Get the cheapest foods for it, with the cost at your store.' },
+  { url: '/raw-to-cooked-chicken-calculator', name: 'Raw to cooked chicken calculator', text: 'Turn raw weight into cooked weight, or start from the protein you want. Also does ground beef, turkey and rice.' },
+  { url: '/protein-per-dollar-calculator', name: 'Protein per dollar calculator', text: 'Is that pack or tub good value? Enter the price and the label, and compare up to three.' },
+  { url: '/planner', name: 'Weekly shopping list', text: 'Pick your meals and get one tick-off list, with the cheapest store for it.' },
+  { url: '/cheapest-protein-sources', name: 'Protein per dollar chart', text: 'Everyday foods ranked by how much protein $1 buys, from real shelf prices.' },
+  { url: '/cheapest-protein', name: 'Store price finder', text: 'Pick your state and see which store gives you the most protein for your money.' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free protein and grocery tools', url: new URL('/tools', Astro.site).href,
+  mainEntity: { '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(t.url, Astro.site).href, name: t.name })) } };
+---
+<Base title="Free Protein and Grocery Calculators" description="Free calculators for protein, meal prep and grocery costs: raw to cooked chicken, protein per dollar, a weekly shopping list and store prices. No sign-up." jsonLd={[ld]}>
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }]} />
+  <h1>Free tools</h1>
+  <p class="lede">For protein, meal prep and grocery costs. No sign-up.</p>
+  <ul>{tools.map((t) => <li><a href={t.url}>{t.name}</a><p>{t.text}</p></li>)}</ul>
+</Base>
+<style>
+  h1 { font-size: var(--step-3); margin-bottom: 0.5rem; }
+  .lede { color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 40rem; }
+  li { margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+  a { font-family: var(--display); font-weight: 650; font-size: var(--step-1); }
+  p { margin: 0.3rem 0 0; color: var(--muted); }
+</style>

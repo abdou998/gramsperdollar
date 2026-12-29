@@ -302,3 +302,15 @@ Owner's brief: "clean, easy on the eye, recipes first, a simple to-do shopping l
 - Aisles tidied in `data/aisles.csv` (no more "Pantry"/"Other"), which also groups the weekly shopping list better.
 - Homepage `WebSite` schema has `alternateName`: Google "corrected" gramsperdollar to the unit "grams per dollar". `favicon.ico` added for Bing.
 - Whey pancake retitled "(No Flour)", a search Google suggests and the recipe answers.
+
+## Update 29 Dec 2026: small tools
+Idea: be the thing a person or an AI assistant hands over when someone asks a small question. So each tool (1) is named after the question, (2) has the answer
+in the HTML without JavaScript, (3) needs no sign-up, and (4) can be linked with the numbers already filled in (plain `?key=value`; the canonical is always the bare page).
+- `/cheapest-way-to-get-protein`: daily target + store + diet → shopping list and cost. Logic in `src/lib/dayplan.ts` (shared by build and browser), prices in `src/lib/dayprices.ts`.
+  Daily limits per food are our judgment. Canned tuna and shrimp are left out on purpose. `?protein=120&store=aldi-tx&diet=vegetarian`
+- `/raw-to-cooked-chicken-calculator`: raw weight, cooked weight or protein wanted → the others plus cost. Yields and sources in `src/lib/cooked.ts`.
+  `?food=chicken-breast&raw=1&unit=lb`, `&cooked=200&unit=g`, `&protein=30`
+- `/protein-per-dollar-calculator`: rebuilt cleaner; says if a price is good against the stores we track. `?price=39.99&servings=30&protein=25`, `?price=8.99&size=3&unit=lb&food=chicken-breast`
+- `/tools` lists them all. New Pinterest chart: `public/pins/data-raw-to-cooked-chicken.png`.
+- Whether AI assistants pick them up can't be promised or measured directly: watch Search Console (AI Overview impressions) and Cloudflare referrers.
+- Cloudflare > Security > Settings > Bot traffic must keep Search and Agent on "Allow", or ChatGPT and others can't show the site.

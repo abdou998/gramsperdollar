@@ -1,0 +1,182 @@
+---
+// Raw to cooked weight calculator with protein and cost. Three ways in: raw weight, cooked weight, or the protein you want.
+// The first answer and the charts are in the HTML (readable without JavaScript); the numbers live in the URL, so any result can be linked:
+//   ?food=chicken-breast&raw=1&unit=lb   ?food=chicken-breast&cooked=200&unit=g   ?food=chicken-breast&protein=30
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { cookFoods, storesPriced } from '../lib/cooked';
+import { ogCard, OG_SIZE } from '../lib/og';
+import { checkedSpan, rankStores, storeRank, usd } from '../lib/data';
+
+const c = cookFoods[0];
+const LB = 453.592, OZ = 28.3495;
+const r0 = (x: number) => Math.round(x);
+const r1 = (x: number) => x.toFixed(1).replace(/\.0$/, '');
+const prot = (rawG: number, f = c) => rawG / 100 * f.p;
+const span = checkedSpan(rankStores().flatMap((id) => storeRank(id).filter((r) => r.item === c.item).map((r) => r.checked)));
+const weights: [string, number][] = [['4 oz', 4 * OZ], ['6 oz', 6 * OZ], ['8 oz', 8 * OZ], ['12 oz', 12 * OZ], ['1 lb', LB], ['2 lb', 2 * LB], ['3 lb', 3 * LB], ['5 lb', 5 * LB]];
+const targets = [20, 25, 30, 40, 50, 100];
+const title = 'Raw to Cooked Chicken Calculator: Weight and Protein';
+const description = `Free calculator: turn raw chicken weight into cooked weight, or back, and see the protein and cost. 1 lb of raw breast is about ${r1(16 * c.y)} oz cooked.`;
+const url = new URL('/raw-to-cooked-chicken-calculator', Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Raw to cooked chicken calculator', url,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, description,
+  featureList: ['Raw weight to cooked weight', 'Cooked weight to raw weight', 'Protein in raw or cooked chicken', 'How much chicken for a protein target', 'Typical cost at US supermarkets'],
+  publisher: { '@type': 'Organization', name: 'Grams per Dollar', url: Astro.site!.href },
+};
+---
+<Base title={title} description={description} jsonLd={[ld]} image={ogCard('raw-to-cooked-chicken-calculator', Astro.site!)} imageSize={OG_SIZE}>
+  <Breadcrumbs trail={[{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }, { name: 'Raw to cooked chicken calculator', url: '/raw-to-cooked-chicken-calculator' }]} />
+  <header class="head">
+    <h1>Raw to cooked chicken calculator</h1>
+    <p class="lede">1 lb of raw chicken breast cooks down to about <strong>{r1(16 * c.y)} oz</strong>, with about <strong>{r0(prot(LB))} g of protein</strong>.</p>
+  </header>
+
+  <form class="calc" id="calc" novalidate>
+    <label class="f">Food
+      <select id="food">{cookFoods.map((f) => <option value={f.id}>{f.name}</option>)}</select>
+    </label>
+    <fieldset>
+      <legend>I know the…</legend>
+      <label><input type="radio" name="from" value="raw" checked /> raw weight</label>
+      <label><input type="radio" name="from" value="cooked" /> cooked weight</label>
+      <label><input type="radio" name="from" value="protein" /> protein I want</label>
+    </fieldset>
+    <div class="f amount"><label for="amount" id="amount-l">Raw weight</label>
+      <span><input id="amount" type="number" min="0" step="any" inputmode="decimal" value="1" />
+      <select id="unit" aria-label="Unit"><option value="lb">lb</option><option value="oz">oz</option><option value="g">g</option><option value="kg">kg</option></select>
+      <span id="gram" hidden>g</span></span>
+    </div>
+    <dl class="out" aria-live="polite">
+      <div><dt>Raw</dt><dd id="o-raw">1 lb <small>454 g</small></dd></div>
+      <div><dt>Cooked</dt><dd id="o-cooked">{r1(16 * c.y)} oz <small>{r0(LB * c.y)} g</small></dd></div>
+      <div><dt>Protein</dt><dd id="o-protein">{r0(prot(LB))} g</dd></div>
+      <div><dt>Typical cost</dt><dd id="o-cost">{usd(c.perLb)}</dd></div>
+    </dl>
+    <p class="share"><button type="button" id="share">Copy a link to this answer</button> <span id="msg" aria-live="polite"></span></p>
+  </form>
+
+  <section aria-labelledby="chart">
+    <h2 id="chart">Raw to cooked chicken breast chart</h2>
+    <table>
+      <thead><tr><th scope="col">Raw</th><th scope="col" class="num">Cooked</th><th scope="col" class="num">Protein</th><th scope="col" class="num">Cost</th></tr></thead>
+      <tbody>{weights.map(([l, g]) => <tr><th scope="row">{l}</th><td class="num">{r1(g * c.y / OZ)} oz</td><td class="num">{r0(prot(g))} g</td><td class="num">{usd(g / LB * c.perLb)}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="target">
+    <h2 id="target">How much chicken for 30 g of protein?</h2>
+    <p>About <strong>{r1(30 / c.p * 100 / OZ)} oz raw ({r0(30 / c.p * 100)} g)</strong>, which is about {r1(30 / c.p * 100 * c.y / OZ)} oz ({r0(30 / c.p * 100 * c.y)} g) once cooked.</p>
+    <table>
+      <thead><tr><th scope="col">Protein</th><th scope="col" class="num">Raw breast</th><th scope="col" class="num">Cooked breast</th></tr></thead>
+      <tbody>{targets.map((t) => { const g = t / c.p * 100; return <tr><th scope="row">{t} g</th><td class="num">{r1(g / OZ)} oz ({r0(g)} g)</td><td class="num">{r1(g * c.y / OZ)} oz ({r0(g * c.y)} g)</td></tr>; })}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="cooked100" class="prose">
+    <h2 id="cooked100">Should you weigh chicken raw or cooked?</h2>
+    <p>Either works, as long as the protein number matches. Cooking mostly removes water, not protein, so the same piece weighs less but keeps its protein:
+      100 g raw has about {c.p} g, and 100 g cooked has about {r0(100 / c.y * c.p / 100)} g. The mistake is weighing it cooked and using the raw number, which
+      counts too little.</p>
+    <p>Raw is a bit more exact, because the cooked weight depends on how long you cook it.</p>
+  </section>
+
+  <section aria-labelledby="other">
+    <h2 id="other">Other foods</h2>
+    <table>
+      <thead><tr><th scope="col">1 lb raw or dry</th><th scope="col" class="num">Cooked</th><th scope="col" class="num">Protein</th></tr></thead>
+      <tbody>{cookFoods.map((f) => <tr><th scope="row">{f.name}</th><td class="num">{f.y > 1 ? `${r1(f.y)} lb` : `${r1(16 * f.y)} oz`}</td><td class="num">{r0(prot(LB, f))} g</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="how" class="prose">
+    <h2 id="how">Where the numbers come from</h2>
+    <ul>
+      <li><strong>Cooked weight:</strong> the USDA Food Buying Guide, which measures how much is left after cooking. For thighs we compare USDA's raw and roasted protein, because the guide's figure includes trimming.</li>
+      <li><strong>Protein:</strong> USDA FoodData Central, for the raw food.</li>
+      <li><strong>Cost:</strong> the middle price per pound at the {storesPriced} US supermarkets we track, checked {span}. <a href="/cheapest-protein-sources">See the full price chart</a>.</li>
+      <li>These are averages. Longer cooking, or chicken with added water, leaves you with less.</li>
+    </ul>
+    <p><strong>Link straight to an answer:</strong> put the numbers in the address, like <a href="?food=chicken-breast&cooked=200&unit=g">?food=chicken-breast&amp;cooked=200&amp;unit=g</a> or <a href="?food=chicken-breast&protein=50">?food=chicken-breast&amp;protein=50</a>.</p>
+    <p>Next: <a href="/protein-per-dollar-calculator">check if a pack is good value</a>, or <a href="/recipes/main/chicken">cook something with it</a>.</p>
+  </section>
+  <script type="application/json" id="data" set:html={JSON.stringify(cookFoods.map(({ id, y, p, perLb, dry }) => ({ id, y, p, perLb, dry: !!dry })))} />
+</Base>
+
+<script>
+  type F = { id: string; y: number; p: number; perLb: number; dry: boolean };
+  const foods = JSON.parse(document.getElementById('data')!.textContent!) as F[];
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const G: Record<string, number> = { g: 1, kg: 1000, oz: 28.3495, lb: 453.592 };
+  const food = $<HTMLSelectElement>('food'), amount = $<HTMLInputElement>('amount'), unit = $<HTMLSelectElement>('unit');
+  const from = () => document.querySelector<HTMLInputElement>('[name=from]:checked')!.value;
+  const setFrom = (v: string) => { document.querySelector<HTMLInputElement>(`[name=from][value=${v}]`)!.checked = true; };
+  const n1 = (x: number) => x.toFixed(x >= 100 ? 0 : 1).replace(/\.0$/, '');
+  // Weights in the unit people picked first: pounds for a pound or more, ounces below, with grams beside it.
+  const w = (g: number) => { const metric = /g$/.test(unit.value) && from() !== 'protein';
+    const us = g >= G.lb * 0.995 ? `${n1(g / G.lb)} lb` : `${n1(g / G.oz)} oz`; const m = g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${Math.round(g)} g`;
+    return metric ? `${m} <small>${us}</small>` : `${us} <small>${m}</small>`; };
+
+  function draw(write = true) {
+    const f = foods.find((x) => x.id === food.value) ?? foods[0], k = from(), v = parseFloat(amount.value);
+    unit.hidden = k === 'protein'; $('gram').hidden = k !== 'protein';
+    $('amount-l').textContent = k === 'raw' ? (f.dry ? 'Dry weight' : 'Raw weight') : k === 'cooked' ? 'Cooked weight' : 'Protein I want';
+    const ok = v > 0;
+    const raw = !ok ? 0 : k === 'raw' ? v * G[unit.value] : k === 'cooked' ? v * G[unit.value] / f.y : v / f.p * 100;
+    $('o-raw').innerHTML = ok ? w(raw) : '–';
+    $('o-cooked').innerHTML = ok ? w(raw * f.y) : '–';
+    $('o-protein').textContent = ok ? `${Math.round(raw / 100 * f.p)} g` : '–';
+    $('o-cost').textContent = ok && f.perLb ? `$${(raw / G.lb * f.perLb).toFixed(2)}` : '–';
+    if (write && ok) history.replaceState(null, '', k === 'protein' ? `?food=${f.id}&protein=${v}` : `?food=${f.id}&${k}=${v}&unit=${unit.value}`);
+  }
+
+  const q = new URLSearchParams(location.search);
+  if (foods.some((f) => f.id === q.get('food'))) food.value = q.get('food')!;
+  for (const k of ['raw', 'cooked', 'protein']) { const v = parseFloat(q.get(k) ?? ''); if (v > 0) { setFrom(k); amount.value = String(v); } }
+  if (G[q.get('unit') ?? '']) unit.value = q.get('unit')!;
+  draw(false);
+
+  $('calc').addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    // Switching to "protein I want": 1 g makes no sense, so start from 30 g (and back to 1 lb).
+    if (t.name === 'from') { if (t.value === 'protein' && parseFloat(amount.value) < 10) amount.value = '30'; else if (t.value !== 'protein' && unit.value === 'lb' && parseFloat(amount.value) > 20) amount.value = '1'; }
+    draw();
+  });
+  $('calc').addEventListener('submit', (e) => e.preventDefault());
+  $('share').addEventListener('click', async () => {
+    draw();
+    try { await navigator.clipboard.writeText(location.href); $('msg').textContent = 'Link copied.'; } catch { $('msg').textContent = 'Copy it from the address bar.'; }
+  });
+</script>
+
+<style>
+  .head h1 { font-size: var(--step-3); margin-bottom: 0.6rem; }
+  .lede { font-size: var(--step-1); line-height: 1.4; max-width: var(--measure); }
+  .calc { display: grid; gap: 1.25rem; max-width: 40rem; margin: 1.75rem 0 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .f { display: grid; gap: 0.35rem; font-weight: 600; }
+  .f select, .f input { font: inherit; font-weight: 400; color: var(--ink); }
+  .f > select { width: 100%; text-overflow: ellipsis; font-weight: 600; }
+  .amount > span { display: flex; align-items: center; gap: 0.6rem; }
+  .amount input { width: 8rem; min-width: 0; padding: 0.55rem 0.8rem; border: 1.5px solid var(--basil); border-radius: 10px; background: var(--paper); font-size: 1.15rem; }
+  .amount select[hidden], .amount [hidden] { display: none; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  legend { font-weight: 600; margin-bottom: 0.35rem; padding: 0; }
+  fieldset label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 1.75rem; cursor: pointer; }
+  fieldset input { accent-color: var(--basil); width: 1.1rem; height: 1.1rem; margin: 0; }
+  .out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .out dt { font-size: var(--step--1); color: var(--muted); }
+  .out dd { margin: 0; font-family: var(--display); font-weight: 750; font-size: var(--step-1); line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .out :global(small) { display: block; font-family: var(--body); font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+  .share { margin: 0; font-size: var(--step--1); }
+  .share button { font: inherit; background: none; border: 0; padding: 0.2rem 0; color: var(--basil); text-decoration: underline; cursor: pointer; }
+  section { margin-top: 3rem; max-width: 40rem; }
+  .prose a { overflow-wrap: anywhere; }
+  thead th { white-space: normal; vertical-align: bottom; }
+  section h2 { margin: 0 0 1rem; }
+  table { font-size: var(--step-0); }
+  tbody th { font-family: var(--body); font-weight: 500; }
+  th, td { padding: 0.6rem 0; } th + th, td { padding-left: 0.75rem; }
+  @media (max-width: 34rem) { .calc { padding: 1.1rem; } .out { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 24rem) { table { font-size: var(--step--1); } th + th, td { padding-left: 0.4rem; } }
+</style>
