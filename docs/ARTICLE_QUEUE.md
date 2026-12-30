@@ -57,15 +57,17 @@ Same city only. Read every product pair first and list the unfair ones in `skip`
 
 ### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
 - Done 29 Dec 2026: /ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
-- Built 29 Dec 2026: /recipe-calorie-calculator ("recipe calorie calculator" 22,200, difficulty 21; sites with authority 10 and 13 on page one).
-- Next: grocery budget calculator (2,900, difficulty 8; USDA monthly food plans), protein in food calculator (2,400, difficulty 12), macro calculator from calories (3,600, difficulty 13).
+- Live since 30 Dec 2026: /recipe-calorie-calculator ("recipe calorie calculator" 22,200, difficulty 21; sites with authority 10 and 13 on page one).
+- Next: protein calculator to lose weight or build muscle ("protein calculator to lose weight" 12,100, difficulty 25; sites with authority 8, 10, 11 and 22 on page one). Body weight and goal in, daily grams out from named published guidance, then the cheapest foods for it (hand over to /cheapest-way-to-get-protein, don't repeat it). Say who should ask a doctor first.
+- Then: grocery budget calculator (2,900, difficulty 8; USDA monthly food plans), protein in food calculator (2,400, difficulty 12; also "protein calculator for food" 1,900, difficulty 9), macro calculator from calories (3,600, difficulty 13).
+- Not doing: food stamps / SNAP calculators ("snap food stamps calculator" 8,100, difficulty 19). The rules differ by state and change, and a wrong answer could cost someone their benefits.
 - The full 12-week plan with dates is a sheet the owner has ("Grams per Dollar publishing plan 2027").
 - Dropped: how much chicken for meal prep (under 90 searches a month)
 
 ### Waiting for prices (don't write until the data is in)
 - Cheapest protein at Costco: the top "cheapest protein at ..." suggestion on Google, and we don't price Costco yet.
 - Cheapest protein powder per gram of protein: price 10+ tubs, including big ones (Google suggests it "per gram of protein", "per serving" and "per dollar").
-- Protein per dollar at fast food (McDonald's, Taco Bell, Chipotle): price one named location per chain, protein from their own nutrition pages.
+- Protein per dollar at fast food (McDonald's, Taco Bell, Chipotle): price one named location per chain, protein from their own nutrition pages. Aim it at "low calorie high protein fast food" (5,400, difficulty 24).
 
 ### Dropped (28 Dec 2026 audit)
 - Cheapest protein at H-E-B / at Kroger, Harris Teeter vs the rest: the store ranking pages already answer these, so an article would compete with our own page, and Google suggests no such searches.

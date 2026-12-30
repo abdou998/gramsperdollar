@@ -345,3 +345,7 @@ Titles and headings now use the words people type. Check volume first; autocompl
 - Reading a line: `src/lib/recipe.ts`. **Never guess silently:** unknown foods are left out and shown, doubtful ones carry a note. Tested on about 330 ingredient lines and against our own recipes (within 5% once optional ingredients are matched).
 - **Tofu was wrong.** `data/nutrition.csv` had 17.3 g of protein per 100 g (a denser tofu in USDA). The packs we price say 9 g per 85 g, so it's now 10.6 g. Tofu drops from about 7th to 14th at most stores. The Protein Price Index doesn't use tofu, so it's unchanged.
 
+## Update 30 Dec 2026: calculator live, new ideas
+- `/recipe-calorie-calculator` and the tofu fix went live on 30 Dec 2026 (checked on the live site).
+- Second Ubersuggest round: new tool idea "protein calculator to lose weight" (12,100, difficulty 25), now first in "Tools next" in `docs/ARTICLE_QUEUE.md`. The "Under $2" page should aim at "high protein low cost meals" (3,600, difficulty 14).
+- Ubersuggest's difficulty is unreliable for phrases in an odd word order: "recipe high protein pasta" shows 10, "high protein pasta recipes" shows 30. Always check the natural wording and who is on page one.
