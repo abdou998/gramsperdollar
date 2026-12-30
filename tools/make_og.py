@@ -208,6 +208,14 @@ def main() -> None:
         card(nm("ground-beef-calories-calculator", "data-drained-ground-beef-calories"), "Ground beef calories", "Calories in 3 oz of cooked, drained ground beef", beef, "USDA FoodData Central", best="min", **kw)
         card(nm("bone-in-vs-boneless-chicken-calculator", "data-meat-from-1-lb-chicken"), "Bone-in vs boneless", "How much cooked meat do you get from 1 lb of chicken?", meat, "USDA, meat without skin", **kw)
         card(nm("protein-to-calorie-ratio-calculator", "data-protein-to-calorie-ratio"), "The 10 to 1 protein rule", "Calories per gram of protein: under 10 passes", ratio if tall_pin else [ratio[i] for i in (0, 2, 3, 4, 6, 7, 8)], "Lower is better", best="min", **kw)
+    # Recipe calorie calculator: calories in everyday recipe amounts, from the same file the calculator uses.
+    named = {f["n"]: f for f in json.loads((DATA / "recipe_foods.json").read_text())}
+    amounts = [("1 cup dry rice", "White rice, dry", "cup", 1), ("1 cup shredded cheddar", "Cheddar cheese", "cup", 1), ("¼ cup peanut butter", "Peanut butter", "cup", 0.25), ("1 cup rolled oats", "Oats, dry", "cup", 1),
+               ("1 avocado", "Avocado", "piece", 1), ("2 tbsp mayo", "Mayonnaise", "cup", 0.125), ("2 large eggs", "Egg, whole", "large", 2), ("1 tbsp olive oil", "Olive oil", "cup", 1 / 16), ("1 tbsp butter", "Butter, salted", "cup", 1 / 16), ("1 cup broccoli", "Broccoli", "cup", 1)]
+    kc = sorted(((lab, named[n]["k"] / 100 * named[n]["u"][u] * q) for lab, n, u, q in amounts), key=lambda x: -x[1])
+    kb = [(lab, v, f"{v:.0f}") for lab, v in kc]
+    card("recipe-calorie-calculator", "Free calculator", "Paste a recipe, get the calories, protein and cost per serving", [kb[i] for i in (0, 1, 2, 4, 7, 9)], "Calories, USDA food data")
+    card("data-calories-in-recipe-ingredients", "Calorie chart", "The calories in everyday recipe ingredients", kb, "USDA food data", size=(1000, 1500), out=ROOT / "public" / "pins")
     # Tall versions for Pinterest (public/pins/data-*.png).
     PINS = ROOT / "public" / "pins"
     tall = dict(size=(1000, 1500), out=PINS)

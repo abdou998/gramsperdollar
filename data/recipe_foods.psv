@@ -1,0 +1,454 @@
+# Ingredients the recipe calorie calculator knows by name. tools/make_foods.py turns this into src/data/recipe_foods.json.
+# ndb | name shown | words people type (longest match wins) | state | extra weights in grams | price item in data/prices.csv
+# ndb: food number in USDA's National Nutrient Database for Standard Reference, Release 28 (SR28). Nutrition always comes from that file, never typed here.
+# state: raw, dry, cooked or canned, used when the line says so. The first row wins a tie. Empty = no difference.
+# extra weights: only what SR28's two measures per food don't give.
+#   Checked against copies of USDA's portion list on 29 Dec 2026: onion, potato, apple, celery, zucchini, white mushroom, scallion, garlic clove, lemon and lime juice.
+#   From our own recipes: carrot, bell pepper, tomato, banana, avocado, cucumber, chia, fresh herbs. The rest are typical kitchen weights: the page shows the grams so people can correct them.
+#   share: how much of a can is left once drained. USDA's drained, rinsed cans of chickpeas (254 of 448 g) and pinto beans (258 of 442 g) give about 0.6. Tuna: 113 of 142 g, from the can we price.
+#   edible: share that isn't bone, from USDA Food Buying Guide cooked yields (bone-in divided by boneless): thighs 0.52/0.72, drumsticks 0.49/0.73, wings 0.34/0.73.
+# price item: + means the shelf price is for the full can, so cost counts the can and not only the drained part.
+# --- Meat and poultry
+05062|Chicken breast, raw|chicken breast,chicken breasts,chicken breast half,chicken breast halves,chicken cutlet,chicken cutlets,chicken tender,chicken tenders,chicken tenderloin,chicken tenderloins,chicken fillet,chicken fillets,chicken|raw|breast=272,piece=272|chicken breast
+05064|Chicken breast, cooked|chicken breast,chicken breasts,chicken,rotisserie chicken,shredded chicken,grilled chicken|cooked|breast=172,piece=172|
+05096|Chicken thighs, boneless and skinless, raw|chicken thigh,chicken thighs,chicken thigh fillet,chicken thigh fillets|raw|thigh=149,piece=149|chicken thigh boneless
+05098|Chicken thighs, no skin, cooked|chicken thigh,chicken thighs|cooked|thigh=116,piece=116,cup=140|
+05091|Chicken thighs, bone-in with skin, raw|bone-in chicken thigh,bone-in chicken thighs,skin-on chicken thigh,skin-on chicken thighs,bone-in skin-on chicken thighs,bone-in skin-on chicken thigh|raw|thigh=193,piece=193,edible=0.72|
+05066|Chicken drumsticks with skin, raw|chicken drumstick,chicken drumsticks,drumstick,drumsticks,chicken leg,chicken legs|raw|drumstick=133,piece=133,leg=133,edible=0.67|
+05100|Chicken wings with skin, raw|chicken wing,chicken wings,wings,wingettes|raw|wing=107,piece=107,edible=0.47|
+05006|Whole chicken with skin, raw|whole chicken,roasting chicken,whole roasting chicken,chicken pieces,chicken parts|raw|edible=0.61|
+05332|Ground chicken, raw|ground chicken,minced chicken,chicken mince|raw||
+05311|Canned chicken, drained|canned chicken,chicken breast,chunk chicken breast,chicken|canned|can=354,share=0.6,cup=205|
+05665|Ground turkey 93/7, raw|ground turkey,lean ground turkey,turkey mince,minced turkey,93% lean ground turkey,93/7 ground turkey|raw||ground turkey 93
+05662|Ground turkey 99% lean, raw|99% lean ground turkey,99/1 ground turkey,extra lean ground turkey,extra-lean ground turkey,fat free ground turkey,ground turkey breast|raw||
+05668|Ground turkey 85/15, raw|85% lean ground turkey,85/15 ground turkey|raw||
+05666|Ground turkey 93/7, cooked|ground turkey|cooked||
+05219|Turkey breast, raw|turkey breast,turkey cutlet,turkey cutlets,turkey|raw||
+05220|Turkey breast, roasted|turkey breast,turkey|cooked|cup=140|
+07046|Turkey deli slices|deli turkey,turkey deli meat,sliced turkey,turkey slices,turkey lunch meat,smoked turkey|||
+23572|Ground beef 80/20, raw|ground beef,beef mince,minced beef,hamburger meat,hamburger,ground chuck,80/20 ground beef,80% lean ground beef|raw||ground beef 80/20
+13498|Ground beef 70/30, raw|70/30 ground beef,70% lean ground beef|raw||
+23577|Ground beef 75/25, raw|75/25 ground beef,75% lean ground beef|raw||
+23567|Ground beef 85/15, raw|85/15 ground beef,85% lean ground beef,ground round|raw||
+23562|Ground beef 90/10, raw|90/10 ground beef,90% lean ground beef,lean ground beef,ground sirloin|raw||
+23472|Ground beef 93/7, raw|93/7 ground beef,93% lean ground beef,extra lean ground beef,extra-lean ground beef|raw||
+23557|Ground beef 95/5, raw|95/5 ground beef,95% lean ground beef,96/4 ground beef,96% lean ground beef|raw||
+23573|Ground beef 80/20, cooked|ground beef,hamburger meat|cooked||
+23095|Beef stew meat, raw|stew beef,beef stew meat,stewing beef,beef for stew,beef cubes,stew meat,beef|raw||
+13817|Beef chuck roast, raw|chuck roast,beef chuck,chuck,beef roast,pot roast,beef chuck roast|raw||
+13931|Sirloin steak, raw|sirloin steak,sirloin,top sirloin,steak,beef steak,steaks|raw||
+13065|Flank steak, raw|flank steak,skirt steak|raw||
+13894|Top round steak, raw|top round,round steak,london broil,top round steak,beef strips|raw||
+07043|Roast beef deli slices|deli roast beef,roast beef|||
+10020|Pork loin, raw|pork loin,pork loin roast,pork roast,pork|raw||pork loin
+10164|Pork chops, boneless, raw|pork chop,pork chops,boneless pork chop,boneless pork chops|raw|chop=170,piece=170|
+10060|Pork tenderloin, raw|pork tenderloin,pork fillet|raw|tenderloin=453.6|
+10070|Pork shoulder, raw|pork shoulder,pork butt,boston butt|raw||
+10219|Ground pork, raw|ground pork,pork mince,minced pork|raw||
+10123|Bacon, raw|bacon,bacon strips,bacon slices,streaky bacon|raw|slice=28,strip=28,piece=28|
+10862|Bacon, cooked|bacon,bacon bits,crumbled bacon|cooked|slice=11.5,strip=11.5,piece=11.5|
+07028|Ham, sliced, lean|ham,deli ham,sliced ham,cooked ham,diced ham||cup=140|
+07036|Italian sausage, raw|italian sausage,italian sausages,sausage,sausages,pork sausage,sausage links||link=113,piece=113|
+07063|Breakfast sausage, raw|breakfast sausage,breakfast sausages|||
+07075|Smoked sausage|smoked sausage,kielbasa,andouille,andouille sausage,polish sausage|||
+07019|Chorizo, cured|chorizo||link=60,piece=60|
+07057|Pepperoni|pepperoni,pepperoni slices||slice=2,piece=2|
+17224|Ground lamb, raw|ground lamb,lamb mince,minced lamb,lamb|raw||
+07900|Smoked turkey sausage|turkey sausage,smoked turkey sausage,turkey kielbasa,turkey smoked sausage,turkey sausages|||
+07254|Turkey bacon, raw|turkey bacon||slice=16,strip=16,piece=16|
+07022|Hot dogs, beef|hot dog,hot dogs,frankfurter,frankfurters||piece=50,link=50|
+07972|Meatballs, frozen|meatballs,frozen meatballs,meatball||piece=18.7|
+19002|Beef jerky|beef jerky,jerky||piece=20|
+23151|Ribeye steak, raw|ribeye,rib eye,ribeye steak,rib eye steak,rib-eye steak|raw||
+10192|Pork back ribs, meat only, raw|pork ribs,back ribs,baby back ribs,ribs|raw||
+# --- Fish
+15236|Salmon, farmed, raw|salmon,salmon fillet,salmon fillets,atlantic salmon|raw|fillet=198|
+15076|Salmon, wild, raw|wild salmon,wild-caught salmon,sockeye,sockeye salmon,coho salmon|raw|fillet=198|
+15261|Tilapia, raw|tilapia,tilapia fillet,tilapia fillets,white fish,white fish fillets,swai|raw|fillet=116|
+15015|Cod, raw|cod,cod fillet,cod fillets|raw|fillet=231|
+15036|Halibut, raw|halibut,halibut fillet,halibut fillets|raw|fillet=204|
+15033|Haddock, raw|haddock,pollock|raw||
+15010|Catfish, raw|catfish,catfish fillets|raw||
+15149|Shrimp, raw|shrimp,shrimps,prawns,prawn,jumbo shrimp,large shrimp|raw|large=7|shrimp raw
+15151|Shrimp, cooked|shrimp,shrimps,prawns|cooked||
+15121|Tuna, light, canned in water, drained|tuna,canned tuna,tuna in water,light tuna,chunk light tuna,tuna fish||can=142,share=0.8,cup=154|tuna canned light drained*
+15126|Tuna, white, canned in water, drained|albacore,albacore tuna,white tuna,solid white tuna||can=142,share=0.8,cup=154|
+15119|Tuna, light, canned in oil, drained|tuna in oil,tuna in olive oil||can=142,share=0.8|
+15127|Tuna steak, raw|tuna steak,tuna steaks,ahi tuna,fresh tuna,ahi|raw||
+15088|Sardines, canned in oil, drained|sardines,sardine||can=92|
+15002|Anchovies, canned|anchovies,anchovy,anchovy fillets,anchovy fillet||fillet=4,piece=4|
+15141|Crab meat, canned|crab,crab meat,crabmeat,lump crab meat|||
+15172|Scallops, raw|scallop,scallops,sea scallops|raw||
+# --- Eggs and dairy
+01123|Egg, whole|egg,eggs,large egg,large eggs,whole egg,whole eggs||large=50,medium=44,small=38,extra large=56,jumbo=63,piece=50|egg whole
+01129|Egg, hard-boiled|hard-boiled egg,hard-boiled eggs,hard boiled egg,hard boiled eggs,boiled egg,boiled eggs||large=50,piece=50|
+01124|Egg white|egg white,egg whites,liquid egg whites,liquid egg white||large=33,piece=33|
+01125|Egg yolk|egg yolk,egg yolks||large=17,piece=17|
+01077|Milk, whole|milk,whole milk|||milk whole
+01079|Milk, 2%|2% milk,2 % milk,reduced fat milk,reduced-fat milk,semi-skimmed milk,low-fat milk,low fat milk|||
+01082|Milk, 1%|1% milk,1 % milk,lowfat milk|||
+01085|Milk, skim|skim milk,nonfat milk,fat-free milk,fat free milk,non-fat milk,skimmed milk|||
+01088|Buttermilk|buttermilk,low-fat buttermilk|||
+14091|Almond milk, unsweetened|almond milk,unsweetened almond milk,almondmilk,unsweetened vanilla almond milk,nut milk|||
+16139|Soy milk|soy milk,soymilk|||
+14639|Rice milk|rice milk|||
+01053|Heavy cream|heavy cream,heavy whipping cream,whipping cream,double cream,cream||cup=238|
+01049|Half and half|half and half,half-and-half,half & half|||
+01050|Light cream|light cream,single cream,table cream|||
+01056|Sour cream|sour cream,full-fat sour cream|||
+01179|Sour cream, light|light sour cream,reduced-fat sour cream,reduced fat sour cream,low-fat sour cream|||
+01180|Sour cream, fat-free|fat-free sour cream,fat free sour cream,nonfat sour cream|||
+01256|Greek yogurt, plain, nonfat|greek yogurt,plain greek yogurt,nonfat greek yogurt,non-fat greek yogurt,fat-free greek yogurt,0% greek yogurt,greek yoghurt,plain nonfat greek yogurt,nonfat plain greek yogurt,non-fat plain greek yogurt,plain non-fat greek yogurt,plain fat-free greek yogurt,fat-free plain greek yogurt,vanilla greek yogurt||cup=245|greek yogurt plain nonfat
+01287|Greek yogurt, plain, low-fat|low-fat greek yogurt,low fat greek yogurt,2% greek yogurt,low-fat plain greek yogurt,plain low-fat greek yogurt,2% plain greek yogurt,plain 2% greek yogurt||cup=245|
+01293|Greek yogurt, plain, whole milk|whole milk greek yogurt,full-fat greek yogurt,full fat greek yogurt,5% greek yogurt||cup=245|
+01116|Yogurt, plain, whole milk|yogurt,plain yogurt,yoghurt,plain yoghurt,natural yogurt,whole milk yogurt||cup=245|
+01117|Yogurt, plain, low-fat|low-fat yogurt,low fat yogurt,lowfat yogurt||cup=245|
+01118|Yogurt, plain, nonfat|nonfat yogurt,fat-free yogurt,fat free yogurt,non-fat yogurt||cup=245|
+01012|Cottage cheese, 4%|cottage cheese,full-fat cottage cheese,4% cottage cheese||cup=226|cottage cheese
+01015|Cottage cheese, 2%|low-fat cottage cheese,low fat cottage cheese,2% cottage cheese,reduced-fat cottage cheese,lowfat cottage cheese||cup=226|
+01016|Cottage cheese, 1%|1% cottage cheese,fat-free cottage cheese,fat free cottage cheese,nonfat cottage cheese||cup=226|
+01017|Cream cheese|cream cheese,full-fat cream cheese||package=227,block=227|
+01031|Cream cheese, 1/3 less fat (Neufchatel)|neufchatel,light cream cheese,reduced-fat cream cheese,reduced fat cream cheese,low-fat cream cheese,1/3 less fat cream cheese,1/3-less-fat cream cheese||package=227,block=227,cup=232|
+01009|Cheddar cheese|cheddar,cheddar cheese,sharp cheddar,sharp cheddar cheese,shredded cheddar,shredded cheese,grated cheese,cheese,mexican blend,mexican cheese,mexican blend cheese,shredded mexican cheese,mexican cheese blend,shredded mexican cheese blend,cheese blend,colby jack,cheese slices||cup=113,slice=28,piece=28|cheddar cheese
+01260|Cheddar cheese, reduced-fat|reduced-fat cheddar,reduced-fat cheddar cheese,reduced fat cheddar,reduced fat cheddar cheese,reduced-fat shredded cheddar,reduced fat shredded cheddar,reduced-fat shredded cheddar cheese,reduced fat shredded cheddar cheese,reduced-fat cheese,reduced fat cheese,reduced-fat shredded cheese,reduced fat shredded cheese,light shredded cheese,low-fat cheddar,low-fat cheese,low fat cheese||cup=113,slice=21|
+01025|Monterey Jack cheese|monterey jack,monterey jack cheese,jack cheese,pepper jack,pepper jack cheese||cup=113,slice=28|
+01029|Mozzarella, part-skim, shredded|mozzarella,mozzarella cheese,shredded mozzarella,part-skim mozzarella,part skim mozzarella,italian cheese blend,low-moisture mozzarella,low moisture mozzarella||cup=113,slice=28|
+01026|Mozzarella, whole milk|fresh mozzarella,whole milk mozzarella,mozzarella balls,mozzarella pearls,burrata||slice=28|
+01032|Parmesan, grated|parmesan,parmesan cheese,grated parmesan,parmigiano,parmigiano reggiano,parmigiano-reggiano,pecorino,pecorino romano,romano cheese,shredded parmesan||cup=100|parmesan grated
+01019|Feta cheese|feta,feta cheese,crumbled feta|||feta cheese
+01036|Ricotta, whole milk|ricotta,ricotta cheese,whole milk ricotta|||
+01037|Ricotta, part-skim|part-skim ricotta,part skim ricotta,low-fat ricotta|||
+01040|Swiss cheese|swiss cheese,swiss,gruyere,gruyère,emmental||cup=108,slice=28|
+01035|Provolone cheese|provolone,provolone cheese||slice=28|
+01159|Goat cheese, soft|goat cheese,goats cheese,goat's cheese,chevre|||
+01004|Blue cheese|blue cheese,gorgonzola,roquefort||cup=135|
+01022|Gouda cheese|gouda,gouda cheese,smoked gouda||cup=113|
+01042|American cheese|american cheese,velveeta||slice=21|
+01001|Butter, salted|butter,salted butter||stick=113.4,pat=5,knob=14.2|butter salted
+01145|Butter, unsalted|unsalted butter,sweet butter||stick=113.4,pat=5,knob=14.2|butter salted
+01003|Ghee|ghee,clarified butter|||
+01096|Evaporated milk|evaporated milk||can=340,cup=252|
+01095|Sweetened condensed milk|condensed milk,sweetened condensed milk||can=397|
+01073|Whipped topping, frozen|whipped topping,cool whip||tub=227|
+01054|Whipped cream, from a can|whipped cream|||
+14066|Whey protein powder|whey protein powder,whey protein,protein powder,whey,vanilla protein powder,chocolate protein powder,whey isolate,whey protein isolate,vanilla whey protein,vanilla whey protein powder,chocolate whey protein powder,vanilla whey,chocolate whey protein,chocolate whey,unflavored protein powder,unflavored whey protein powder,unflavored whey protein||scoop=30,piece=30|whey protein isolate
+14067|Soy protein powder|soy protein powder,soy protein,plant protein powder,vegan protein powder||scoop=30|
+01226|Egg substitute, liquid|egg substitute,egg beaters,liquid eggs|||
+01092|Milk powder, nonfat|milk powder,powdered milk,dry milk,nonfat dry milk,nonfat dry milk powder,skim milk powder|||
+# --- Grains, bread, pasta
+20044|White rice, dry|white rice,long-grain rice,long grain rice,long-grain white rice,long grain white rice,jasmine rice,basmati rice,rice,basmati,uncooked rice|dry||white rice
+20045|White rice, cooked|white rice,rice,jasmine rice,basmati rice,steamed rice,long-grain rice|cooked||
+20052|White rice, short-grain, dry|sushi rice,short-grain rice,short grain rice,arborio rice,arborio,risotto rice|dry||
+20036|Brown rice, dry|brown rice,long-grain brown rice|dry||
+20037|Brown rice, cooked|brown rice|cooked||
+20048|Instant rice, dry|instant rice,minute rice|dry||
+20035|Quinoa, dry|quinoa|dry||quinoa
+20137|Quinoa, cooked|quinoa|cooked||
+08120|Oats, dry|oats,rolled oats,old-fashioned oats,old fashioned oats,quick oats,quick-cooking oats,oatmeal,old-fashioned rolled oats,porridge oats,instant oats,steel-cut oats,steel cut oats,gluten-free oats|dry||rolled oats
+08121|Oatmeal, cooked|oatmeal,oats|cooked||
+20028|Couscous, dry|couscous,pearl couscous|dry||
+20029|Couscous, cooked|couscous|cooked||
+20012|Bulgur, dry|bulgur,bulgur wheat|dry||
+20005|Pearl barley, dry|barley,pearl barley,pearled barley|dry||
+20088|Wild rice, dry|wild rice|dry||
+20120|Pasta, dry|pasta,spaghetti,penne,rigatoni,fusilli,rotini,linguine,fettuccine,macaroni,elbow macaroni,bow tie pasta,farfalle,angel hair,orzo,ziti,lasagna noodles,lasagna sheets,shells,noodles,tagliatelle|dry|box=453.6,package=453.6|spaghetti
+20121|Pasta, cooked|pasta,spaghetti,penne,macaroni,noodles|cooked||
+20124|Whole-wheat pasta, dry|whole wheat pasta,whole-wheat pasta,whole wheat spaghetti,whole-wheat spaghetti,whole grain pasta,wholewheat pasta,whole wheat penne,whole wheat rotini,whole wheat fusilli,whole wheat macaroni,whole wheat linguine,whole-wheat penne,whole wheat elbow macaroni|dry||
+20109|Egg noodles, dry|egg noodles,wide egg noodles|dry||
+20133|Rice noodles, dry|rice noodles,rice vermicelli,vermicelli,pad thai noodles|dry||
+20081|All-purpose flour|flour,all-purpose flour,all purpose flour,plain flour,white flour,ap flour|||
+20080|Whole-wheat flour|whole wheat flour,whole-wheat flour,white whole wheat flour,wholemeal flour|||
+20083|Bread flour|bread flour,strong flour|||
+20082|Self-rising flour|self-rising flour,self rising flour,self-raising flour|||
+20132|Oat flour|oat flour|||
+12062|Almond flour|almond flour,almond meal,ground almonds||cup=96|
+16157|Chickpea flour|chickpea flour,gram flour,besan|||
+20061|Rice flour|rice flour|||
+20027|Cornstarch|cornstarch,corn starch,cornflour|||
+20020|Cornmeal|cornmeal,polenta|||
+20068|Tapioca|tapioca,tapioca starch,tapioca flour|||
+18079|Breadcrumbs, dry|breadcrumbs,bread crumbs,dry breadcrumbs,panko,panko breadcrumbs,panko bread crumbs,seasoned breadcrumbs,italian breadcrumbs|||
+18069|White bread|white bread,bread,sandwich bread,toast,sourdough,sourdough bread,brioche||slice=29,piece=29|
+18075|Whole-wheat bread|whole wheat bread,whole-wheat bread,whole grain bread,whole-grain bread,wheat bread,wholemeal bread||slice=32,piece=32|
+18029|French bread|french bread,baguette,ciabatta||slice=64|
+18364|Flour tortilla|flour tortilla,flour tortillas,tortilla,tortillas,wrap,wraps||piece=48|
+18363|Corn tortilla|corn tortilla,corn tortillas||piece=26,medium=26|
+28295|Whole-wheat tortilla|whole wheat tortilla,whole wheat tortillas,whole-wheat tortilla,whole-wheat tortillas,whole wheat wrap||piece=41|
+18041|Pita bread|pita,pitas,pita bread,naan,flatbread||piece=60|
+18001|Bagel|bagel,bagels||piece=99|
+18258|English muffin|english muffin,english muffins||piece=57|
+18350|Hamburger bun|hamburger bun,hamburger buns,burger bun,burger buns,hot dog bun,hot dog buns,buns,bun||piece=43|
+18228|Saltine crackers|saltines,saltine crackers,crackers||piece=3|
+18173|Graham crackers|graham cracker,graham crackers,graham cracker crumbs||piece=15,sheet=15,cup=84|
+19056|Tortilla chips|tortilla chips,corn chips|||
+08037|Granola|granola,muesli|||granola
+20078|Wheat germ|wheat germ|||
+08020|Corn flakes|corn flakes,cornflakes|||
+08065|Rice Krispies cereal|rice krispies,rice cereal,crispy rice cereal,puffed rice cereal||cup=29|
+08013|Cheerios cereal|cheerios|||
+19414|Rice cakes|rice cake,rice cakes||piece=9|
+19411|Potato chips|potato chips,chips,crisps||piece=1.3|
+18334|Pie crust, frozen|pie crust,pie shell,pie dough||piece=173|
+22901|Cheese tortellini, refrigerated|tortellini,cheese tortellini||package=255|
+06583|Ramen noodles, dry|ramen,ramen noodles,instant noodles||package=81,packet=81,piece=81|
+# --- Beans, lentils, soy
+16015|Black beans, drained|black beans,black bean,canned black beans|canned|can=425,share=0.6|black beans canned+
+16014|Black beans, dry|black beans,dried black beans,dry black beans|dry||black beans dry
+16015|Black beans, cooked|black beans,cooked black beans|cooked||
+16335|Kidney beans, drained|kidney beans,red kidney beans,red beans|canned|can=425,share=0.6|
+16032|Kidney beans, dry|kidney beans,red kidney beans,dried kidney beans|dry||
+16345|Pinto beans, drained|pinto beans|canned|can=425,share=0.6|
+16042|Pinto beans, dry|pinto beans,dried pinto beans|dry||
+16359|Chickpeas, drained|chickpeas,chick peas,garbanzo beans,garbanzos,chickpea|canned|can=425,share=0.6|
+16056|Chickpeas, dry|chickpeas,garbanzo beans,dried chickpeas|dry||
+16050|White beans, drained|white beans,cannellini beans,cannellini,great northern beans,navy beans,butter beans|canned|can=425,share=0.6|
+16049|White beans, dry|white beans,cannellini beans,navy beans,great northern beans,dried white beans|dry||
+16103|Refried beans|refried beans||can=454|
+16069|Lentils, dry|lentils,green lentils,brown lentils,french lentils,black lentils,dried lentils|dry||
+16144|Red lentils, dry|red lentils,split red lentils|dry||red lentils
+16070|Lentils, cooked|lentils,red lentils,green lentils,brown lentils|cooked||
+16070|Lentils, canned, drained|lentils|canned|can=425,share=0.6|
+16085|Split peas, dry|split peas,green split peas,yellow split peas|dry||
+11211|Edamame, frozen|edamame,shelled edamame|||
+16126|Tofu, firm|firm tofu,tofu||block=396.9,package=396.9|tofu firm
+16159|Tofu, extra firm|extra firm tofu,extra-firm tofu,super firm tofu||block=396.9,package=396.9,cup=252|tofu firm
+16127|Tofu, soft|soft tofu,silken tofu||block=396.9,package=396.9|
+16114|Tempeh|tempeh||package=227,block=227|
+16158|Hummus|hummus||cup=246|
+16112|Miso|miso,miso paste,white miso|||
+# --- Nuts and seeds
+12061|Almonds|almonds,almond,sliced almonds,slivered almonds,whole almonds||cup=143,piece=1.2|
+12195|Almond butter|almond butter|||
+16098|Peanut butter|peanut butter,smooth peanut butter,creamy peanut butter,crunchy peanut butter,natural peanut butter,nut butter|||peanut butter
+16087|Peanuts|peanuts,peanut,roasted peanuts|||
+12155|Walnuts|walnuts,walnut,walnut halves,walnut pieces||cup=117|walnuts
+12142|Pecans|pecans,pecan,pecan halves||cup=109|
+12087|Cashews|cashews,cashew,cashew nuts||cup=137|
+12088|Cashew butter|cashew butter|||
+12151|Pistachios|pistachios,pistachio||cup=123|
+12120|Hazelnuts|hazelnuts,hazelnut|||
+12131|Macadamia nuts|macadamia nuts,macadamias|||
+12147|Pine nuts|pine nuts,pinenuts||cup=135|
+12135|Mixed nuts|mixed nuts,nuts,chopped nuts|||
+12006|Chia seeds|chia seeds,chia seed,chia||tbsp=12|chia seeds
+12220|Flaxseed|flaxseed,flaxseeds,flax seeds,flax seed,flax,flax meal,ground flaxseed,flaxseed meal,ground flax,linseed||tbsp=7,cup=112|
+12012|Hemp hearts|hemp hearts,hemp seeds,hemp seed||tbsp=10|
+12014|Pumpkin seeds|pumpkin seeds,pepitas|||pumpkin seeds
+12036|Sunflower seeds|sunflower seeds,sunflower kernels||cup=140|
+12023|Sesame seeds|sesame seeds,sesame seed,toasted sesame seeds|||
+12698|Tahini|tahini,tahini paste|||
+12109|Coconut, sweetened, shredded|sweetened coconut,sweetened shredded coconut,coconut flakes,shredded coconut|||
+12108|Coconut, unsweetened, dried|unsweetened coconut,unsweetened shredded coconut,desiccated coconut,unsweetened coconut flakes||cup=80|
+12118|Coconut milk, canned|coconut milk,full-fat coconut milk,full fat coconut milk,unsweetened coconut milk,canned coconut milk,coconut cream||can=400|
+# --- Vegetables
+11282|Onion|onion,onions,yellow onion,yellow onions,white onion,red onion,red onions,brown onion,sweet onion,vidalia onion||medium=110,small=70,large=150,piece=110,slice=14|onion
+11291|Green onions|green onion,green onions,scallion,scallions,spring onion,spring onions||medium=15,small=5,large=25,piece=15,stalk=15,bunch=100|
+11677|Shallot|shallot,shallots||medium=25,small=15,large=40,piece=25|
+11215|Garlic|garlic,garlic clove,garlic cloves,minced garlic||clove=3,piece=3,small=3,medium=3,large=4,head=40,bulb=40|garlic
+11216|Fresh ginger|ginger,fresh ginger,ginger root,grated ginger||inch=11,piece=11,knob=11|
+11821|Red bell pepper|red bell pepper,red bell peppers,red pepper,red peppers,sweet red pepper,sweet pepper,mini peppers||medium=119,small=74,large=164,piece=119|red bell pepper
+11333|Green bell pepper|green bell pepper,green bell peppers,green pepper,green peppers,bell pepper,bell peppers,capsicum||medium=119,small=74,large=164,piece=119|green bell pepper
+11951|Yellow bell pepper|yellow bell pepper,yellow bell peppers,orange bell pepper,orange bell peppers,yellow pepper,orange pepper||medium=119,small=74,large=164,piece=119,cup=149|yellow bell pepper
+11979|Jalapeño|jalapeno,jalapenos,jalapeño,jalapeños,jalapeno pepper,jalapeno peppers||piece=14,medium=14,small=14,large=14|
+11977|Serrano pepper|serrano,serrano pepper,serrano peppers||piece=6.1|
+11670|Hot chili pepper|chili,chile,chilies,chillies,red chili,green chili,red chilli,poblano,poblano pepper,poblano peppers,habanero||piece=45|
+11090|Broccoli|broccoli,broccoli florets,broccoli floret,broccoli crowns,frozen broccoli,broccolini||bunch=608,head=608|
+11135|Cauliflower|cauliflower,cauliflower florets,cauliflower rice,riced cauliflower,frozen cauliflower rice||head=588,medium=588|
+11124|Carrot|carrot,carrots,baby carrots,shredded carrots,shredded carrot,grated carrot||medium=61,small=50,large=72,piece=61|carrots
+11143|Celery|celery,celery stalk,celery stalks,celery rib,celery ribs||stalk=40,rib=40,piece=40,medium=40,small=17,large=64|
+11457|Spinach|spinach,baby spinach,fresh spinach,baby spinach leaves||bunch=340|spinach fresh
+11463|Spinach, frozen|frozen spinach,frozen chopped spinach||package=284|
+11233|Kale|kale,kale leaves,baby kale,lacinato kale||cup=21,bunch=205|
+11109|Cabbage|cabbage,green cabbage,coleslaw mix,shredded cabbage,cole slaw mix,savoy cabbage||head=908,medium=908|
+11112|Red cabbage|red cabbage,purple cabbage||head=839|
+11116|Bok choy|bok choy,pak choi,baby bok choy||head=840|
+11119|Napa cabbage|napa cabbage,chinese cabbage||cup=76|
+11251|Romaine lettuce|romaine,romaine lettuce,lettuce,lettuce leaves,romaine hearts,salad greens,mixed greens,salad mix,spring mix,mixed salad greens||head=626,leaf=28,piece=28|romaine lettuce
+11252|Iceberg lettuce|iceberg lettuce,iceberg,shredded lettuce||head=539|
+11959|Arugula|arugula,rocket||cup=20|
+11205|Cucumber|cucumber,cucumbers,english cucumber,persian cucumber,persian cucumbers||medium=300,large=300,small=150,piece=300|cucumber
+11477|Zucchini|zucchini,zucchinis,courgette,courgettes||medium=196,small=118,large=323,piece=196|yellow squash
+11641|Yellow squash|yellow squash,summer squash||medium=196,small=118,large=323,piece=196|yellow squash
+11485|Butternut squash|butternut squash||cup=140|
+11424|Pumpkin, canned|pumpkin,canned pumpkin,pumpkin puree,pumpkin purée||can=425|
+11209|Eggplant|eggplant,eggplants,aubergine||medium=458,small=250,large=550,piece=458|
+11260|White mushrooms|mushroom,mushrooms,white mushrooms,button mushrooms,cremini mushrooms,crimini mushrooms,baby bella mushrooms,cremini,sliced mushrooms,shiitake mushrooms||medium=18,small=10,large=23,piece=18,package=226.8|mushrooms white
+11265|Portobello mushrooms|portobello,portobello mushroom,portobello mushrooms,portabella mushrooms||piece=84,large=84|
+11529|Tomato|tomato,tomatoes,roma tomato,roma tomatoes,plum tomatoes,fresh tomatoes||medium=123,small=91,large=182,piece=123,cup=180|tomato
+11529|Cherry tomatoes|cherry tomato,cherry tomatoes,grape tomato,grape tomatoes||piece=17,cup=149,pint=298|cherry tomatoes
+11531|Diced tomatoes, canned|diced tomatoes,canned tomatoes,canned diced tomatoes,petite diced tomatoes,fire-roasted tomatoes,fire roasted tomatoes,fire-roasted diced tomatoes,fire roasted diced tomatoes,whole peeled tomatoes,whole tomatoes,san marzano tomatoes,peeled tomatoes,chopped tomatoes,stewed tomatoes,tomatoes|canned|can=411|diced tomatoes canned
+11537|Tomatoes with green chilies, canned|rotel,ro-tel,diced tomatoes with green chilies,diced tomatoes and green chilies,tomatoes with green chilies,diced tomatoes with green chiles||can=283|
+11693|Crushed tomatoes, canned|crushed tomatoes,passata||can=794|
+11546|Tomato paste|tomato paste,tomato puree,tomato purée||can=170|tomato paste
+11549|Tomato sauce, canned|tomato sauce||can=425|
+06931|Marinara or pasta sauce|marinara,marinara sauce,pasta sauce,spaghetti sauce,pizza sauce||jar=680,cup=264|
+06164|Salsa|salsa,salsa verde,pico de gallo||jar=454|
+11955|Sun-dried tomatoes|sun-dried tomatoes,sun dried tomatoes,sundried tomatoes|||
+11052|Green beans|green beans,string beans,french beans,haricots verts,frozen green beans,green bean|||green beans
+11056|Green beans, canned, drained|green beans|canned|can=411,share=0.6|
+11011|Asparagus|asparagus,asparagus spears||piece=16,spear=16,bunch=400|
+11098|Brussels sprouts|brussels sprouts,brussel sprouts,brussels sprout||piece=19|
+11312|Peas, frozen|peas,frozen peas,green peas,sweet peas,garden peas|||frozen peas
+11300|Snap or snow peas|snow peas,snap peas,sugar snap peas,mangetout|||
+11178|Corn, frozen|corn,frozen corn,corn kernels,sweet corn,sweetcorn||cup=136,ear=90,piece=90|
+11172|Corn, canned, drained|corn,canned corn,sweet corn,whole kernel corn,corn kernels|canned|can=432,share=0.6|corn canned drained+
+11584|Mixed vegetables, frozen|mixed vegetables,frozen mixed vegetables,frozen vegetables,frozen veggies||cup=134|
+11353|Russet potato|russet potato,russet potatoes,potato,potatoes,baking potatoes,yukon gold potatoes,gold potatoes,yukon gold potato,white potatoes||medium=213,small=170,large=369,piece=213|potatoes russet
+11355|Red potato|red potato,red potatoes,baby potatoes,new potatoes,baby red potatoes||medium=213,small=170,large=369,piece=213|
+11507|Sweet potato|sweet potato,sweet potatoes,yam,yams||medium=130,small=130,large=200,piece=130|sweet potato
+11080|Beets|beet,beets,beetroot||piece=82,medium=82|
+11429|Radishes|radish,radishes||piece=4.5,medium=4.5|
+11246|Leek|leek,leeks||piece=89,medium=89,large=89|
+09037|Avocado|avocado,avocados,ripe avocado||medium=150,small=136,large=200,piece=150|avocado
+09193|Black olives|black olives,olives,kalamata olives,ripe olives||piece=4.4|
+09195|Green olives|green olives||piece=2.7,cup=134|
+11937|Dill pickles|pickle,pickles,dill pickle,dill pickles||cup=143,piece=65,medium=65|
+11980|Green chilies, canned|green chilies,green chiles,canned green chiles,diced green chiles,diced green chilies||can=113,cup=139|
+11043|Bean sprouts|bean sprouts,beansprouts,mung bean sprouts|||
+11007|Artichoke hearts|artichoke,artichoke hearts,artichokes||cup=168,can=240|
+11439|Sauerkraut|sauerkraut,kimchi|||
+02054|Capers|capers|||
+11390|Hash browns, frozen|hash browns,frozen hash browns,shredded hash browns,hashbrowns||package=340|
+11916|Roasted red peppers, jarred|roasted red peppers,roasted red pepper,jarred roasted red peppers,pimentos,pimiento||jar=340,piece=70|
+# --- Fruit
+09040|Banana|banana,bananas,ripe banana,ripe bananas,frozen banana||medium=118,small=101,large=136,piece=118|banana
+09003|Apple|apple,apples,granny smith apple,granny smith apples,gala apple,honeycrisp apple||medium=182,small=149,large=223,piece=182|
+09050|Blueberries|blueberries,fresh blueberries,blueberry|||blueberries
+09054|Blueberries, frozen|frozen blueberries|||
+09316|Strawberries|strawberries,strawberry,fresh strawberries,frozen strawberries||piece=12,medium=12,large=18,cup=152|
+09302|Raspberries|raspberries,frozen raspberries,raspberry|||
+09042|Blackberries|blackberries,blackberry|||blackberries
+09054|Mixed berries, frozen|mixed berries,frozen berries,berries,frozen mixed berries||cup=140|
+09132|Grapes|grapes,red grapes,green grapes||cup=151|
+09200|Orange|orange,oranges,navel orange,mandarin,clementine||medium=131,large=184,small=96,piece=131|
+09206|Orange juice|orange juice,oj,fresh orange juice||orange=86,piece=86|
+09150|Lemon|lemon wedges,lemon slices,lemon slice,lemon wedge||piece=6|
+09152|Lemon juice|lemon juice,fresh lemon juice,lemon,lemons,juice of lemon,lemon juiced,juice of 1 lemon||piece=48,medium=48,large=48,small=48|lemon juice and zest
+09160|Lime juice|lime juice,fresh lime juice,lime,limes,juice of lime,juice of 1 lime||piece=44,medium=44,large=44,small=44|
+09156|Lemon zest|lemon zest,lemon peel,lime zest,orange zest,zest||piece=6|
+09266|Pineapple|pineapple,fresh pineapple,pineapple chunks||slice=84|
+09354|Pineapple, canned, drained|pineapple chunks,pineapple tidbits,crushed pineapple,canned pineapple,pineapple|canned|can=567,share=0.6|
+09176|Mango|mango,mangos,mangoes,frozen mango||piece=336,medium=336|
+09236|Peach|peach,peaches||medium=150,piece=150,cup=154|
+09252|Pear|pear,pears||medium=178,piece=178,cup=140|
+09070|Cherries|cherries,sweet cherries,frozen cherries||piece=8.2|
+09326|Watermelon|watermelon|||
+09286|Pomegranate seeds|pomegranate seeds,pomegranate arils,pomegranate|||
+09078|Cranberries|cranberries,fresh cranberries|||
+09079|Dried cranberries|dried cranberries,craisins||cup=121|
+09298|Raisins|raisins,golden raisins,sultanas||cup=145|
+09421|Medjool dates|dates,medjool dates,medjool date,date,pitted dates||piece=24,cup=147|
+09032|Dried apricots|dried apricots|||
+09019|Applesauce, unsweetened|applesauce,unsweetened applesauce,apple sauce|||
+09016|Apple juice|apple juice,apple cider|||
+# --- Fats and oils
+04053|Olive oil|olive oil,extra virgin olive oil,extra-virgin olive oil,evoo,light olive oil,oil|||olive oil
+04044|Vegetable oil|vegetable oil,cooking oil,neutral oil,sunflower oil,soybean oil,corn oil,grapeseed oil,frying oil|||
+04582|Canola oil|canola oil,rapeseed oil|||
+04581|Avocado oil|avocado oil|||
+04047|Coconut oil|coconut oil,melted coconut oil|||
+04058|Sesame oil|sesame oil,toasted sesame oil|||
+04042|Peanut oil|peanut oil|||
+04679|Cooking spray|cooking spray,nonstick spray,nonstick cooking spray,non-stick cooking spray,olive oil spray,oil spray||spray=0.3,piece=0.3|
+04025|Mayonnaise|mayonnaise,mayo|||
+04641|Mayonnaise, light|light mayonnaise,light mayo,low-fat mayonnaise,reduced-fat mayonnaise,reduced fat mayonnaise|||
+04615|Shortening|shortening,crisco,vegetable shortening||cup=205|
+04002|Lard|lard|||
+04073|Margarine|margarine||stick=113|
+# --- Sweet
+19335|Sugar, white|sugar,white sugar,granulated sugar,caster sugar,cane sugar||cup=200|
+19334|Brown sugar|brown sugar,light brown sugar,dark brown sugar,packed brown sugar,coconut sugar||cup=220|
+19336|Powdered sugar|powdered sugar,confectioners sugar,confectioners' sugar,icing sugar|||
+19296|Honey|honey,raw honey|||honey
+19353|Maple syrup|maple syrup,pure maple syrup||cup=315|
+19129|Pancake syrup|pancake syrup,syrup|||
+19350|Corn syrup, light|corn syrup,light corn syrup|||
+19304|Molasses|molasses|||
+19912|Agave syrup|agave,agave nectar,agave syrup||tbsp=21|
+19080|Chocolate chips, semisweet|chocolate chips,semisweet chocolate chips,semi-sweet chocolate chips,mini chocolate chips,dark chocolate chips,chocolate chip,semisweet chocolate||cup=168|chocolate chips
+19904|Dark chocolate, 70-85%|dark chocolate,dark chocolate chunks,70% dark chocolate||square=10,piece=10|
+19078|Baking chocolate, unsweetened|unsweetened chocolate,baking chocolate|||
+19165|Cocoa powder|cocoa powder,unsweetened cocoa powder,cocoa,cacao powder,unsweetened cocoa,dutch-process cocoa powder|||
+19125|Chocolate hazelnut spread|nutella,hazelnut spread,chocolate hazelnut spread||tbsp=18.5|
+02050|Vanilla extract|vanilla extract,vanilla,pure vanilla extract,vanilla essence|||
+19297|Jam|jam,jelly,preserves,strawberry jam,raspberry jam|||
+19116|Marshmallows|marshmallow,marshmallows,mini marshmallows||piece=7.2|
+19202|Instant vanilla pudding mix|pudding mix,instant pudding mix,vanilla pudding mix,sugar-free pudding mix||package=99,box=99|
+# --- Sauces and pantry
+16123|Soy sauce|soy sauce,low-sodium soy sauce,low sodium soy sauce,reduced-sodium soy sauce,tamari,light soy sauce,coconut aminos,liquid aminos,dark soy sauce|||
+11935|Ketchup|ketchup,catsup,tomato ketchup|||
+02046|Mustard|mustard,yellow mustard,dijon mustard,dijon,whole grain mustard,wholegrain mustard,brown mustard,honey mustard|||mustard yellow
+06168|Hot sauce|hot sauce,tabasco,frank's red hot,buffalo sauce||tsp=4.7|
+06631|Sriracha|sriracha,sriracha sauce,chili garlic sauce,gochujang,sambal oelek|||
+06971|Worcestershire sauce|worcestershire sauce,worcestershire|||
+06150|BBQ sauce|bbq sauce,barbecue sauce,barbeque sauce|||
+06112|Teriyaki sauce|teriyaki sauce,teriyaki|||
+06179|Fish sauce|fish sauce|||
+06176|Oyster sauce|oyster sauce|||
+06175|Hoisin sauce|hoisin,hoisin sauce|||
+06627|Pesto|pesto,basil pesto|||
+02048|Vinegar|vinegar,apple cider vinegar,cider vinegar,white vinegar,white wine vinegar,rice vinegar,rice wine vinegar,champagne vinegar,distilled white vinegar|||
+02068|Red wine vinegar|red wine vinegar|||
+02069|Balsamic vinegar|balsamic vinegar,balsamic,balsamic glaze|||
+04639|Ranch dressing|ranch,ranch dressing|||
+04114|Italian dressing|italian dressing,balsamic vinaigrette,vinaigrette,red wine vinaigrette|||
+06016|Cream of chicken soup, condensed|cream of chicken soup,cream of chicken||can=298|
+06043|Cream of mushroom soup, condensed|cream of mushroom soup,cream of mushroom||can=298|
+06599|Enchilada sauce|enchilada sauce,red enchilada sauce,green enchilada sauce||can=283|
+06194|Chicken broth|chicken broth,chicken stock,low-sodium chicken broth,low sodium chicken broth,reduced-sodium chicken broth,broth,stock,chicken bone broth,bone broth,turkey broth||can=411,carton=946|
+06008|Beef broth|beef broth,beef stock,low-sodium beef broth,low sodium beef broth||can=411,carton=946|
+06700|Vegetable broth|vegetable broth,vegetable stock,veggie broth,low-sodium vegetable broth,low sodium vegetable broth||can=411,carton=946|
+06076|Beef bouillon|beef bouillon,beef bouillon cube,beef bouillon cubes,beef stock cube||cube=3.6,piece=3.6,tsp=2|
+06081|Chicken bouillon|chicken bouillon cubes,chicken stock cube,vegetable bouillon cube,vegetable bouillon,bouillon,bouillon cube,bouillon cubes,chicken bouillon,chicken bouillon cube,stock cube,chicken bouillon powder,better than bouillon,stock cubes||cube=4.8,piece=4.8,tsp=2|
+14096|Red wine|red wine,dry red wine|||
+14106|White wine|white wine,dry white wine,wine|||
+14003|Beer|beer,lager||can=356,bottle=356|
+19177|Gelatin, unflavored|gelatin,unflavored gelatin,gelatine||packet=7,envelope=7|
+18375|Yeast, dry|yeast,active dry yeast,instant yeast||packet=7,envelope=7|
+18369|Baking powder|baking powder|||baking powder
+18372|Baking soda|baking soda,bicarbonate of soda|||
+18373|Cream of tartar|cream of tartar|||
+# --- Herbs, spices, free
+02047|Salt|salt,kosher salt,sea salt,table salt,flaky salt,himalayan salt,salt and pepper,salt & pepper,salt and black pepper,garlic salt|||kosher salt
+02030|Black pepper|black pepper,pepper,ground black pepper,ground pepper,cracked black pepper,peppercorns,white pepper,freshly ground black pepper,freshly ground pepper||tsp=2.3|black pepper
+02020|Garlic powder|garlic powder,granulated garlic|||garlic powder
+02026|Onion powder|onion powder|||
+02028|Paprika|paprika,sweet paprika,hungarian paprika|||paprika
+02028|Smoked paprika|smoked paprika|||smoked paprika
+02014|Cumin|cumin,ground cumin,cumin seeds,cumin powder|||cumin ground
+02009|Chili powder|chili powder,chilli powder,chipotle powder,ancho chili powder,taco seasoning,fajita seasoning,chile powder||packet=28|
+02031|Cayenne pepper|cayenne,cayenne pepper,red pepper flakes,crushed red pepper,chili flakes,crushed red pepper flakes,red chili flakes,chilli flakes|||
+02034|Seasoning mix|cajun seasoning,creole seasoning,old bay,old bay seasoning,lemon pepper,lemon pepper seasoning,seasoned salt,everything bagel seasoning,steak seasoning,poultry seasoning,adobo seasoning,all-purpose seasoning,ranch seasoning,seasoning,taco spice||tsp=1.5,packet=28|
+02018|Fennel seeds|fennel seed,fennel seeds|||
+02007|Celery seed|celery seed,celery salt|||
+02033|Poppy seeds|poppy seeds|||
+02027|Oregano|oregano,dried oregano|||italian seasoning
+02027|Italian seasoning|italian seasoning,italian herbs,mixed herbs,dried herbs,herbes de provence|||italian seasoning
+02003|Dried basil|dried basil|||
+02044|Fresh basil|basil,fresh basil,basil leaves,fresh basil leaves,thai basil||cup=24,leaf=0.5,piece=0.5,bunch=60|
+02042|Dried thyme|thyme,dried thyme|||
+02049|Fresh thyme|fresh thyme,thyme leaves,fresh thyme leaves||sprig=1,piece=1|
+02063|Fresh rosemary|fresh rosemary,rosemary||sprig=2,piece=2|rosemary fresh
+02036|Dried rosemary|dried rosemary|||
+02038|Sage|sage,dried sage,ground sage|||
+02010|Cinnamon|cinnamon,ground cinnamon,cinnamon stick,cinnamon sticks,pumpkin pie spice,pumpkin spice||stick=2.6,piece=2.6|cinnamon ground
+02025|Nutmeg|nutmeg,ground nutmeg|||
+02011|Ground cloves|ground cloves,whole cloves|||
+02001|Allspice|allspice,ground allspice|||
+02043|Turmeric|turmeric,ground turmeric|||
+02021|Ground ginger|ground ginger,ginger powder|||
+02013|Ground coriander|ground coriander,coriander seeds,coriander seed,coriander powder|||
+02015|Curry powder|curry powder,garam masala,curry paste,red curry paste,curry|||
+02006|Cardamom|cardamom,ground cardamom||tsp=2|
+02004|Bay leaf|bay leaf,bay leaves||leaf=0.2,piece=0.2|
+02024|Mustard powder|mustard powder,dry mustard,ground mustard|||
+02029|Dried parsley|dried parsley,parsley flakes|||
+02017|Dried dill|dried dill,dill weed|||
+02045|Fresh dill|dill,fresh dill||tbsp=0.6|
+11297|Fresh parsley|parsley,fresh parsley,flat-leaf parsley,italian parsley,parsley leaves||bunch=60,sprig=1|parsley fresh
+11165|Cilantro|cilantro,fresh cilantro,cilantro leaves,coriander,fresh coriander,coriander leaves||bunch=60,sprig=2.2|cilantro fresh
+02065|Fresh mint|mint,fresh mint,mint leaves,fresh mint leaves||leaf=0.15,piece=0.15,bunch=30|mint fresh
+11156|Chives|chives,fresh chives|||
+14429|Water|water,cold water,warm water,hot water,boiling water,ice water,ice,ice cubes,sparkling water,tap water,lukewarm water||cube=30,piece=30,cup=237|water
+14209|Coffee, brewed|coffee,brewed coffee,espresso,cold brew||shot=30,cup=237|
+14214|Instant coffee|instant coffee,espresso powder,instant espresso||tsp=1,tbsp=3|

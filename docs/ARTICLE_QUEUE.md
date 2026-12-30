@@ -57,8 +57,8 @@ Same city only. Read every product pair first and list the unfair ones in `skip`
 
 ### Tools next (researched 29 Dec 2026; built in live sessions, not by the weekly article run)
 - Done 29 Dec 2026: /ground-beef-calories-calculator, /protein-to-calorie-ratio-calculator (the one page for "10:1 rule" and "protein per 100 calories"), /bone-in-vs-boneless-chicken-calculator
-- Next: **recipe calorie calculator** ("recipe calorie calculator" 22,200, difficulty 21; sites with authority 10 and 13 on page one). Paste a recipe, get calories, protein and cost per serving, no sign-up. USDA SR28 with household measures: npm package `fda-nutrient-database` (`data/ABBREV.txt`, 8,789 foods, public domain data).
-- Then: grocery budget calculator (2,900, difficulty 8; USDA monthly food plans), protein in food calculator (2,400, difficulty 12), macro calculator from calories (3,600, difficulty 13).
+- Built 29 Dec 2026: /recipe-calorie-calculator ("recipe calorie calculator" 22,200, difficulty 21; sites with authority 10 and 13 on page one).
+- Next: grocery budget calculator (2,900, difficulty 8; USDA monthly food plans), protein in food calculator (2,400, difficulty 12), macro calculator from calories (3,600, difficulty 13).
 - The full 12-week plan with dates is a sheet the owner has ("Grams per Dollar publishing plan 2027").
 - Dropped: how much chicken for meal prep (under 90 searches a month)
 

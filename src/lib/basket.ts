@@ -17,7 +17,8 @@ function parse(line: string): string[] {
 }
 const [head, ...lines] = fs.readFileSync(path.join(process.cwd(), 'data', 'prices.csv'), 'utf8').trim().split(/\r?\n/).map(parse);
 const col = (r: string[], k: string) => r[head.indexOf(k)] ?? '';
-function pricesAt(id: string): Map<string, P> {
+/** Every priced item at one store. */
+export function pricesAt(id: string): Map<string, P> {
   const { store, market } = storeInfo(id);
   return new Map(lines.filter((r) => col(r, 'store') === store && col(r, 'market') === market).map((r) => [col(r, 'item'), {
     item: col(r, 'item'), product: col(r, 'product'), g: Number(col(r, 'pack_g')), price: Number(col(r, 'price_usd')), checked: col(r, 'checked'), swap: !!col(r, 'unranked').trim(),
