@@ -74,7 +74,7 @@
       "fredmeyer-or": {
         "cost_per_serving": 5.06,
         "protein_g_per_dollar": 11.3,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -135,7 +135,7 @@
       "frys-az": {
         "cost_per_serving": 5.47,
         "protein_g_per_dollar": 10.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -194,24 +194,24 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 3.94,
-        "protein_g_per_dollar": 14.5,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.95,
+        "protein_g_per_dollar": 14.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
             "item": "whey protein isolate",
             "cost": 2.07,
-            "share": 0.525,
+            "share": 0.523,
             "protein": 25.0,
-            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb",
+            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb (regular price - on sale at $49.99)",
             "url": "https://www.kroger.com/p/x/0087465900133"
           },
           {
             "label": "plain nonfat Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 1.25,
-            "share": 0.317,
+            "share": 0.316,
             "protein": 23.1,
             "product": "Harris Teeter Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0007203670428"
@@ -228,8 +228,8 @@
           {
             "label": "banana, sliced",
             "item": "banana",
-            "cost": 0.18,
-            "share": 0.046,
+            "cost": 0.2,
+            "share": 0.049,
             "protein": 1.3,
             "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004011"
@@ -318,7 +318,7 @@
       "kingsoopers-co": {
         "cost_per_serving": 4.84,
         "protein_g_per_dollar": 11.8,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -379,7 +379,7 @@
       "kroger-oh": {
         "cost_per_serving": 4.48,
         "protein_g_per_dollar": 12.7,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -440,7 +440,7 @@
       "kroger-tx": {
         "cost_per_serving": 4.64,
         "protein_g_per_dollar": 12.3,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -501,7 +501,7 @@
       "ralphs-ca": {
         "cost_per_serving": 5.64,
         "protein_g_per_dollar": 10.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein powder",
@@ -518,7 +518,7 @@
             "cost": 1.32,
             "share": 0.235,
             "protein": 23.1,
-            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz (regular price - on sale at $4.99)",
             "url": "https://www.kroger.com/p/x/0001111010760"
           },
           {
@@ -922,24 +922,24 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 3.49,
-        "protein_g_per_dollar": 17.3,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.57,
+        "protein_g_per_dollar": 16.9,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.327,
+            "share": 0.32,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
             "cost": 0.61,
-            "share": 0.174,
+            "share": 0.17,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -947,8 +947,8 @@
           {
             "label": "green bell pepper, cut into squares",
             "item": "green bell pepper",
-            "cost": 0.36,
-            "share": 0.103,
+            "cost": 0.43,
+            "share": 0.121,
             "protein": 0.5,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
@@ -957,7 +957,7 @@
             "label": "potatoes, cut into wedges or cubes",
             "item": "potatoes russet",
             "cost": 0.31,
-            "share": 0.088,
+            "share": 0.086,
             "protein": 5.3,
             "product": "Kroger Russet Potatoes Bag 5 lb",
             "url": "https://www.kroger.com/p/x/0001111091760"
@@ -966,7 +966,7 @@
             "label": "rice",
             "item": "white rice",
             "cost": 0.19,
-            "share": 0.055,
+            "share": 0.054,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -974,17 +974,17 @@
           {
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
-            "cost": 0.18,
-            "share": 0.051,
+            "cost": 0.19,
+            "share": 0.052,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "fresh parsley or coriander, chopped",
             "item": "parsley fresh",
             "cost": 0.16,
-            "share": 0.046,
+            "share": 0.045,
             "protein": 0.2,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -993,7 +993,7 @@
             "label": "paprika (marinade, rice and potatoes)",
             "item": "paprika",
             "cost": 0.13,
-            "share": 0.037,
+            "share": 0.036,
             "protein": 0.5,
             "product": "Kroger Ground Paprika Shaker 3.75 oz",
             "url": "https://www.kroger.com/p/x/0001111068309"
@@ -1002,7 +1002,7 @@
             "label": "onion, finely chopped (marinade and rice)",
             "item": "onion",
             "cost": 0.1,
-            "share": 0.029,
+            "share": 0.028,
             "protein": 0.7,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -1011,7 +1011,7 @@
             "label": "garlic, minced (marinade and rice)",
             "item": "garlic",
             "cost": 0.09,
-            "share": 0.026,
+            "share": 0.025,
             "protein": 0.4,
             "product": "Kroger Garlic Bulbs 5 ct",
             "url": "https://www.kroger.com/p/x/0001111002824"
@@ -1029,7 +1029,7 @@
             "label": "lemon, juiced",
             "item": "lemon juice and zest",
             "cost": 0.08,
-            "share": 0.024,
+            "share": 0.023,
             "protein": 0.0,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -1038,7 +1038,7 @@
             "label": "mustard",
             "item": "mustard yellow",
             "cost": 0.03,
-            "share": 0.008,
+            "share": 0.007,
             "protein": 0.3,
             "product": "Kroger Yellow Mustard 20 oz",
             "url": "https://www.kroger.com/p/x/0001111081240"
@@ -1047,7 +1047,7 @@
             "label": "black pepper",
             "item": "black pepper",
             "cost": 0.02,
-            "share": 0.006,
+            "share": 0.005,
             "protein": 0.1,
             "product": "Smart Way Ground Black Pepper 2.25 oz",
             "url": "https://www.kroger.com/p/x/0001111011742"
@@ -1064,51 +1064,51 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 3.4,
-        "protein_g_per_dollar": 17.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.58,
+        "protein_g_per_dollar": 16.9,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.336,
+            "share": 0.319,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
-            "cost": 0.54,
-            "share": 0.16,
+            "cost": 0.58,
+            "share": 0.161,
             "protein": 0.6,
-            "product": "Fresh Red Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004088"
-          },
-          {
-            "label": "potatoes, cut into wedges or cubes",
-            "item": "potatoes russet",
-            "cost": 0.38,
-            "share": 0.113,
-            "protein": 5.3,
-            "product": "Kroger Russet Potatoes Bag 5 lb",
-            "url": "https://www.kroger.com/p/x/0001111091760"
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "green bell pepper, cut into squares",
             "item": "green bell pepper",
-            "cost": 0.29,
-            "share": 0.084,
+            "cost": 0.43,
+            "share": 0.121,
             "protein": 0.5,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
           },
           {
+            "label": "potatoes, cut into wedges or cubes",
+            "item": "potatoes russet",
+            "cost": 0.38,
+            "share": 0.108,
+            "protein": 5.3,
+            "product": "Kroger Russet Potatoes Bag 5 lb",
+            "url": "https://www.kroger.com/p/x/0001111091760"
+          },
+          {
             "label": "rice",
             "item": "white rice",
             "cost": 0.19,
-            "share": 0.057,
+            "share": 0.054,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -1117,7 +1117,7 @@
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.052,
+            "share": 0.049,
             "protein": 0.0,
             "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
             "url": "https://www.kroger.com/p/x/0001111087882"
@@ -1126,7 +1126,7 @@
             "label": "fresh parsley or coriander, chopped",
             "item": "parsley fresh",
             "cost": 0.16,
-            "share": 0.047,
+            "share": 0.045,
             "protein": 0.2,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -1135,7 +1135,7 @@
             "label": "onion, finely chopped (marinade and rice)",
             "item": "onion",
             "cost": 0.15,
-            "share": 0.044,
+            "share": 0.042,
             "protein": 0.7,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -1144,7 +1144,7 @@
             "label": "ground cumin",
             "item": "cumin ground",
             "cost": 0.09,
-            "share": 0.027,
+            "share": 0.026,
             "protein": 0.2,
             "product": "Kroger Ground Cumin Shaker 1.62 oz",
             "url": "https://www.kroger.com/p/x/0001111068304"
@@ -1153,7 +1153,7 @@
             "label": "lemon, juiced",
             "item": "lemon juice and zest",
             "cost": 0.08,
-            "share": 0.024,
+            "share": 0.023,
             "protein": 0.0,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -1162,7 +1162,7 @@
             "label": "paprika (marinade, rice and potatoes)",
             "item": "paprika",
             "cost": 0.08,
-            "share": 0.022,
+            "share": 0.021,
             "protein": 0.5,
             "product": "Smart Way Ground Paprika 2 oz",
             "url": "https://www.kroger.com/p/x/0001111011743"
@@ -1171,7 +1171,7 @@
             "label": "garlic, minced (marinade and rice)",
             "item": "garlic",
             "cost": 0.06,
-            "share": 0.018,
+            "share": 0.017,
             "protein": 0.4,
             "product": "Kroger Garlic Bulbs 5 ct",
             "url": "https://www.kroger.com/p/x/0001111002824"
@@ -1180,7 +1180,7 @@
             "label": "mustard",
             "item": "mustard yellow",
             "cost": 0.03,
-            "share": 0.008,
+            "share": 0.007,
             "protein": 0.3,
             "product": "Kroger Yellow Mustard 20 oz",
             "url": "https://www.kroger.com/p/x/0001111081240"
@@ -1189,7 +1189,7 @@
             "label": "black pepper",
             "item": "black pepper",
             "cost": 0.02,
-            "share": 0.006,
+            "share": 0.005,
             "protein": 0.1,
             "product": "Smart Way Ground Black Pepper 2.25 oz",
             "url": "https://www.kroger.com/p/x/0001111011742"
@@ -1198,7 +1198,7 @@
             "label": "salt",
             "item": "kosher salt",
             "cost": 0.01,
-            "share": 0.002,
+            "share": 0.001,
             "protein": 0.0,
             "product": "Kroger Coarse Kosher Salt 48 oz",
             "url": "https://www.kroger.com/p/x/0001111082526"
@@ -1206,42 +1206,42 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 5.27,
-        "protein_g_per_dollar": 11.5,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 5.31,
+        "protein_g_per_dollar": 11.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 2.2,
-            "share": 0.418,
+            "share": 0.414,
             "protein": 45.0,
             "product": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0020895300000"
           },
           {
-            "label": "green bell pepper, cut into squares",
-            "item": "green bell pepper",
-            "cost": 0.72,
-            "share": 0.137,
-            "protein": 0.5,
-            "product": "Fresh Large Green Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004065"
-          },
-          {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
-            "cost": 0.65,
-            "share": 0.123,
+            "cost": 0.72,
+            "share": 0.136,
             "protein": 0.6,
             "product": "Fresh Red Bell Pepper 1 ct (regular price - on sale at $1.67)",
             "url": "https://www.kroger.com/p/x/0000000004088"
           },
           {
+            "label": "green bell pepper, cut into squares",
+            "item": "green bell pepper",
+            "cost": 0.72,
+            "share": 0.136,
+            "protein": 0.5,
+            "product": "Fresh Large Green Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004065"
+          },
+          {
             "label": "potatoes, cut into wedges or cubes",
             "item": "potatoes russet",
             "cost": 0.45,
-            "share": 0.085,
+            "share": 0.084,
             "protein": 5.3,
             "product": "Russet Potatoes 8 lb (regular price - on sale at $6.00)",
             "url": "https://www.kroger.com/p/x/0001111091845"
@@ -1252,8 +1252,8 @@
             "cost": 0.29,
             "share": 0.054,
             "protein": 0.2,
-            "product": "Parsley - Italian 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004901"
+            "product": "Parsley 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004899"
           },
           {
             "label": "olive oil (rice and potatoes)",
@@ -1265,22 +1265,22 @@
             "url": "https://www.kroger.com/p/x/0007203631060"
           },
           {
-            "label": "onion, finely chopped (marinade and rice)",
-            "item": "onion",
-            "cost": 0.18,
-            "share": 0.035,
-            "protein": 0.7,
-            "product": "Yellow Onions In 3lb Bag 3 lb (regular price - on sale at $3.00)",
-            "url": "https://www.kroger.com/p/x/0001111091682"
-          },
-          {
             "label": "rice",
             "item": "white rice",
-            "cost": 0.14,
-            "share": 0.027,
+            "cost": 0.16,
+            "share": 0.03,
             "protein": 6.6,
             "product": "Harris Teeter Enriched Long Grain White Rice 10 lb",
             "url": "https://www.kroger.com/p/x/0007203641224"
+          },
+          {
+            "label": "onion, finely chopped (marinade and rice)",
+            "item": "onion",
+            "cost": 0.14,
+            "share": 0.026,
+            "protein": 0.7,
+            "product": "Yellow Onions In 3lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "lemon, juiced",
@@ -1342,7 +1342,7 @@
             "cost": 0.01,
             "share": 0.001,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           }
         ]
@@ -1490,15 +1490,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 3.39,
-        "protein_g_per_dollar": 17.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.5,
+        "protein_g_per_dollar": 17.3,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.337,
+            "share": 0.327,
             "protein": 45.0,
             "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
@@ -1506,8 +1506,8 @@
           {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
-            "cost": 0.54,
-            "share": 0.159,
+            "cost": 0.58,
+            "share": 0.165,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -1515,8 +1515,8 @@
           {
             "label": "green bell pepper, cut into squares",
             "item": "green bell pepper",
-            "cost": 0.36,
-            "share": 0.106,
+            "cost": 0.43,
+            "share": 0.124,
             "protein": 0.5,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
@@ -1525,7 +1525,7 @@
             "label": "potatoes, cut into wedges or cubes",
             "item": "potatoes russet",
             "cost": 0.31,
-            "share": 0.091,
+            "share": 0.088,
             "protein": 5.3,
             "product": "Kroger Russet Potatoes Bag 5 lb",
             "url": "https://www.kroger.com/p/x/0001111091760"
@@ -1534,7 +1534,7 @@
             "label": "rice",
             "item": "white rice",
             "cost": 0.19,
-            "share": 0.057,
+            "share": 0.055,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -1543,16 +1543,16 @@
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.054,
+            "share": 0.051,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "fresh parsley or coriander, chopped",
             "item": "parsley fresh",
             "cost": 0.16,
-            "share": 0.048,
+            "share": 0.046,
             "protein": 0.2,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -1561,7 +1561,7 @@
             "label": "onion, finely chopped (marinade and rice)",
             "item": "onion",
             "cost": 0.13,
-            "share": 0.039,
+            "share": 0.038,
             "protein": 0.7,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -1570,7 +1570,7 @@
             "label": "ground cumin",
             "item": "cumin ground",
             "cost": 0.09,
-            "share": 0.027,
+            "share": 0.026,
             "protein": 0.2,
             "product": "Kroger Ground Cumin Shaker 1.62 oz",
             "url": "https://www.kroger.com/p/x/0001111068304"
@@ -1597,7 +1597,7 @@
             "label": "garlic, minced (marinade and rice)",
             "item": "garlic",
             "cost": 0.07,
-            "share": 0.022,
+            "share": 0.021,
             "protein": 0.4,
             "product": "Kroger Garlic Bulbs 5 ct",
             "url": "https://www.kroger.com/p/x/0001111002824"
@@ -1624,7 +1624,7 @@
             "label": "salt",
             "item": "kosher salt",
             "cost": 0.01,
-            "share": 0.002,
+            "share": 0.001,
             "protein": 0.0,
             "product": "Kroger Coarse Kosher Salt 48 oz",
             "url": "https://www.kroger.com/p/x/0001111082526"
@@ -1632,24 +1632,24 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 3.6,
-        "protein_g_per_dollar": 16.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.68,
+        "protein_g_per_dollar": 16.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.317,
+            "share": 0.31,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
             "cost": 0.61,
-            "share": 0.168,
+            "share": 0.165,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -1658,7 +1658,7 @@
             "label": "potatoes, cut into wedges or cubes",
             "item": "potatoes russet",
             "cost": 0.44,
-            "share": 0.122,
+            "share": 0.119,
             "protein": 5.3,
             "product": "Kroger Russet Potatoes Bag 5 lb",
             "url": "https://www.kroger.com/p/x/0001111091760"
@@ -1666,8 +1666,8 @@
           {
             "label": "green bell pepper, cut into squares",
             "item": "green bell pepper",
-            "cost": 0.36,
-            "share": 0.1,
+            "cost": 0.43,
+            "share": 0.117,
             "protein": 0.5,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
@@ -1676,7 +1676,7 @@
             "label": "rice",
             "item": "white rice",
             "cost": 0.19,
-            "share": 0.053,
+            "share": 0.052,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -1685,25 +1685,25 @@
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.049,
+            "share": 0.05,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "onion, finely chopped (marinade and rice)",
             "item": "onion",
             "cost": 0.16,
-            "share": 0.043,
+            "share": 0.042,
             "protein": 0.7,
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $1.99)",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "fresh parsley or coriander, chopped",
             "item": "parsley fresh",
             "cost": 0.16,
-            "share": 0.045,
+            "share": 0.044,
             "protein": 0.2,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -1712,7 +1712,7 @@
             "label": "ground cumin",
             "item": "cumin ground",
             "cost": 0.09,
-            "share": 0.025,
+            "share": 0.024,
             "protein": 0.2,
             "product": "GROUND CUMIN SEED - KROGER - 1.67 OZ 1.67 oz",
             "url": "https://www.kroger.com/p/x/0001111009742"
@@ -1721,7 +1721,7 @@
             "label": "lemon, juiced",
             "item": "lemon juice and zest",
             "cost": 0.08,
-            "share": 0.023,
+            "share": 0.022,
             "protein": 0.0,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -1739,7 +1739,7 @@
             "label": "garlic, minced (marinade and rice)",
             "item": "garlic",
             "cost": 0.07,
-            "share": 0.021,
+            "share": 0.02,
             "protein": 0.4,
             "product": "Kroger Garlic Bulbs 5 ct",
             "url": "https://www.kroger.com/p/x/0001111002824"
@@ -1774,24 +1774,24 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 3.34,
-        "protein_g_per_dollar": 18.1,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.35,
+        "protein_g_per_dollar": 18.0,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.342,
+            "share": 0.341,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
             "cost": 0.54,
-            "share": 0.163,
+            "share": 0.162,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -1800,7 +1800,7 @@
             "label": "potatoes, cut into wedges or cubes",
             "item": "potatoes russet",
             "cost": 0.33,
-            "share": 0.099,
+            "share": 0.098,
             "protein": 5.3,
             "product": "Kroger Russet Potatoes Bag 5 lb",
             "url": "https://www.kroger.com/p/x/0001111091760"
@@ -1827,10 +1827,10 @@
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.053,
+            "share": 0.054,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "fresh parsley or coriander, chopped",
@@ -1916,15 +1916,15 @@
         ]
       },
       "ralphs-ca": {
-        "cost_per_serving": 4.74,
-        "protein_g_per_dollar": 12.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 4.85,
+        "protein_g_per_dollar": 12.5,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cubed",
             "item": "chicken breast",
             "cost": 2.2,
-            "share": 0.465,
+            "share": 0.455,
             "protein": 45.0,
             "product": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
             "url": "https://www.kroger.com/p/x/0001111070286"
@@ -1933,34 +1933,34 @@
             "label": "red bell pepper, cut into squares",
             "item": "red bell pepper",
             "cost": 0.72,
-            "share": 0.152,
+            "share": 0.149,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
-            "label": "potatoes, cut into wedges or cubes",
-            "item": "potatoes russet",
-            "cost": 0.38,
-            "share": 0.081,
-            "protein": 5.3,
-            "product": "Kroger Russet Potatoes Bag 5 lb",
-            "url": "https://www.kroger.com/p/x/0001111091760"
-          },
-          {
             "label": "green bell pepper, cut into squares",
             "item": "green bell pepper",
-            "cost": 0.36,
-            "share": 0.076,
+            "cost": 0.47,
+            "share": 0.097,
             "protein": 0.5,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
           },
           {
+            "label": "potatoes, cut into wedges or cubes",
+            "item": "potatoes russet",
+            "cost": 0.38,
+            "share": 0.079,
+            "protein": 5.3,
+            "product": "Kroger Russet Potatoes Bag 5 lb",
+            "url": "https://www.kroger.com/p/x/0001111091760"
+          },
+          {
             "label": "rice",
             "item": "white rice",
             "cost": 0.2,
-            "share": 0.043,
+            "share": 0.042,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -1969,7 +1969,7 @@
             "label": "olive oil (rice and potatoes)",
             "item": "olive oil",
             "cost": 0.2,
-            "share": 0.042,
+            "share": 0.041,
             "protein": 0.0,
             "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
             "url": "https://www.kroger.com/p/x/0001111009670"
@@ -1978,7 +1978,7 @@
             "label": "onion, finely chopped (marinade and rice)",
             "item": "onion",
             "cost": 0.16,
-            "share": 0.034,
+            "share": 0.033,
             "protein": 0.7,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -2014,7 +2014,7 @@
             "label": "garlic, minced (marinade and rice)",
             "item": "garlic",
             "cost": 0.07,
-            "share": 0.016,
+            "share": 0.015,
             "protein": 0.4,
             "product": "Kroger Garlic Bulbs 5 ct",
             "url": "https://www.kroger.com/p/x/0001111002824"
@@ -2023,7 +2023,7 @@
             "label": "lemon, juiced",
             "item": "lemon juice and zest",
             "cost": 0.07,
-            "share": 0.015,
+            "share": 0.014,
             "protein": 0.0,
             "product": "Kroger Fresh Lemons Bag 2 lb",
             "url": "https://www.kroger.com/p/x/0001111091188"
@@ -2498,7 +2498,7 @@
       "fredmeyer-or": {
         "cost_per_serving": 1.76,
         "protein_g_per_dollar": 28.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -2506,14 +2506,14 @@
             "cost": 0.86,
             "share": 0.486,
             "protein": 33.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "diced tomatoes, with juice",
             "item": "diced tomatoes canned",
             "cost": 0.24,
-            "share": 0.135,
+            "share": 0.134,
             "protein": 0.8,
             "product": "Kroger Petite Diced Tomatoes 4 ct / 14.5 oz",
             "url": "https://www.kroger.com/p/x/0001111012669"
@@ -2546,6 +2546,15 @@
             "url": "https://www.kroger.com/p/x/0001111089875"
           },
           {
+            "label": "olive oil",
+            "item": "olive oil",
+            "cost": 0.05,
+            "share": 0.026,
+            "protein": 0.0,
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
+          },
+          {
             "label": "smoked paprika",
             "item": "smoked paprika",
             "cost": 0.05,
@@ -2553,15 +2562,6 @@
             "protein": 0.1,
             "product": "McCormick Smoked Paprika 1.75 oz",
             "url": "https://www.kroger.com/p/x/0005210002276"
-          },
-          {
-            "label": "olive oil",
-            "item": "olive oil",
-            "cost": 0.04,
-            "share": 0.025,
-            "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "yellow onion, diced",
@@ -2622,7 +2622,7 @@
       "frys-az": {
         "cost_per_serving": 1.82,
         "protein_g_per_dollar": 27.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -2630,7 +2630,7 @@
             "cost": 0.86,
             "share": 0.47,
             "protein": 33.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -2744,15 +2744,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 2.61,
-        "protein_g_per_dollar": 19.0,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.6,
+        "protein_g_per_dollar": 19.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
             "item": "chicken breast",
             "cost": 1.65,
-            "share": 0.631,
+            "share": 0.634,
             "protein": 33.8,
             "product": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0020895300000"
@@ -2761,16 +2761,16 @@
             "label": "diced tomatoes, with juice",
             "item": "diced tomatoes canned",
             "cost": 0.32,
-            "share": 0.123,
+            "share": 0.124,
             "protein": 0.8,
-            "product": "Harris Teeter Chili Ready Diced Tomatoes 14.5 oz 14.5 oz (regular price - on sale at $0.64)",
-            "url": "https://www.kroger.com/p/x/0007203641058"
+            "product": "Harris Teeter No Salt Added Diced Petite Tomatoes 14.5 oz 14.5 oz (regular price - on sale at $0.99)",
+            "url": "https://www.kroger.com/p/x/0007203672614"
           },
           {
             "label": "red lentils, rinsed",
             "item": "red lentils",
             "cost": 0.17,
-            "share": 0.066,
+            "share": 0.067,
             "protein": 9.0,
             "product": "Royal Massor Dal Split Red Lentils 2 lb",
             "url": "https://www.kroger.com/p/x/0074504200074"
@@ -2785,22 +2785,22 @@
             "url": "https://www.kroger.com/p/x/0007203671653"
           },
           {
-            "label": "yellow onion, diced",
-            "item": "onion",
-            "cost": 0.08,
-            "share": 0.031,
-            "protein": 0.3,
-            "product": "Yellow Onions In 3lb Bag 3 lb (regular price - on sale at $3.00)",
-            "url": "https://www.kroger.com/p/x/0001111091682"
-          },
-          {
             "label": "long-grain white rice, rinsed",
             "item": "white rice",
-            "cost": 0.08,
-            "share": 0.029,
+            "cost": 0.09,
+            "share": 0.033,
             "protein": 3.6,
             "product": "Harris Teeter Enriched Long Grain White Rice 10 lb",
             "url": "https://www.kroger.com/p/x/0007203641224"
+          },
+          {
+            "label": "yellow onion, diced",
+            "item": "onion",
+            "cost": 0.06,
+            "share": 0.023,
+            "protein": 0.3,
+            "product": "Yellow Onions In 3lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "olive oil",
@@ -2844,7 +2844,7 @@
             "cost": 0.01,
             "share": 0.002,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           },
           {
@@ -2994,7 +2994,7 @@
       "kingsoopers-co": {
         "cost_per_serving": 1.86,
         "protein_g_per_dollar": 26.7,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -3018,7 +3018,7 @@
             "label": "diced tomatoes, with juice",
             "item": "diced tomatoes canned",
             "cost": 0.25,
-            "share": 0.134,
+            "share": 0.135,
             "protein": 0.8,
             "product": "Kroger Petite Diced Tomatoes 14.5 oz",
             "url": "https://www.kroger.com/p/x/0001111011975"
@@ -3053,11 +3053,11 @@
           {
             "label": "olive oil",
             "item": "olive oil",
-            "cost": 0.05,
-            "share": 0.025,
+            "cost": 0.04,
+            "share": 0.024,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "ground cumin",
@@ -3118,7 +3118,7 @@
       "kroger-oh": {
         "cost_per_serving": 1.85,
         "protein_g_per_dollar": 26.9,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -3126,14 +3126,14 @@
             "cost": 0.86,
             "share": 0.463,
             "protein": 33.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "red lentils, rinsed",
             "item": "red lentils",
             "cost": 0.3,
-            "share": 0.161,
+            "share": 0.16,
             "protein": 9.0,
             "product": "Kroger Red Lentils 16 oz",
             "url": "https://www.kroger.com/p/x/0001111089816"
@@ -3144,8 +3144,8 @@
             "cost": 0.25,
             "share": 0.135,
             "protein": 0.8,
-            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
-            "url": "https://www.kroger.com/p/x/0001111011975"
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "url": "https://www.kroger.com/p/x/0001111011612"
           },
           {
             "label": "frozen peas",
@@ -3171,17 +3171,17 @@
             "cost": 0.07,
             "share": 0.037,
             "protein": 0.3,
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $1.99)",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "olive oil",
             "item": "olive oil",
-            "cost": 0.04,
-            "share": 0.024,
+            "cost": 0.05,
+            "share": 0.025,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "ground cumin",
@@ -3242,7 +3242,7 @@
       "kroger-tx": {
         "cost_per_serving": 1.85,
         "protein_g_per_dollar": 26.9,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -3250,7 +3250,7 @@
             "cost": 0.86,
             "share": 0.464,
             "protein": 33.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -3268,8 +3268,8 @@
             "cost": 0.25,
             "share": 0.135,
             "protein": 0.8,
-            "product": "Kroger Petite Diced Tomatoes 14.5 oz",
-            "url": "https://www.kroger.com/p/x/0001111011975"
+            "product": "Kroger Diced Tomatoes 14.5 oz",
+            "url": "https://www.kroger.com/p/x/0001111011612"
           },
           {
             "label": "frozen peas",
@@ -3301,11 +3301,11 @@
           {
             "label": "olive oil",
             "item": "olive oil",
-            "cost": 0.04,
-            "share": 0.024,
+            "cost": 0.05,
+            "share": 0.025,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "ground cumin",
@@ -3366,7 +3366,7 @@
       "ralphs-ca": {
         "cost_per_serving": 2.75,
         "protein_g_per_dollar": 18.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cut into bite-size pieces",
@@ -3871,7 +3871,7 @@
       "fredmeyer-or": {
         "cost_per_serving": 2.25,
         "protein_g_per_dollar": 22.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
@@ -3879,7 +3879,7 @@
             "cost": 1.08,
             "share": 0.483,
             "protein": 42.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -3915,7 +3915,7 @@
             "cost": 0.09,
             "share": 0.042,
             "protein": 1.0,
-            "product": "Kroger Super Sweet Golden Corn Whole Kernel - 15.25oz can 15.25 oz (regular price - on sale at $0.89)",
+            "product": "Kroger Super Sweet Golden Corn Whole Kernel - 15.25oz can 15.25 oz",
             "url": "https://www.kroger.com/p/x/0001111080801"
           },
           {
@@ -3966,24 +3966,24 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 2.12,
-        "protein_g_per_dollar": 23.3,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.16,
+        "protein_g_per_dollar": 22.8,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
             "item": "chicken breast",
             "cost": 1.08,
-            "share": 0.513,
+            "share": 0.502,
             "protein": 42.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "romaine lettuce leaves",
             "item": "romaine lettuce",
             "cost": 0.4,
-            "share": 0.19,
+            "share": 0.186,
             "protein": 1.0,
             "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
             "url": "https://www.kroger.com/p/x/0003022304022"
@@ -3991,17 +3991,17 @@
           {
             "label": "red bell pepper, finely diced",
             "item": "red bell pepper",
-            "cost": 0.27,
-            "share": 0.13,
+            "cost": 0.29,
+            "share": 0.135,
             "protein": 0.3,
-            "product": "Fresh Red Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004088"
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.21,
-            "share": 0.098,
+            "share": 0.096,
             "protein": 4.1,
             "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0001111010760"
@@ -4009,11 +4009,11 @@
           {
             "label": "canned sweet corn, drained",
             "item": "corn canned drained",
-            "cost": 0.07,
-            "share": 0.031,
+            "cost": 0.09,
+            "share": 0.044,
             "protein": 1.0,
-            "product": "Smart Way Sweet Golden Whole Kernel Corn - 15.25oz can 15.25 oz",
-            "url": "https://www.kroger.com/p/x/0001111010934"
+            "product": "Kroger Super Sweet Golden Corn Whole Kernel - 15.25oz can 15.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111080801"
           },
           {
             "label": "lemon juice",
@@ -4063,15 +4063,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 3.73,
-        "protein_g_per_dollar": 13.2,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.76,
+        "protein_g_per_dollar": 13.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
             "item": "chicken breast",
             "cost": 2.09,
-            "share": 0.561,
+            "share": 0.555,
             "protein": 42.8,
             "product": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0020895300000"
@@ -4080,7 +4080,7 @@
             "label": "romaine lettuce leaves",
             "item": "romaine lettuce",
             "cost": 0.83,
-            "share": 0.223,
+            "share": 0.221,
             "protein": 1.0,
             "product": "Fresh Romaine Hearts 18 oz (regular price - on sale at $4.00)",
             "url": "https://www.kroger.com/p/x/0001111091629"
@@ -4088,8 +4088,8 @@
           {
             "label": "red bell pepper, finely diced",
             "item": "red bell pepper",
-            "cost": 0.33,
-            "share": 0.088,
+            "cost": 0.36,
+            "share": 0.097,
             "protein": 0.3,
             "product": "Fresh Red Bell Pepper 1 ct (regular price - on sale at $1.67)",
             "url": "https://www.kroger.com/p/x/0000000004088"
@@ -4098,7 +4098,7 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.22,
-            "share": 0.059,
+            "share": 0.058,
             "protein": 4.1,
             "product": "Harris Teeter Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0007203670428"
@@ -4109,7 +4109,7 @@
             "cost": 0.14,
             "share": 0.038,
             "protein": 1.0,
-            "product": "Harris Teeter Supersweet Whole Kernel Golden Corn 15.25 oz",
+            "product": "Harris Teeter Supersweet Whole Kernel Golden Corn 15.25 oz (regular price - on sale at $1.25)",
             "url": "https://www.kroger.com/p/x/0007203641181"
           },
           {
@@ -4145,7 +4145,7 @@
             "cost": 0.0,
             "share": 0.0,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           },
           {
@@ -4160,15 +4160,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 2.11,
-        "protein_g_per_dollar": 23.4,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.14,
+        "protein_g_per_dollar": 23.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
             "item": "chicken breast",
             "cost": 1.08,
-            "share": 0.515,
+            "share": 0.507,
             "protein": 42.8,
             "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
@@ -4177,7 +4177,7 @@
             "label": "romaine lettuce leaves",
             "item": "romaine lettuce",
             "cost": 0.4,
-            "share": 0.191,
+            "share": 0.188,
             "protein": 1.0,
             "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
             "url": "https://www.kroger.com/p/x/0003022304022"
@@ -4185,8 +4185,8 @@
           {
             "label": "red bell pepper, finely diced",
             "item": "red bell pepper",
-            "cost": 0.27,
-            "share": 0.129,
+            "cost": 0.29,
+            "share": 0.136,
             "protein": 0.3,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -4195,7 +4195,7 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.2,
-            "share": 0.094,
+            "share": 0.093,
             "protein": 4.1,
             "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0001111010760"
@@ -4203,8 +4203,8 @@
           {
             "label": "canned sweet corn, drained",
             "item": "corn canned drained",
-            "cost": 0.07,
-            "share": 0.031,
+            "cost": 0.08,
+            "share": 0.037,
             "protein": 1.0,
             "product": "Smart Way Sweet Golden Whole Kernel Corn - 15.25oz can 15.25 oz",
             "url": "https://www.kroger.com/p/x/0001111010934"
@@ -4257,24 +4257,24 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 2.2,
-        "protein_g_per_dollar": 22.5,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.21,
+        "protein_g_per_dollar": 22.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
             "item": "chicken breast",
             "cost": 1.08,
-            "share": 0.494,
+            "share": 0.491,
             "protein": 42.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "romaine lettuce leaves",
             "item": "romaine lettuce",
             "cost": 0.47,
-            "share": 0.213,
+            "share": 0.212,
             "protein": 1.0,
             "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
             "url": "https://www.kroger.com/p/x/0003022304022"
@@ -4283,7 +4283,7 @@
             "label": "red bell pepper, finely diced",
             "item": "red bell pepper",
             "cost": 0.31,
-            "share": 0.139,
+            "share": 0.138,
             "protein": 0.3,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -4300,11 +4300,108 @@
           {
             "label": "canned sweet corn, drained",
             "item": "corn canned drained",
-            "cost": 0.07,
-            "share": 0.03,
+            "cost": 0.08,
+            "share": 0.036,
             "protein": 1.0,
             "product": "Smart Way Whole Kernel Sweet Golden Corn 15.25 oz",
             "url": "https://www.kroger.com/p/x/0001111010926"
+          },
+          {
+            "label": "lemon juice",
+            "item": "lemon juice and zest",
+            "cost": 0.05,
+            "share": 0.022,
+            "protein": 0.0,
+            "product": "Wonderful Seedless Lemons 1 lb",
+            "url": "https://www.kroger.com/p/x/0007224054678"
+          },
+          {
+            "label": "garlic powder",
+            "item": "garlic powder",
+            "cost": 0.01,
+            "share": 0.006,
+            "protein": 0.1,
+            "product": "Kroger Garlic Powder Shaker 9.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111072465"
+          },
+          {
+            "label": "paprika",
+            "item": "paprika",
+            "cost": 0.01,
+            "share": 0.006,
+            "protein": 0.1,
+            "product": "Smart Way Ground Paprika 2 oz",
+            "url": "https://www.kroger.com/p/x/0001111011743"
+          },
+          {
+            "label": "salt",
+            "item": "kosher salt",
+            "cost": 0.0,
+            "share": 0.001,
+            "protein": 0.0,
+            "product": "Kroger Coarse Kosher Salt 48 oz",
+            "url": "https://www.kroger.com/p/x/0001111082526"
+          },
+          {
+            "label": "black pepper (and a pinch of chili flakes, if you like)",
+            "item": "black pepper",
+            "cost": 0.0,
+            "share": 0.002,
+            "protein": 0.0,
+            "product": "Smart Way Ground Black Pepper 2.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011742"
+          }
+        ]
+      },
+      "kroger-tx": {
+        "cost_per_serving": 2.13,
+        "protein_g_per_dollar": 23.2,
+        "prices_checked": "2027-01",
+        "breakdown": [
+          {
+            "label": "cooked chicken breast, shredded",
+            "item": "chicken breast",
+            "cost": 1.08,
+            "share": 0.51,
+            "protein": 42.8,
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "url": "https://www.kroger.com/p/x/0028334900000"
+          },
+          {
+            "label": "romaine lettuce leaves",
+            "item": "romaine lettuce",
+            "cost": 0.4,
+            "share": 0.189,
+            "protein": 1.0,
+            "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
+            "url": "https://www.kroger.com/p/x/0003022304022"
+          },
+          {
+            "label": "red bell pepper, finely diced",
+            "item": "red bell pepper",
+            "cost": 0.27,
+            "share": 0.129,
+            "protein": 0.3,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "plain Greek yogurt",
+            "item": "greek yogurt plain nonfat",
+            "cost": 0.19,
+            "share": 0.089,
+            "protein": 4.1,
+            "product": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111010717"
+          },
+          {
+            "label": "canned sweet corn, drained",
+            "item": "corn canned drained",
+            "cost": 0.09,
+            "share": 0.045,
+            "protein": 1.0,
+            "product": "Kroger Whole Kernel Canned Golden Corn 15.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111011385"
           },
           {
             "label": "lemon juice",
@@ -4353,113 +4450,16 @@
           }
         ]
       },
-      "kroger-tx": {
-        "cost_per_serving": 2.1,
-        "protein_g_per_dollar": 23.5,
-        "prices_checked": "2026-12",
-        "breakdown": [
-          {
-            "label": "cooked chicken breast, shredded",
-            "item": "chicken breast",
-            "cost": 1.08,
-            "share": 0.517,
-            "protein": 42.8,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
-            "url": "https://www.kroger.com/p/x/0028334900000"
-          },
-          {
-            "label": "romaine lettuce leaves",
-            "item": "romaine lettuce",
-            "cost": 0.4,
-            "share": 0.192,
-            "protein": 1.0,
-            "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
-            "url": "https://www.kroger.com/p/x/0003022304022"
-          },
-          {
-            "label": "red bell pepper, finely diced",
-            "item": "red bell pepper",
-            "cost": 0.27,
-            "share": 0.131,
-            "protein": 0.3,
-            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004688"
-          },
-          {
-            "label": "plain Greek yogurt",
-            "item": "greek yogurt plain nonfat",
-            "cost": 0.19,
-            "share": 0.09,
-            "protein": 4.1,
-            "product": "Kroger Plain Nonfat Greek Yogurt Tub 32 oz",
-            "url": "https://www.kroger.com/p/x/0001111010717"
-          },
-          {
-            "label": "canned sweet corn, drained",
-            "item": "corn canned drained",
-            "cost": 0.07,
-            "share": 0.031,
-            "protein": 1.0,
-            "product": "Smart Way Whole Kernel Sweet Golden Corn 15.25 oz",
-            "url": "https://www.kroger.com/p/x/0001111010926"
-          },
-          {
-            "label": "lemon juice",
-            "item": "lemon juice and zest",
-            "cost": 0.05,
-            "share": 0.024,
-            "protein": 0.0,
-            "product": "Wonderful Seedless Lemons 1 lb",
-            "url": "https://www.kroger.com/p/x/0007224054678"
-          },
-          {
-            "label": "garlic powder",
-            "item": "garlic powder",
-            "cost": 0.01,
-            "share": 0.007,
-            "protein": 0.1,
-            "product": "Kroger Garlic Powder Shaker 9.25 oz",
-            "url": "https://www.kroger.com/p/x/0001111072465"
-          },
-          {
-            "label": "paprika",
-            "item": "paprika",
-            "cost": 0.01,
-            "share": 0.006,
-            "protein": 0.1,
-            "product": "Smart Way Ground Paprika 2 oz",
-            "url": "https://www.kroger.com/p/x/0001111011743"
-          },
-          {
-            "label": "salt",
-            "item": "kosher salt",
-            "cost": 0.0,
-            "share": 0.001,
-            "protein": 0.0,
-            "product": "Kroger Coarse Kosher Salt 48 oz",
-            "url": "https://www.kroger.com/p/x/0001111082526"
-          },
-          {
-            "label": "black pepper (and a pinch of chili flakes, if you like)",
-            "item": "black pepper",
-            "cost": 0.0,
-            "share": 0.002,
-            "protein": 0.0,
-            "product": "Smart Way Ground Black Pepper 2.25 oz",
-            "url": "https://www.kroger.com/p/x/0001111011742"
-          }
-        ]
-      },
       "ralphs-ca": {
-        "cost_per_serving": 3.24,
-        "protein_g_per_dollar": 15.2,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.27,
+        "protein_g_per_dollar": 15.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cooked chicken breast, shredded",
             "item": "chicken breast",
             "cost": 2.09,
-            "share": 0.646,
+            "share": 0.64,
             "protein": 42.8,
             "product": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
             "url": "https://www.kroger.com/p/x/0001111070286"
@@ -4468,7 +4468,7 @@
             "label": "romaine lettuce leaves",
             "item": "romaine lettuce",
             "cost": 0.4,
-            "share": 0.124,
+            "share": 0.123,
             "protein": 1.0,
             "product": "Taylor Farms Chopped Hearts of Romaine Lettuce 32 oz",
             "url": "https://www.kroger.com/p/x/0003022304022"
@@ -4477,7 +4477,7 @@
             "label": "red bell pepper, finely diced",
             "item": "red bell pepper",
             "cost": 0.36,
-            "share": 0.112,
+            "share": 0.111,
             "protein": 0.3,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -4486,19 +4486,19 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.23,
-            "share": 0.072,
+            "share": 0.071,
             "protein": 4.1,
-            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz (regular price - on sale at $4.99)",
             "url": "https://www.kroger.com/p/x/0001111010760"
           },
           {
             "label": "canned sweet corn, drained",
             "item": "corn canned drained",
-            "cost": 0.07,
-            "share": 0.02,
+            "cost": 0.09,
+            "share": 0.029,
             "protein": 1.0,
-            "product": "Smart Way Sweet Golden Whole Kernel Corn - 15.25oz can 15.25 oz",
-            "url": "https://www.kroger.com/p/x/0001111010934"
+            "product": "Kroger No Salt Whole Kernel Golden Sweet Corn - 15.25oz can 15.25 oz",
+            "url": "https://www.kroger.com/p/x/0001111080804"
           },
           {
             "label": "lemon juice",
@@ -4854,15 +4854,15 @@
       "fredmeyer-or": {
         "cost_per_serving": 2.1,
         "protein_g_per_dollar": 19.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "sweet potatoes",
             "item": "sweet potato",
             "cost": 0.88,
-            "share": 0.418,
+            "share": 0.417,
             "protein": 3.1,
-            "product": "Red Sweet Potato (sold by weight, per lb) (regular price - on sale at $1.79)",
+            "product": "Red Sweet Potato (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004074"
           },
           {
@@ -4871,7 +4871,7 @@
             "cost": 0.77,
             "share": 0.367,
             "protein": 30.4,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -4896,10 +4896,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.06,
-            "share": 0.028,
+            "share": 0.029,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "garlic, minced",
@@ -4951,7 +4951,7 @@
       "frys-az": {
         "cost_per_serving": 1.95,
         "protein_g_per_dollar": 20.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
@@ -4959,7 +4959,7 @@
             "cost": 0.77,
             "share": 0.395,
             "protein": 30.4,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -5046,15 +5046,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 2.92,
-        "protein_g_per_dollar": 13.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.89,
+        "protein_g_per_dollar": 13.9,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
             "item": "chicken breast",
             "cost": 1.49,
-            "share": 0.509,
+            "share": 0.513,
             "protein": 30.4,
             "product": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0020895300000"
@@ -5063,7 +5063,7 @@
             "label": "sweet potatoes",
             "item": "sweet potato",
             "cost": 0.88,
-            "share": 0.301,
+            "share": 0.303,
             "protein": 3.1,
             "product": "Sweet Potato (sold by weight, per lb) (regular price - on sale at $1.49)",
             "url": "https://www.kroger.com/p/x/0000000004816"
@@ -5080,10 +5080,10 @@
           {
             "label": "onion, finely chopped",
             "item": "onion",
-            "cost": 0.1,
-            "share": 0.035,
+            "cost": 0.08,
+            "share": 0.027,
             "protein": 0.4,
-            "product": "Yellow Onions In 3lb Bag 3 lb (regular price - on sale at $3.00)",
+            "product": "Yellow Onions In 3lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
@@ -5137,7 +5137,7 @@
             "cost": 0.0,
             "share": 0.001,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           }
         ]
@@ -5240,9 +5240,9 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 1.88,
+        "cost_per_serving": 1.87,
         "protein_g_per_dollar": 21.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
@@ -5257,7 +5257,7 @@
             "label": "sweet potatoes",
             "item": "sweet potato",
             "cost": 0.66,
-            "share": 0.35,
+            "share": 0.351,
             "protein": 3.1,
             "product": "Sweet Potato (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004816"
@@ -5284,10 +5284,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.06,
-            "share": 0.032,
+            "share": 0.031,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "garlic, minced",
@@ -5339,15 +5339,15 @@
       "kroger-oh": {
         "cost_per_serving": 1.82,
         "protein_g_per_dollar": 22.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
             "item": "chicken breast",
             "cost": 0.77,
-            "share": 0.425,
+            "share": 0.424,
             "protein": 30.4,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -5374,17 +5374,17 @@
             "cost": 0.09,
             "share": 0.048,
             "protein": 0.4,
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $1.99)",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.06,
-            "share": 0.032,
+            "share": 0.033,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "garlic, minced",
@@ -5436,15 +5436,15 @@
       "kroger-tx": {
         "cost_per_serving": 1.79,
         "protein_g_per_dollar": 22.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
             "item": "chicken breast",
             "cost": 0.77,
-            "share": 0.432,
+            "share": 0.431,
             "protein": 30.4,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -5478,10 +5478,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.06,
-            "share": 0.033,
+            "share": 0.034,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "garlic, minced",
@@ -5533,7 +5533,7 @@
       "ralphs-ca": {
         "cost_per_serving": 2.6,
         "protein_g_per_dollar": 15.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast, cooked and diced or shredded",
@@ -6070,15 +6070,15 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 4.68,
-        "protein_g_per_dollar": 10.1,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 4.7,
+        "protein_g_per_dollar": 10.0,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 2.97,
-            "share": 0.635,
+            "share": 0.632,
             "protein": 20.4,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -6095,17 +6095,17 @@
           {
             "label": "spaghetti (or high-protein pasta)",
             "item": "spaghetti",
-            "cost": 0.29,
-            "share": 0.063,
+            "cost": 0.31,
+            "share": 0.065,
             "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
+            "product": "Kroger Spaghetti 16 oz",
             "url": "https://www.kroger.com/p/x/0001111085004"
           },
           {
             "label": "grated parmesan",
             "item": "parmesan grated",
             "cost": 0.28,
-            "share": 0.059,
+            "share": 0.058,
             "protein": 7.1,
             "product": "Kroger Grated Parmesan Cheese 16 oz",
             "url": "https://www.kroger.com/p/x/0001111088481"
@@ -6123,10 +6123,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.09,
-            "share": 0.019,
+            "share": 0.02,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "garlic, minced",
@@ -6194,15 +6194,15 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 4.72,
-        "protein_g_per_dollar": 10.0,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 4.65,
+        "protein_g_per_dollar": 10.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 2.97,
-            "share": 0.629,
+            "share": 0.639,
             "protein": 20.4,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -6211,7 +6211,7 @@
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.66,
-            "share": 0.14,
+            "share": 0.142,
             "protein": 0.7,
             "product": "Private Selection Fresh Petite Cherry Snacking Tomatoes 24 oz",
             "url": "https://www.kroger.com/p/x/0001111022301"
@@ -6220,28 +6220,28 @@
             "label": "grated parmesan",
             "item": "parmesan grated",
             "cost": 0.33,
-            "share": 0.07,
+            "share": 0.071,
             "protein": 7.1,
             "product": "Kroger Grated Parmesan Cheese 16 oz",
             "url": "https://www.kroger.com/p/x/0001111088481"
           },
           {
-            "label": "spaghetti (or high-protein pasta)",
-            "item": "spaghetti",
-            "cost": 0.29,
-            "share": 0.062,
-            "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
-            "url": "https://www.kroger.com/p/x/0001111085004"
-          },
-          {
             "label": "plain Greek yogurt (or light cream cheese)",
             "item": "greek yogurt plain nonfat",
             "cost": 0.26,
-            "share": 0.055,
+            "share": 0.056,
             "protein": 5.1,
             "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0001111010760"
+          },
+          {
+            "label": "spaghetti (or high-protein pasta)",
+            "item": "spaghetti",
+            "cost": 0.22,
+            "share": 0.047,
+            "protein": 13.0,
+            "product": "KROGER 32 oz Spaghetti 32 oz",
+            "url": "https://www.kroger.com/p/x/0001111086368"
           },
           {
             "label": "olive oil",
@@ -6256,7 +6256,7 @@
             "label": "tomato paste",
             "item": "tomato paste",
             "cost": 0.04,
-            "share": 0.007,
+            "share": 0.008,
             "protein": 0.3,
             "product": "Kroger Tomato Paste 12 oz",
             "url": "https://www.kroger.com/p/x/0001111081636"
@@ -6318,15 +6318,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 5.53,
+        "cost_per_serving": 5.51,
         "protein_g_per_dollar": 8.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 3.52,
-            "share": 0.637,
+            "share": 0.639,
             "protein": 20.4,
             "product": "Harris Teeter Fishermans Market 51/60 ct Peeled & Deveined Tail Off Raw Shrimp 12 oz",
             "url": "https://www.kroger.com/p/x/0007203678100"
@@ -6335,9 +6335,9 @@
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.92,
-            "share": 0.167,
+            "share": 0.168,
             "protein": 0.7,
-            "product": "Harris Teeter Farmers Market Grape Tomatoes 10 oz (regular price - on sale at $3.00)",
+            "product": "Harris Teeter Farmers Market Grape Tomatoes 10 oz",
             "url": "https://www.kroger.com/p/x/0001111091686"
           },
           {
@@ -6361,8 +6361,8 @@
           {
             "label": "spaghetti (or high-protein pasta)",
             "item": "spaghetti",
-            "cost": 0.24,
-            "share": 0.044,
+            "cost": 0.22,
+            "share": 0.04,
             "protein": 13.0,
             "product": "Harris Teeter Spaghetti Pasta 32 oz (regular price - on sale at $1.89)",
             "url": "https://www.kroger.com/p/x/0007203624026"
@@ -6391,7 +6391,7 @@
             "cost": 0.03,
             "share": 0.006,
             "protein": 0.3,
-            "product": "Harris Teeter Tomato Paste 12 oz",
+            "product": "Harris Teeter Tomato Paste 12 oz (regular price - on sale at $1.29)",
             "url": "https://www.kroger.com/p/x/0007203641201"
           },
           {
@@ -6436,21 +6436,21 @@
             "cost": 0.01,
             "share": 0.001,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           }
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 4.61,
+        "cost_per_serving": 4.63,
         "protein_g_per_dollar": 10.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 2.97,
-            "share": 0.644,
+            "share": 0.643,
             "protein": 20.4,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -6468,7 +6468,7 @@
             "label": "grated parmesan",
             "item": "parmesan grated",
             "cost": 0.33,
-            "share": 0.072,
+            "share": 0.071,
             "protein": 7.1,
             "product": "Kroger Grated Parmesan Cheese 16 oz",
             "url": "https://www.kroger.com/p/x/0001111009846"
@@ -6476,10 +6476,10 @@
           {
             "label": "spaghetti (or high-protein pasta)",
             "item": "spaghetti",
-            "cost": 0.29,
-            "share": 0.064,
+            "cost": 0.31,
+            "share": 0.066,
             "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
+            "product": "Kroger Spaghetti 16 oz",
             "url": "https://www.kroger.com/p/x/0001111085004"
           },
           {
@@ -6495,10 +6495,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.09,
-            "share": 0.02,
+            "share": 0.019,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "garlic, minced",
@@ -6566,15 +6566,15 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 4.71,
+        "cost_per_serving": 4.72,
         "protein_g_per_dollar": 10.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 2.97,
-            "share": 0.632,
+            "share": 0.629,
             "protein": 20.4,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -6583,7 +6583,7 @@
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.66,
-            "share": 0.14,
+            "share": 0.139,
             "protein": 0.7,
             "product": "Kroger Fresh Grape Tomatoes 10 oz",
             "url": "https://www.kroger.com/p/x/0001111091686"
@@ -6600,10 +6600,10 @@
           {
             "label": "spaghetti (or high-protein pasta)",
             "item": "spaghetti",
-            "cost": 0.29,
-            "share": 0.062,
+            "cost": 0.31,
+            "share": 0.065,
             "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
+            "product": "Kroger Spaghetti 16 oz",
             "url": "https://www.kroger.com/p/x/0001111085004"
           },
           {
@@ -6621,8 +6621,8 @@
             "cost": 0.09,
             "share": 0.019,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "garlic, minced",
@@ -6690,15 +6690,15 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 4.71,
+        "cost_per_serving": 4.73,
         "protein_g_per_dollar": 10.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
             "item": "shrimp raw",
             "cost": 2.97,
-            "share": 0.631,
+            "share": 0.629,
             "protein": 20.4,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -6724,10 +6724,10 @@
           {
             "label": "spaghetti (or high-protein pasta)",
             "item": "spaghetti",
-            "cost": 0.29,
-            "share": 0.062,
+            "cost": 0.31,
+            "share": 0.065,
             "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
+            "product": "Kroger Spaghetti 16 oz",
             "url": "https://www.kroger.com/p/x/0001111085004"
           },
           {
@@ -6745,8 +6745,8 @@
             "cost": 0.09,
             "share": 0.019,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "garlic, minced",
@@ -6816,7 +6816,7 @@
       "ralphs-ca": {
         "cost_per_serving": 4.91,
         "protein_g_per_dollar": 9.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "raw shrimp, peeled and cleaned",
@@ -6851,7 +6851,7 @@
             "cost": 0.31,
             "share": 0.062,
             "protein": 13.0,
-            "product": "Kroger Spaghetti 16 oz (regular price - on sale at $1.00)",
+            "product": "Kroger Spaghetti 16 oz",
             "url": "https://www.kroger.com/p/x/0001111085004"
           },
           {
@@ -6860,7 +6860,7 @@
             "cost": 0.29,
             "share": 0.059,
             "protein": 5.1,
-            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz (regular price - on sale at $4.99)",
             "url": "https://www.kroger.com/p/x/0001111010760"
           },
           {
@@ -7447,17 +7447,17 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 3.24,
+        "cost_per_serving": 3.26,
         "protein_g_per_dollar": 15.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.352,
+            "share": 0.351,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -7493,17 +7493,17 @@
             "cost": 0.3,
             "share": 0.093,
             "protein": 1.0,
-            "product": "Fresh Green Beans (sold by weight, per lb) (regular price - on sale at $2.19)",
+            "product": "Fresh Green Beans (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004066"
           },
           {
             "label": "olive oil, divided",
             "item": "olive oil",
-            "cost": 0.27,
-            "share": 0.082,
+            "cost": 0.28,
+            "share": 0.086,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "lemon, zest and juice",
@@ -7527,7 +7527,7 @@
             "label": "carrots, cut into sticks",
             "item": "carrots",
             "cost": 0.15,
-            "share": 0.048,
+            "share": 0.047,
             "protein": 0.6,
             "product": "Kroger Whole Carrots 2 lb",
             "url": "https://www.kroger.com/p/x/0001111091622"
@@ -7562,27 +7562,36 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 3.04,
+        "cost_per_serving": 3.06,
         "protein_g_per_dollar": 16.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.376,
+            "share": 0.374,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "yellow squash, cut into ½-inch rounds",
             "item": "yellow squash",
             "cost": 0.32,
-            "share": 0.106,
+            "share": 0.105,
             "protein": 1.2,
             "product": "Squash Yellow (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "label": "red bell pepper, sliced",
+            "item": "red bell pepper",
+            "cost": 0.29,
+            "share": 0.095,
+            "protein": 0.3,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "olive oil, divided",
@@ -7592,15 +7601,6 @@
             "protein": 0.0,
             "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
             "url": "https://www.kroger.com/p/x/0001111087882"
-          },
-          {
-            "label": "red bell pepper, sliced",
-            "item": "red bell pepper",
-            "cost": 0.27,
-            "share": 0.09,
-            "protein": 0.3,
-            "product": "Fresh Red Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004088"
           },
           {
             "label": "yellow bell pepper, sliced",
@@ -7642,7 +7642,7 @@
             "label": "carrots, cut into sticks",
             "item": "carrots",
             "cost": 0.15,
-            "share": 0.051,
+            "share": 0.05,
             "protein": 0.6,
             "product": "Kroger Whole Carrots 2 lb",
             "url": "https://www.kroger.com/p/x/0001111091622"
@@ -7677,15 +7677,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 4.96,
+        "cost_per_serving": 5.0,
         "protein_g_per_dollar": 9.8,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 2.2,
-            "share": 0.444,
+            "share": 0.44,
             "protein": 45.0,
             "product": "Harris Teeter Boneless Skinless Chicken Breasts Small Pack (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0020895300000"
@@ -7694,16 +7694,16 @@
             "label": "yellow squash, cut into ½-inch rounds",
             "item": "yellow squash",
             "cost": 0.58,
-            "share": 0.117,
+            "share": 0.116,
             "protein": 1.2,
-            "product": "Squash Yellow (sold by weight, per lb) (regular price - on sale at $1.99)",
+            "product": "Squash Yellow (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0000000004784"
           },
           {
             "label": "green beans, trimmed",
             "item": "green beans",
             "cost": 0.48,
-            "share": 0.098,
+            "share": 0.097,
             "protein": 1.0,
             "product": "Fresh French Green Beans Bag 16 oz",
             "url": "https://www.kroger.com/p/x/0001111060405"
@@ -7711,8 +7711,8 @@
           {
             "label": "red bell pepper, sliced",
             "item": "red bell pepper",
-            "cost": 0.33,
-            "share": 0.066,
+            "cost": 0.36,
+            "share": 0.073,
             "protein": 0.3,
             "product": "Fresh Red Bell Pepper 1 ct (regular price - on sale at $1.67)",
             "url": "https://www.kroger.com/p/x/0000000004088"
@@ -7730,7 +7730,7 @@
             "label": "olive oil, divided",
             "item": "olive oil",
             "cost": 0.29,
-            "share": 0.058,
+            "share": 0.057,
             "protein": 0.0,
             "product": "Harris Teeter Extra Virgin Olive Oil 26 fl oz (regular price - on sale at $8.69)",
             "url": "https://www.kroger.com/p/x/0007203631060"
@@ -7757,7 +7757,7 @@
             "label": "carrots, cut into sticks",
             "item": "carrots",
             "cost": 0.2,
-            "share": 0.041,
+            "share": 0.04,
             "protein": 0.6,
             "product": "Harris Teeter Farmers Market Whole Carrots Bag 2 lb",
             "url": "https://www.kroger.com/p/x/0001111091622"
@@ -7777,7 +7777,7 @@
             "cost": 0.01,
             "share": 0.002,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           },
           {
@@ -7907,15 +7907,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 3.11,
-        "protein_g_per_dollar": 15.7,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.12,
+        "protein_g_per_dollar": 15.6,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.367,
+            "share": 0.366,
             "protein": 45.0,
             "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
@@ -7939,22 +7939,22 @@
             "url": "https://www.kroger.com/p/x/0000000004066"
           },
           {
-            "label": "olive oil, divided",
-            "item": "olive oil",
-            "cost": 0.27,
-            "share": 0.088,
-            "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
-          },
-          {
             "label": "red bell pepper, sliced",
             "item": "red bell pepper",
-            "cost": 0.27,
-            "share": 0.088,
+            "cost": 0.29,
+            "share": 0.093,
             "protein": 0.3,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
+          },
+          {
+            "label": "olive oil, divided",
+            "item": "olive oil",
+            "cost": 0.27,
+            "share": 0.085,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "yellow bell pepper, sliced",
@@ -8022,24 +8022,24 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 3.16,
+        "cost_per_serving": 3.17,
         "protein_g_per_dollar": 15.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.362,
+            "share": 0.361,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "yellow squash, cut into ½-inch rounds",
             "item": "yellow squash",
             "cost": 0.39,
-            "share": 0.123,
+            "share": 0.122,
             "protein": 1.2,
             "product": "Squash Yellow (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004784"
@@ -8057,7 +8057,7 @@
             "label": "green beans, trimmed",
             "item": "green beans",
             "cost": 0.3,
-            "share": 0.096,
+            "share": 0.095,
             "protein": 1.0,
             "product": "Fresh Green Beans (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004066"
@@ -8065,11 +8065,11 @@
           {
             "label": "olive oil, divided",
             "item": "olive oil",
-            "cost": 0.26,
-            "share": 0.084,
+            "cost": 0.27,
+            "share": 0.086,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "yellow bell pepper, sliced",
@@ -8137,17 +8137,17 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 3.0,
+        "cost_per_serving": 3.01,
         "protein_g_per_dollar": 16.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
             "item": "chicken breast",
             "cost": 1.14,
-            "share": 0.38,
+            "share": 0.379,
             "protein": 45.0,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -8158,6 +8158,15 @@
             "protein": 1.2,
             "product": "Squash Yellow (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004784"
+          },
+          {
+            "label": "olive oil, divided",
+            "item": "olive oil",
+            "cost": 0.27,
+            "share": 0.091,
+            "protein": 0.0,
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "red bell pepper, sliced",
@@ -8176,15 +8185,6 @@
             "protein": 0.3,
             "product": "Fresh Yellow Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004689"
-          },
-          {
-            "label": "olive oil, divided",
-            "item": "olive oil",
-            "cost": 0.26,
-            "share": 0.088,
-            "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
           },
           {
             "label": "green beans, trimmed",
@@ -8208,7 +8208,7 @@
             "label": "fresh rosemary, finely chopped",
             "item": "rosemary fresh",
             "cost": 0.15,
-            "share": 0.05,
+            "share": 0.049,
             "protein": 0.0,
             "product": "Simple Truth Organic Rosemary 0.5 oz",
             "url": "https://www.kroger.com/p/x/0001111001886"
@@ -8217,9 +8217,9 @@
             "label": "carrots, cut into sticks",
             "item": "carrots",
             "cost": 0.13,
-            "share": 0.045,
+            "share": 0.044,
             "protein": 0.6,
-            "product": "Kroger Whole Carrots 2 lb",
+            "product": "Kroger Whole Carrots 2 lb (regular price - on sale at $1.77)",
             "url": "https://www.kroger.com/p/x/0001111091622"
           },
           {
@@ -8254,7 +8254,7 @@
       "ralphs-ca": {
         "cost_per_serving": 4.4,
         "protein_g_per_dollar": 11.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "boneless skinless chicken breast",
@@ -8863,9 +8863,9 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 3.69,
-        "protein_g_per_dollar": 10.4,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.7,
+        "protein_g_per_dollar": 10.3,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
@@ -8900,7 +8900,7 @@
             "cost": 0.29,
             "share": 0.077,
             "protein": 1.0,
-            "product": "Red Sweet Potato (sold by weight, per lb) (regular price - on sale at $1.79)",
+            "product": "Red Sweet Potato (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004074"
           },
           {
@@ -8916,10 +8916,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.12,
-            "share": 0.032,
+            "share": 0.033,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "fresh parsley",
@@ -8996,15 +8996,15 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 3.5,
-        "protein_g_per_dollar": 10.9,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.54,
+        "protein_g_per_dollar": 10.8,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
             "item": "ground turkey 93",
             "cost": 1.82,
-            "share": 0.518,
+            "share": 0.513,
             "protein": 28.1,
             "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
             "url": "https://www.kroger.com/p/x/0001111096874"
@@ -9012,17 +9012,17 @@
           {
             "label": "red bell pepper, chopped",
             "item": "red bell pepper",
-            "cost": 0.55,
-            "share": 0.157,
+            "cost": 0.58,
+            "share": 0.164,
             "protein": 0.6,
-            "product": "Fresh Red Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004088"
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "zucchini, sliced (we price summer squash)",
             "item": "yellow squash",
             "cost": 0.33,
-            "share": 0.094,
+            "share": 0.093,
             "protein": 1.2,
             "product": "Squash Yellow (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004784"
@@ -9031,7 +9031,7 @@
             "label": "sweet potato, cubed",
             "item": "sweet potato",
             "cost": 0.24,
-            "share": 0.068,
+            "share": 0.067,
             "protein": 1.0,
             "product": "Kroger Sweet Potato 3 lb",
             "url": "https://www.kroger.com/p/x/0001111022299"
@@ -9040,7 +9040,7 @@
             "label": "white rice",
             "item": "white rice",
             "cost": 0.19,
-            "share": 0.055,
+            "share": 0.054,
             "protein": 6.6,
             "product": "Kroger Enriched Long Grain White Rice 32 oz",
             "url": "https://www.kroger.com/p/x/0001111089875"
@@ -9049,7 +9049,7 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.12,
-            "share": 0.034,
+            "share": 0.033,
             "protein": 0.0,
             "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
             "url": "https://www.kroger.com/p/x/0001111087882"
@@ -9058,7 +9058,7 @@
             "label": "fresh parsley",
             "item": "parsley fresh",
             "cost": 0.09,
-            "share": 0.025,
+            "share": 0.024,
             "protein": 0.1,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -9262,15 +9262,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 3.48,
-        "protein_g_per_dollar": 11.0,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.51,
+        "protein_g_per_dollar": 10.9,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
             "item": "ground turkey 93",
             "cost": 1.82,
-            "share": 0.522,
+            "share": 0.517,
             "protein": 28.1,
             "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
             "url": "https://www.kroger.com/p/x/0001111096874"
@@ -9278,8 +9278,8 @@
           {
             "label": "red bell pepper, chopped",
             "item": "red bell pepper",
-            "cost": 0.55,
-            "share": 0.157,
+            "cost": 0.58,
+            "share": 0.166,
             "protein": 0.6,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -9315,16 +9315,16 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.12,
-            "share": 0.035,
+            "share": 0.034,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "fresh parsley",
             "item": "parsley fresh",
             "cost": 0.09,
-            "share": 0.025,
+            "share": 0.024,
             "protein": 0.1,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -9351,7 +9351,7 @@
             "label": "dried herbs",
             "item": "italian seasoning",
             "cost": 0.04,
-            "share": 0.011,
+            "share": 0.01,
             "protein": 0.0,
             "product": "Smart Way Italian Seasoning 0.60 oz",
             "url": "https://www.kroger.com/p/x/0001111011751"
@@ -9360,7 +9360,7 @@
             "label": "paprika",
             "item": "paprika",
             "cost": 0.03,
-            "share": 0.01,
+            "share": 0.009,
             "protein": 0.2,
             "product": "Smart Way Ground Paprika 2 oz",
             "url": "https://www.kroger.com/p/x/0001111011743"
@@ -9397,13 +9397,13 @@
       "kroger-oh": {
         "cost_per_serving": 3.59,
         "protein_g_per_dollar": 10.7,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
             "item": "ground turkey 93",
             "cost": 1.82,
-            "share": 0.506,
+            "share": 0.505,
             "protein": 28.1,
             "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
             "url": "https://www.kroger.com/p/x/0001111096874"
@@ -9448,10 +9448,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.12,
-            "share": 0.033,
+            "share": 0.034,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "fresh parsley",
@@ -9468,7 +9468,7 @@
             "cost": 0.04,
             "share": 0.012,
             "protein": 0.2,
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $1.99)",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
@@ -9530,13 +9530,13 @@
       "kroger-tx": {
         "cost_per_serving": 3.43,
         "protein_g_per_dollar": 11.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
             "item": "ground turkey 93",
             "cost": 1.82,
-            "share": 0.53,
+            "share": 0.529,
             "protein": 28.1,
             "product": "Kroger 93/7 Lean Fresh Ground Turkey - 1 LB 1 lb",
             "url": "https://www.kroger.com/p/x/0001111096874"
@@ -9581,10 +9581,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.12,
-            "share": 0.034,
+            "share": 0.035,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "fresh parsley",
@@ -9663,7 +9663,7 @@
       "ralphs-ca": {
         "cost_per_serving": 4.07,
         "protein_g_per_dollar": 9.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "lean ground turkey (or lean ground beef)",
@@ -9671,7 +9671,7 @@
             "cost": 2.15,
             "share": 0.527,
             "protein": 28.1,
-            "product": "Simple Truth Natural 93/7 Ground Turkey Tray 16 oz",
+            "product": "Simple Truth Natural 93/7 Ground Turkey Tray 16 oz (regular price - on sale at $5.99)",
             "url": "https://www.kroger.com/p/x/0001111066275"
           },
           {
@@ -10200,15 +10200,15 @@
     },
     "stores": {
       "fredmeyer-or": {
-        "cost_per_serving": 10.72,
+        "cost_per_serving": 10.85,
         "protein_g_per_dollar": 4.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whole fish, cleaned (sea bream, sea bass or similar)",
             "item": "whole fish",
             "cost": 5.9,
-            "share": 0.55,
+            "share": 0.544,
             "protein": 38.7,
             "product": "Kroger Mercado Farm Raised Whole Tilapia 48 oz",
             "url": "https://www.kroger.com/p/x/0001111062837"
@@ -10217,7 +10217,7 @@
             "label": "red bell pepper, sliced into rings",
             "item": "red bell pepper",
             "cost": 0.83,
-            "share": 0.078,
+            "share": 0.077,
             "protein": 0.8,
             "product": "Fresh Red Hothouse Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004688"
@@ -10226,28 +10226,37 @@
             "label": "orange or yellow bell pepper, sliced into rings",
             "item": "yellow bell pepper",
             "cost": 0.83,
-            "share": 0.078,
+            "share": 0.077,
             "protein": 0.8,
             "product": "Fresh Yellow Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004689"
           },
           {
+            "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
+            "item": "olive oil",
+            "cost": 0.65,
+            "share": 0.06,
+            "protein": 0.0,
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
+          },
+          {
             "label": "fresh parsley, finely chopped (plus a little to serve)",
             "item": "parsley fresh",
             "cost": 0.65,
-            "share": 0.06,
+            "share": 0.059,
             "protein": 0.9,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
           },
           {
-            "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
-            "item": "olive oil",
-            "cost": 0.62,
-            "share": 0.058,
-            "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "label": "green bell pepper, sliced into rings",
+            "item": "green bell pepper",
+            "cost": 0.59,
+            "share": 0.055,
+            "protein": 0.7,
+            "product": "Fresh Large Green Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004065"
           },
           {
             "label": "fresh cilantro, finely chopped",
@@ -10259,19 +10268,10 @@
             "url": "https://www.kroger.com/p/x/0000000004889"
           },
           {
-            "label": "green bell pepper, sliced into rings",
-            "item": "green bell pepper",
-            "cost": 0.49,
-            "share": 0.046,
-            "protein": 0.7,
-            "product": "Fresh Large Green Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004065"
-          },
-          {
             "label": "lemons, juiced",
             "item": "lemon juice and zest",
             "cost": 0.33,
-            "share": 0.031,
+            "share": 0.03,
             "protein": 0.2,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -10280,7 +10280,7 @@
             "label": "red onions, sliced into rings (we price yellow onions)",
             "item": "onion",
             "cost": 0.24,
-            "share": 0.023,
+            "share": 0.022,
             "protein": 1.6,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -10307,7 +10307,7 @@
             "label": "ground cumin",
             "item": "cumin ground",
             "cost": 0.09,
-            "share": 0.009,
+            "share": 0.008,
             "protein": 0.2,
             "product": "Kroger Ground Cumin Shaker 1.62 oz",
             "url": "https://www.kroger.com/p/x/0001111068304"
@@ -10333,15 +10333,15 @@
         ]
       },
       "frys-az": {
-        "cost_per_serving": 9.99,
-        "protein_g_per_dollar": 4.6,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 10.23,
+        "protein_g_per_dollar": 4.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whole fish, cleaned (sea bream, sea bass or similar)",
             "item": "whole fish",
             "cost": 5.4,
-            "share": 0.54,
+            "share": 0.527,
             "protein": 38.7,
             "product": "Kroger Mercado Farm Raised Whole Tilapia 48 oz",
             "url": "https://www.kroger.com/p/x/0001111062837"
@@ -10349,17 +10349,17 @@
           {
             "label": "red bell pepper, sliced into rings",
             "item": "red bell pepper",
-            "cost": 0.75,
-            "share": 0.075,
+            "cost": 0.8,
+            "share": 0.078,
             "protein": 0.8,
-            "product": "Fresh Red Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004088"
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "orange or yellow bell pepper, sliced into rings",
             "item": "yellow bell pepper",
             "cost": 0.75,
-            "share": 0.075,
+            "share": 0.073,
             "protein": 0.8,
             "product": "Fresh Yellow Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004689"
@@ -10368,7 +10368,7 @@
             "label": "fresh parsley, finely chopped (plus a little to serve)",
             "item": "parsley fresh",
             "cost": 0.65,
-            "share": 0.065,
+            "share": 0.063,
             "protein": 0.9,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -10377,34 +10377,34 @@
             "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
             "item": "olive oil",
             "cost": 0.62,
-            "share": 0.062,
+            "share": 0.06,
             "protein": 0.0,
             "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
             "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
-            "label": "fresh cilantro, finely chopped",
-            "item": "cilantro fresh",
-            "cost": 0.49,
-            "share": 0.05,
-            "protein": 0.6,
-            "product": "Cilantro 1 ct (regular price - on sale at $0.89)",
-            "url": "https://www.kroger.com/p/x/0000000004889"
-          },
-          {
             "label": "green bell pepper, sliced into rings",
             "item": "green bell pepper",
-            "cost": 0.4,
-            "share": 0.04,
+            "cost": 0.59,
+            "share": 0.058,
             "protein": 0.7,
             "product": "Fresh Large Green Bell Pepper 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004065"
           },
           {
+            "label": "fresh cilantro, finely chopped",
+            "item": "cilantro fresh",
+            "cost": 0.49,
+            "share": 0.048,
+            "protein": 0.6,
+            "product": "Cilantro 1 ct (regular price - on sale at $0.89)",
+            "url": "https://www.kroger.com/p/x/0000000004889"
+          },
+          {
             "label": "red onions, sliced into rings (we price yellow onions)",
             "item": "onion",
             "cost": 0.36,
-            "share": 0.036,
+            "share": 0.035,
             "protein": 1.6,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -10413,7 +10413,7 @@
             "label": "lemons, juiced",
             "item": "lemon juice and zest",
             "cost": 0.33,
-            "share": 0.033,
+            "share": 0.032,
             "protein": 0.2,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -10431,7 +10431,7 @@
             "label": "paprika",
             "item": "paprika",
             "cost": 0.08,
-            "share": 0.008,
+            "share": 0.007,
             "protein": 0.5,
             "product": "Smart Way Ground Paprika 2 oz",
             "url": "https://www.kroger.com/p/x/0001111011743"
@@ -10599,18 +10599,27 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 10.07,
+        "cost_per_serving": 10.2,
         "protein_g_per_dollar": 4.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whole fish, cleaned (sea bream, sea bass or similar)",
             "item": "whole fish",
             "cost": 5.4,
-            "share": 0.536,
+            "share": 0.529,
             "protein": 38.7,
             "product": "Kroger Mercado Farm Raised Whole Tilapia 48 oz",
             "url": "https://www.kroger.com/p/x/0001111062837"
+          },
+          {
+            "label": "red bell pepper, sliced into rings",
+            "item": "red bell pepper",
+            "cost": 0.8,
+            "share": 0.078,
+            "protein": 0.8,
+            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004688"
           },
           {
             "label": "orange or yellow bell pepper, sliced into rings",
@@ -10622,19 +10631,10 @@
             "url": "https://www.kroger.com/p/x/0000000004689"
           },
           {
-            "label": "red bell pepper, sliced into rings",
-            "item": "red bell pepper",
-            "cost": 0.74,
-            "share": 0.074,
-            "protein": 0.8,
-            "product": "Fresh Red Hothouse Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004688"
-          },
-          {
             "label": "fresh parsley, finely chopped (plus a little to serve)",
             "item": "parsley fresh",
             "cost": 0.65,
-            "share": 0.064,
+            "share": 0.063,
             "protein": 0.9,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -10642,11 +10642,20 @@
           {
             "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
             "item": "olive oil",
-            "cost": 0.64,
-            "share": 0.063,
+            "cost": 0.62,
+            "share": 0.061,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
+          },
+          {
+            "label": "green bell pepper, sliced into rings",
+            "item": "green bell pepper",
+            "cost": 0.59,
+            "share": 0.058,
+            "protein": 0.7,
+            "product": "Fresh Large Green Bell Pepper 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004065"
           },
           {
             "label": "fresh cilantro, finely chopped",
@@ -10658,19 +10667,10 @@
             "url": "https://www.kroger.com/p/x/0000000004889"
           },
           {
-            "label": "green bell pepper, sliced into rings",
-            "item": "green bell pepper",
-            "cost": 0.49,
-            "share": 0.049,
-            "protein": 0.7,
-            "product": "Fresh Large Green Bell Pepper 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004065"
-          },
-          {
             "label": "lemons, juiced",
             "item": "lemon juice and zest",
             "cost": 0.33,
-            "share": 0.033,
+            "share": 0.032,
             "protein": 0.2,
             "product": "Wonderful Seedless Lemons 1 lb",
             "url": "https://www.kroger.com/p/x/0007224054678"
@@ -10679,7 +10679,7 @@
             "label": "red onions, sliced into rings (we price yellow onions)",
             "item": "onion",
             "cost": 0.32,
-            "share": 0.032,
+            "share": 0.031,
             "protein": 1.6,
             "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
             "url": "https://www.kroger.com/p/x/0001111091682"
@@ -10697,7 +10697,7 @@
             "label": "paprika",
             "item": "paprika",
             "cost": 0.08,
-            "share": 0.008,
+            "share": 0.007,
             "protein": 0.5,
             "product": "Smart Way Ground Paprika 2 oz",
             "url": "https://www.kroger.com/p/x/0001111011743"
@@ -10732,15 +10732,15 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 9.72,
+        "cost_per_serving": 9.74,
         "protein_g_per_dollar": 4.7,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whole fish, cleaned (sea bream, sea bass or similar)",
             "item": "whole fish",
             "cost": 5.4,
-            "share": 0.555,
+            "share": 0.554,
             "protein": 38.7,
             "product": "Kroger Mercado Farm Raised Whole Tilapia 48 oz",
             "url": "https://www.kroger.com/p/x/0001111062837"
@@ -10775,11 +10775,11 @@
           {
             "label": "olive oil (2 for the fish, 3 for the chermoula, 2 for the vegetables)",
             "item": "olive oil",
-            "cost": 0.62,
-            "share": 0.063,
+            "cost": 0.64,
+            "share": 0.066,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "green bell pepper, sliced into rings",
@@ -11350,15 +11350,15 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 2.96,
-        "protein_g_per_dollar": 8.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.89,
+        "protein_g_per_dollar": 9.0,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
             "item": "blackberries",
             "cost": 0.77,
-            "share": 0.262,
+            "share": 0.268,
             "protein": 0.6,
             "product": "Fresh Blackberries - 12 OZ Clamshell 12 oz",
             "url": "https://www.kroger.com/p/x/0003338324001"
@@ -11367,7 +11367,7 @@
             "label": "blueberries",
             "item": "blueberries",
             "cost": 0.68,
-            "share": 0.23,
+            "share": 0.236,
             "protein": 0.3,
             "product": "Fresh Blueberries - 1 PT Clamshell 1 pt",
             "url": "https://www.kroger.com/p/x/0003338322101"
@@ -11376,7 +11376,7 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.59,
-            "share": 0.201,
+            "share": 0.205,
             "protein": 12.2,
             "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0001111010760"
@@ -11385,34 +11385,34 @@
             "label": "chia seeds",
             "item": "chia seeds",
             "cost": 0.34,
-            "share": 0.114,
+            "share": 0.117,
             "protein": 4.0,
             "product": "Simple Truth Organic Whole Black Chia Seeds 12 oz",
             "url": "https://www.kroger.com/p/x/0001111008452"
           },
           {
-            "label": "pumpkin seeds",
-            "item": "pumpkin seeds",
-            "cost": 0.21,
-            "share": 0.071,
-            "protein": 2.7,
-            "product": "Kroger Roasted and Salted Pumpkin Seeds 6 oz",
-            "url": "https://www.kroger.com/p/x/0001111015978"
-          },
-          {
             "label": "banana, sliced",
             "item": "banana",
             "cost": 0.15,
-            "share": 0.052,
+            "share": 0.053,
             "protein": 1.3,
             "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004011"
           },
           {
+            "label": "pumpkin seeds",
+            "item": "pumpkin seeds",
+            "cost": 0.15,
+            "share": 0.053,
+            "protein": 2.7,
+            "product": "Simple Truth Raw Pepitas 14.5 oz",
+            "url": "https://www.kroger.com/p/x/0001111000740"
+          },
+          {
             "label": "milk",
             "item": "milk whole",
             "cost": 0.14,
-            "share": 0.046,
+            "share": 0.047,
             "protein": 4.1,
             "product": "Fred Meyer Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0001111040190"
@@ -11420,18 +11420,18 @@
           {
             "label": "granola",
             "item": "granola",
-            "cost": 0.07,
-            "share": 0.023,
+            "cost": 0.06,
+            "share": 0.021,
             "protein": 1.0,
-            "product": "Kroger Oats & Honey Granola 11 oz",
-            "url": "https://www.kroger.com/p/x/0001111013881"
+            "product": "Kroger Oats Raisins Almonds & Honey Granola 14 oz",
+            "url": "https://www.kroger.com/p/x/0001111013880"
           }
         ]
       },
       "frys-az": {
         "cost_per_serving": 2.85,
         "protein_g_per_dollar": 9.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
@@ -11455,7 +11455,7 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.62,
-            "share": 0.218,
+            "share": 0.217,
             "protein": 12.2,
             "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0001111010760"
@@ -11499,24 +11499,24 @@
           {
             "label": "granola",
             "item": "granola",
-            "cost": 0.06,
-            "share": 0.022,
+            "cost": 0.07,
+            "share": 0.024,
             "protein": 1.0,
-            "product": "Kroger Oats Almonds & Honey Granola 14 oz (regular price - on sale at $2.99)",
-            "url": "https://www.kroger.com/p/x/0001111013879"
+            "product": "Kroger Oats & Honey Granola 11 oz",
+            "url": "https://www.kroger.com/p/x/0001111013881"
           }
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 3.38,
-        "protein_g_per_dollar": 7.7,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.52,
+        "protein_g_per_dollar": 7.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blueberries",
             "item": "blueberries",
             "cost": 0.82,
-            "share": 0.243,
+            "share": 0.234,
             "protein": 0.3,
             "product": "Fresh Blueberries - 1 PT Clamshell 1 pt",
             "url": "https://www.kroger.com/p/x/0003338322101"
@@ -11524,8 +11524,8 @@
           {
             "label": "blackberries",
             "item": "blackberries",
-            "cost": 0.7,
-            "share": 0.208,
+            "cost": 0.82,
+            "share": 0.234,
             "protein": 0.6,
             "product": "Fresh Blackberries - 12 OZ Clamshell 12 oz",
             "url": "https://www.kroger.com/p/x/0003338324001"
@@ -11534,7 +11534,7 @@
             "label": "plain Greek yogurt",
             "item": "greek yogurt plain nonfat",
             "cost": 0.66,
-            "share": 0.195,
+            "share": 0.188,
             "protein": 12.2,
             "product": "Harris Teeter Plain Nonfat Greek Yogurt Tub 32 oz",
             "url": "https://www.kroger.com/p/x/0007203670428"
@@ -11543,7 +11543,7 @@
             "label": "chia seeds",
             "item": "chia seeds",
             "cost": 0.54,
-            "share": 0.159,
+            "share": 0.153,
             "protein": 4.0,
             "product": "Harris Teeter Farmers Market Chia Seeds 11 oz",
             "url": "https://www.kroger.com/p/x/0007203689930"
@@ -11552,7 +11552,7 @@
             "label": "pumpkin seeds",
             "item": "pumpkin seeds",
             "cost": 0.25,
-            "share": 0.075,
+            "share": 0.072,
             "protein": 2.7,
             "product": "Harris Teeter Farmers Market Pumpkin Seeds 8.5 oz (regular price - on sale at $5.00)",
             "url": "https://www.kroger.com/p/x/0007203689937"
@@ -11560,8 +11560,8 @@
           {
             "label": "banana, sliced",
             "item": "banana",
-            "cost": 0.18,
-            "share": 0.053,
+            "cost": 0.2,
+            "share": 0.055,
             "protein": 1.3,
             "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004011"
@@ -11570,7 +11570,7 @@
             "label": "granola",
             "item": "granola",
             "cost": 0.12,
-            "share": 0.035,
+            "share": 0.034,
             "protein": 1.0,
             "product": "HT Traders Honey Vanilla Granola 11 oz",
             "url": "https://www.kroger.com/p/x/0007203672466"
@@ -11578,7 +11578,7 @@
           {
             "label": "milk",
             "item": "milk whole",
-            "cost": 0.1,
+            "cost": 0.11,
             "share": 0.031,
             "protein": 4.1,
             "product": "Harris Teeter Vitamin D Whole Milk Gallon 1 gal",
@@ -11668,7 +11668,7 @@
       "kingsoopers-co": {
         "cost_per_serving": 2.94,
         "protein_g_per_dollar": 8.9,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
@@ -11728,7 +11728,7 @@
             "label": "milk",
             "item": "milk whole",
             "cost": 0.12,
-            "share": 0.041,
+            "share": 0.042,
             "protein": 4.1,
             "product": "King Soopers City Market Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0001111050240"
@@ -11739,15 +11739,15 @@
             "cost": 0.06,
             "share": 0.021,
             "protein": 1.0,
-            "product": "Kroger Oats Almonds & Honey Granola 14 oz (regular price - on sale at $2.99)",
-            "url": "https://www.kroger.com/p/x/0001111013879"
+            "product": "Kroger Oats Raisins Almonds & Honey Granola 14 oz",
+            "url": "https://www.kroger.com/p/x/0001111013880"
           }
         ]
       },
       "kroger-oh": {
         "cost_per_serving": 2.86,
         "protein_g_per_dollar": 9.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
@@ -11818,7 +11818,7 @@
             "cost": 0.06,
             "share": 0.022,
             "protein": 1.0,
-            "product": "Kroger Oats Almonds & Honey Granola 14 oz (regular price - on sale at $3.19)",
+            "product": "Kroger Oats Almonds & Honey Granola 14 oz",
             "url": "https://www.kroger.com/p/x/0001111013879"
           }
         ]
@@ -11826,13 +11826,13 @@
       "kroger-tx": {
         "cost_per_serving": 2.77,
         "protein_g_per_dollar": 9.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
             "item": "blackberries",
             "cost": 0.77,
-            "share": 0.28,
+            "share": 0.279,
             "protein": 0.6,
             "product": "Fresh Blackberries - 12 OZ Clamshell 12 oz",
             "url": "https://www.kroger.com/p/x/0003338324001"
@@ -11886,7 +11886,7 @@
             "label": "milk",
             "item": "milk whole",
             "cost": 0.11,
-            "share": 0.039,
+            "share": 0.04,
             "protein": 4.1,
             "product": "Kroger Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0001111040101"
@@ -11897,7 +11897,7 @@
             "cost": 0.06,
             "share": 0.02,
             "protein": 1.0,
-            "product": "Kroger Oats Almonds & Honey Granola 14 oz (regular price - on sale at $2.89)",
+            "product": "Kroger Oats Almonds & Honey Granola 14 oz",
             "url": "https://www.kroger.com/p/x/0001111013879"
           }
         ]
@@ -11905,7 +11905,7 @@
       "ralphs-ca": {
         "cost_per_serving": 3.37,
         "protein_g_per_dollar": 7.7,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "blackberries",
@@ -11922,7 +11922,7 @@
             "cost": 0.7,
             "share": 0.208,
             "protein": 12.2,
-            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz (regular price - on sale at $4.99)",
             "url": "https://www.kroger.com/p/x/0001111010760"
           },
           {
@@ -11976,7 +11976,7 @@
             "cost": 0.06,
             "share": 0.018,
             "protein": 1.0,
-            "product": "Kroger Oats Almonds & Honey Granola 14 oz (regular price - on sale at $3.29)",
+            "product": "Kroger Oats Almonds & Honey Granola 14 oz",
             "url": "https://www.kroger.com/p/x/0001111013879"
           }
         ]
@@ -12315,7 +12315,7 @@
       "fredmeyer-or": {
         "cost_per_serving": 0.94,
         "protein_g_per_dollar": 13.4,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
@@ -12350,7 +12350,7 @@
             "cost": 0.06,
             "share": 0.059,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz",
             "url": "https://www.kroger.com/p/x/0001111007377"
           },
           {
@@ -12368,7 +12368,7 @@
             "cost": 0.03,
             "share": 0.035,
             "protein": 1.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
@@ -12385,7 +12385,7 @@
       "frys-az": {
         "cost_per_serving": 1.01,
         "protein_g_per_dollar": 12.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
@@ -12420,7 +12420,7 @@
             "cost": 0.05,
             "share": 0.051,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz",
             "url": "https://www.kroger.com/p/x/0001111007377"
           },
           {
@@ -12438,7 +12438,7 @@
             "cost": 0.03,
             "share": 0.033,
             "protein": 1.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.69)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -12453,24 +12453,24 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 0.67,
-        "protein_g_per_dollar": 18.7,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 0.68,
+        "protein_g_per_dollar": 18.6,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
             "item": "whey protein isolate",
             "cost": 0.41,
-            "share": 0.615,
+            "share": 0.612,
             "protein": 5.0,
-            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb",
+            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb (regular price - on sale at $49.99)",
             "url": "https://www.kroger.com/p/x/0087465900133"
           },
           {
             "label": "oat flour",
             "item": "rolled oats",
             "cost": 0.06,
-            "share": 0.09,
+            "share": 0.089,
             "protein": 2.4,
             "product": "Harris Teeter Whole Grain Old Fashioned Oats 42 oz",
             "url": "https://www.kroger.com/p/x/0007203673784"
@@ -12479,7 +12479,7 @@
             "label": "rolled oats",
             "item": "rolled oats",
             "cost": 0.05,
-            "share": 0.08,
+            "share": 0.079,
             "protein": 2.1,
             "product": "Harris Teeter Whole Grain Old Fashioned Oats 42 oz",
             "url": "https://www.kroger.com/p/x/0007203673784"
@@ -12490,14 +12490,14 @@
             "cost": 0.05,
             "share": 0.071,
             "protein": 0.2,
-            "product": "Harris Teeter Real Semi Sweet Chocolate Chips 24 oz (regular price - on sale at $6.49)",
+            "product": "Harris Teeter Real Semi Sweet Chocolate Chips 24 oz",
             "url": "https://www.kroger.com/p/x/0007203670631"
           },
           {
             "label": "banana, mashed",
             "item": "banana",
             "cost": 0.04,
-            "share": 0.053,
+            "share": 0.058,
             "protein": 0.3,
             "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004011"
@@ -12508,7 +12508,7 @@
             "cost": 0.03,
             "share": 0.039,
             "protein": 1.4,
-            "product": "Harris Teeter Creamy Peanut Butter 64 oz (regular price - on sale at $6.49)",
+            "product": "Harris Teeter Creamy Peanut Butter 64 oz (regular price - on sale at $6.99)",
             "url": "https://www.kroger.com/p/x/0007203674274"
           },
           {
@@ -12593,15 +12593,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 0.89,
+        "cost_per_serving": 0.9,
         "protein_g_per_dollar": 14.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
             "item": "whey protein isolate",
             "cost": 0.62,
-            "share": 0.697,
+            "share": 0.695,
             "protein": 5.0,
             "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "url": "https://www.kroger.com/p/x/0008909402626"
@@ -12619,7 +12619,7 @@
             "label": "rolled oats",
             "item": "rolled oats",
             "cost": 0.06,
-            "share": 0.068,
+            "share": 0.067,
             "protein": 2.1,
             "product": "Kroger 100% Whole Grain Old Fashioned Oats 42 oz",
             "url": "https://www.kroger.com/p/x/0001111076655"
@@ -12630,14 +12630,14 @@
             "cost": 0.06,
             "share": 0.062,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz",
             "url": "https://www.kroger.com/p/x/0001111007377"
           },
           {
             "label": "peanut butter",
             "item": "peanut butter",
             "cost": 0.03,
-            "share": 0.032,
+            "share": 0.031,
             "protein": 1.4,
             "product": "Kroger Creamy Peanut Butter 40 oz",
             "url": "https://www.kroger.com/p/x/0001111009853"
@@ -12646,9 +12646,9 @@
             "label": "egg",
             "item": "egg whole",
             "cost": 0.03,
-            "share": 0.033,
+            "share": 0.037,
             "protein": 1.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
@@ -12663,15 +12663,15 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 0.84,
+        "cost_per_serving": 0.83,
         "protein_g_per_dollar": 15.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
             "item": "whey protein isolate",
             "cost": 0.55,
-            "share": 0.662,
+            "share": 0.664,
             "protein": 5.0,
             "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "url": "https://www.kroger.com/p/x/0008909402626"
@@ -12700,16 +12700,16 @@
             "cost": 0.05,
             "share": 0.062,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
-            "url": "https://www.kroger.com/p/x/0001111007377"
+            "product": "Kroger Semi Sweet Mini Chocolate Chips 12 oz",
+            "url": "https://www.kroger.com/p/x/0001111004757"
           },
           {
             "label": "egg",
             "item": "egg whole",
             "cost": 0.04,
-            "share": 0.046,
+            "share": 0.044,
             "protein": 1.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -12735,7 +12735,7 @@
       "kroger-tx": {
         "cost_per_serving": 0.86,
         "protein_g_per_dollar": 14.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
@@ -12770,7 +12770,7 @@
             "cost": 0.05,
             "share": 0.06,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz",
             "url": "https://www.kroger.com/p/x/0001111007377"
           },
           {
@@ -12805,7 +12805,7 @@
       "ralphs-ca": {
         "cost_per_serving": 1.05,
         "protein_g_per_dollar": 12.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "protein powder",
@@ -12840,7 +12840,7 @@
             "cost": 0.06,
             "share": 0.062,
             "protein": 0.2,
-            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Semi Sweet Chocolate Baking Chips 12 oz",
             "url": "https://www.kroger.com/p/x/0001111007377"
           },
           {
@@ -13185,7 +13185,7 @@
       "fredmeyer-or": {
         "cost_per_serving": 3.23,
         "protein_g_per_dollar": 9.8,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
@@ -13202,7 +13202,7 @@
             "cost": 0.17,
             "share": 0.051,
             "protein": 6.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
@@ -13255,7 +13255,7 @@
       "frys-az": {
         "cost_per_serving": 3.48,
         "protein_g_per_dollar": 9.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
@@ -13272,7 +13272,7 @@
             "cost": 0.17,
             "share": 0.048,
             "protein": 6.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.69)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -13323,24 +13323,24 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 2.17,
+        "cost_per_serving": 2.18,
         "protein_g_per_dollar": 14.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
             "item": "whey protein isolate",
             "cost": 1.72,
-            "share": 0.793,
+            "share": 0.79,
             "protein": 20.8,
-            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb",
+            "product": "Transparent Labs ProteinSeries 100% Grass-Fed Whey Protein Isolate Powder - Milk Chocolate 1.92 lb (regular price - on sale at $49.99)",
             "url": "https://www.kroger.com/p/x/0087465900133"
           },
           {
             "label": "egg",
             "item": "egg whole",
             "cost": 0.17,
-            "share": 0.081,
+            "share": 0.08,
             "protein": 6.3,
             "product": "Harris Teeter Large White Eggs 6 ct / 12 oz",
             "url": "https://www.kroger.com/p/x/0007203663222"
@@ -13348,8 +13348,8 @@
           {
             "label": "whole milk",
             "item": "milk whole",
-            "cost": 0.1,
-            "share": 0.047,
+            "cost": 0.11,
+            "share": 0.049,
             "protein": 4.0,
             "product": "Harris Teeter Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0007203673802"
@@ -13357,8 +13357,8 @@
           {
             "label": "banana, sliced",
             "item": "banana",
-            "cost": 0.09,
-            "share": 0.041,
+            "cost": 0.1,
+            "share": 0.045,
             "protein": 0.6,
             "product": "Fresh Bunch of Bananas – 5-7 Bananas (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004011"
@@ -13376,7 +13376,7 @@
             "label": "butter, for the pan",
             "item": "butter salted",
             "cost": 0.03,
-            "share": 0.015,
+            "share": 0.013,
             "protein": 0.0,
             "product": "Harris Teeter Salted Butter Quarters 4 ct / 16 oz",
             "url": "https://www.kroger.com/p/x/0007203659020"
@@ -13463,15 +13463,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 3.02,
+        "cost_per_serving": 3.04,
         "protein_g_per_dollar": 10.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
             "item": "whey protein isolate",
             "cost": 2.59,
-            "share": 0.858,
+            "share": 0.852,
             "protein": 20.8,
             "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "url": "https://www.kroger.com/p/x/0008909402626"
@@ -13479,17 +13479,17 @@
           {
             "label": "egg",
             "item": "egg whole",
-            "cost": 0.15,
-            "share": 0.049,
+            "cost": 0.17,
+            "share": 0.055,
             "protein": 6.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
             "label": "whole milk",
             "item": "milk whole",
             "cost": 0.12,
-            "share": 0.039,
+            "share": 0.04,
             "protein": 4.0,
             "product": "King Soopers City Market Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0001111050240"
@@ -13507,7 +13507,7 @@
             "label": "baking powder",
             "item": "baking powder",
             "cost": 0.05,
-            "share": 0.017,
+            "share": 0.016,
             "protein": 0.0,
             "product": "Kroger Baking Powder 8.1 oz",
             "url": "https://www.kroger.com/p/x/0001111090765"
@@ -13533,15 +13533,15 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 2.78,
-        "protein_g_per_dollar": 11.4,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.77,
+        "protein_g_per_dollar": 11.5,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
             "item": "whey protein isolate",
             "cost": 2.3,
-            "share": 0.829,
+            "share": 0.832,
             "protein": 20.8,
             "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "url": "https://www.kroger.com/p/x/0008909402626"
@@ -13549,10 +13549,10 @@
           {
             "label": "egg",
             "item": "egg whole",
-            "cost": 0.19,
-            "share": 0.069,
+            "cost": 0.18,
+            "share": 0.066,
             "protein": 6.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -13605,13 +13605,13 @@
       "kroger-tx": {
         "cost_per_serving": 2.9,
         "protein_g_per_dollar": 11.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
             "item": "whey protein isolate",
             "cost": 2.48,
-            "share": 0.855,
+            "share": 0.854,
             "protein": 20.8,
             "product": "Isopure Zero Carb 100% Pure Whey Protein Isolate Powder Vanilla 15.3 oz",
             "url": "https://www.kroger.com/p/x/0008909402626"
@@ -13629,7 +13629,7 @@
             "label": "whole milk",
             "item": "milk whole",
             "cost": 0.11,
-            "share": 0.037,
+            "share": 0.038,
             "protein": 4.0,
             "product": "Kroger Vitamin D Whole Milk Gallon 1 gal",
             "url": "https://www.kroger.com/p/x/0001111040101"
@@ -13675,7 +13675,7 @@
       "ralphs-ca": {
         "cost_per_serving": 3.58,
         "protein_g_per_dollar": 8.9,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "whey protein isolate",
@@ -13728,7 +13728,7 @@
             "cost": 0.04,
             "share": 0.011,
             "protein": 0.0,
-            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz (regular price - on sale at $3.49)",
+            "product": "Kroger Salted Butter Sticks 4 sticks / 16 oz",
             "url": "https://www.kroger.com/p/x/0001111078773"
           },
           {
@@ -14140,9 +14140,9 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 3.47,
+        "cost_per_serving": 3.48,
         "protein_g_per_dollar": 12.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "feta cheese, crumbled",
@@ -14159,14 +14159,14 @@
             "cost": 0.57,
             "share": 0.164,
             "protein": 22.5,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
             "label": "avocado, sliced",
             "item": "avocado",
             "cost": 0.49,
-            "share": 0.143,
+            "share": 0.142,
             "protein": 1.5,
             "product": "Fresh Medium Ripe Avocado 1 each",
             "url": "https://www.kroger.com/p/x/0000000004046"
@@ -14184,7 +14184,7 @@
             "label": "quinoa (makes about 1 cup cooked)",
             "item": "quinoa",
             "cost": 0.3,
-            "share": 0.086,
+            "share": 0.085,
             "protein": 4.2,
             "product": "Kroger Quinoa 16 oz",
             "url": "https://www.kroger.com/p/x/0001111086099"
@@ -14213,7 +14213,7 @@
             "cost": 0.17,
             "share": 0.048,
             "protein": 6.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
@@ -14238,10 +14238,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.09,
-            "share": 0.025,
+            "share": 0.027,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "honey, for the dressing",
@@ -14302,7 +14302,7 @@
       "frys-az": {
         "cost_per_serving": 3.44,
         "protein_g_per_dollar": 12.3,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast",
@@ -14310,7 +14310,7 @@
             "cost": 0.57,
             "share": 0.166,
             "protein": 22.5,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -14328,7 +14328,7 @@
             "cost": 0.49,
             "share": 0.144,
             "protein": 1.5,
-            "product": "Fresh Medium Ripe Avocado 1 each",
+            "product": "Fresh Medium Ripe Avocado 1 each (regular price - on sale at $0.88)",
             "url": "https://www.kroger.com/p/x/0000000004046"
           },
           {
@@ -14373,7 +14373,7 @@
             "cost": 0.17,
             "share": 0.048,
             "protein": 6.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.69)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -14460,9 +14460,9 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 5.56,
+        "cost_per_serving": 5.55,
         "protein_g_per_dollar": 7.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast",
@@ -14479,7 +14479,7 @@
             "cost": 0.99,
             "share": 0.179,
             "protein": 1.5,
-            "product": "Fresh Medium Ripe Avocado 1 each (regular price - on sale at $1.67)",
+            "product": "Fresh Medium Ripe Avocado 1 each (regular price - on sale at $1.50)",
             "url": "https://www.kroger.com/p/x/0000000004046"
           },
           {
@@ -14488,7 +14488,7 @@
             "cost": 0.69,
             "share": 0.125,
             "protein": 1.0,
-            "product": "Cucumber 1 ct (regular price - on sale at $1.25)",
+            "product": "Cucumber 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004062"
           },
           {
@@ -14522,10 +14522,10 @@
             "label": "quinoa (makes about 1 cup cooked)",
             "item": "quinoa",
             "cost": 0.33,
-            "share": 0.06,
+            "share": 0.059,
             "protein": 4.2,
-            "product": "Success Boil-in-Bag Tri-Color Quinoa 12 oz (regular price - on sale at $2.00)",
-            "url": "https://www.kroger.com/p/x/0001740014075"
+            "product": "Simple Truth Organic Quinoa 16 oz (regular price - on sale at $4.49)",
+            "url": "https://www.kroger.com/p/x/0001111091238"
           },
           {
             "label": "fresh spinach",
@@ -14540,7 +14540,7 @@
             "label": "eggs",
             "item": "egg whole",
             "cost": 0.17,
-            "share": 0.031,
+            "share": 0.032,
             "protein": 6.3,
             "product": "Harris Teeter Large White Eggs 6 ct / 12 oz",
             "url": "https://www.kroger.com/p/x/0007203663222"
@@ -14614,7 +14614,7 @@
             "cost": 0.0,
             "share": 0.001,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           }
         ]
@@ -14780,9 +14780,9 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 3.45,
-        "protein_g_per_dollar": 12.3,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 3.47,
+        "protein_g_per_dollar": 12.2,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast",
@@ -14797,7 +14797,7 @@
             "label": "feta cheese, crumbled",
             "item": "feta cheese",
             "cost": 0.53,
-            "share": 0.153,
+            "share": 0.152,
             "protein": 2.8,
             "product": "Private Selection Crumbled Feta Cheese 4 oz",
             "url": "https://www.kroger.com/p/x/0001111088725"
@@ -14850,10 +14850,10 @@
           {
             "label": "eggs",
             "item": "egg whole",
-            "cost": 0.15,
-            "share": 0.043,
+            "cost": 0.17,
+            "share": 0.048,
             "protein": 6.3,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
@@ -14880,8 +14880,8 @@
             "cost": 0.09,
             "share": 0.026,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "honey, for the dressing",
@@ -14942,13 +14942,13 @@
       "kroger-oh": {
         "cost_per_serving": 3.29,
         "protein_g_per_dollar": 12.9,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "feta cheese, crumbled",
             "item": "feta cheese",
             "cost": 0.59,
-            "share": 0.178,
+            "share": 0.179,
             "protein": 2.8,
             "product": "Private Selection Traditional Feta Crumbles 6 oz",
             "url": "https://www.kroger.com/p/x/0001111062856"
@@ -14959,7 +14959,7 @@
             "cost": 0.57,
             "share": 0.174,
             "protein": 22.5,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -15001,10 +15001,10 @@
           {
             "label": "eggs",
             "item": "egg whole",
-            "cost": 0.19,
-            "share": 0.058,
+            "cost": 0.18,
+            "share": 0.056,
             "protein": 6.3,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -15038,10 +15038,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.09,
-            "share": 0.027,
+            "share": 0.028,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "honey, for the dressing",
@@ -15100,9 +15100,9 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 3.18,
+        "cost_per_serving": 3.19,
         "protein_g_per_dollar": 13.3,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "feta cheese, crumbled",
@@ -15119,7 +15119,7 @@
             "cost": 0.57,
             "share": 0.179,
             "protein": 22.5,
-            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb) (regular price - on sale at $2.29)",
+            "product": "Heritage Farm Boneless Skinless Chicken Breasts (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0028334900000"
           },
           {
@@ -15198,10 +15198,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.09,
-            "share": 0.028,
+            "share": 0.029,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "honey, for the dressing",
@@ -15260,15 +15260,15 @@
         ]
       },
       "ralphs-ca": {
-        "cost_per_serving": 4.33,
-        "protein_g_per_dollar": 9.8,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 4.37,
+        "protein_g_per_dollar": 9.7,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "chicken breast",
             "item": "chicken breast",
             "cost": 1.1,
-            "share": 0.255,
+            "share": 0.252,
             "protein": 22.5,
             "product": "Simple Truth Natural Boneless and Skinless Chicken Breasts 32 oz",
             "url": "https://www.kroger.com/p/x/0001111070286"
@@ -15277,7 +15277,7 @@
             "label": "avocado, sliced",
             "item": "avocado",
             "cost": 0.62,
-            "share": 0.144,
+            "share": 0.143,
             "protein": 1.5,
             "product": "Kroger Fresh Hass Avocados Bag 4 ct",
             "url": "https://www.kroger.com/p/x/0001111018180"
@@ -15286,16 +15286,16 @@
             "label": "feta cheese, crumbled",
             "item": "feta cheese",
             "cost": 0.53,
-            "share": 0.122,
+            "share": 0.121,
             "protein": 2.8,
-            "product": "President Feta Cheese Mediterranean Herbs Crumbled 6 oz 6 oz",
-            "url": "https://www.kroger.com/p/x/0007790100786"
+            "product": "President Feta Cheese Crumbles, 6 oz 6 oz",
+            "url": "https://www.kroger.com/p/x/0007790100781"
           },
           {
             "label": "cucumbers, sliced",
             "item": "cucumber",
             "cost": 0.49,
-            "share": 0.114,
+            "share": 0.113,
             "protein": 1.0,
             "product": "Cucumber 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004062"
@@ -15303,8 +15303,8 @@
           {
             "label": "tomato, chopped",
             "item": "tomato",
-            "cost": 0.34,
-            "share": 0.078,
+            "cost": 0.38,
+            "share": 0.087,
             "protein": 0.5,
             "product": "Fresh Roma Tomato (sold by weight, per lb)",
             "url": "https://www.kroger.com/p/x/0000000004087"
@@ -15313,7 +15313,7 @@
             "label": "quinoa (makes about 1 cup cooked)",
             "item": "quinoa",
             "cost": 0.32,
-            "share": 0.073,
+            "share": 0.072,
             "protein": 4.2,
             "product": "Kroger Tri-Color Quinoa 16 oz",
             "url": "https://www.kroger.com/p/x/0001111086094"
@@ -15331,7 +15331,7 @@
             "label": "eggs",
             "item": "egg whole",
             "cost": 0.21,
-            "share": 0.048,
+            "share": 0.047,
             "protein": 6.3,
             "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
@@ -15340,7 +15340,7 @@
             "label": "fresh spinach",
             "item": "spinach fresh",
             "cost": 0.16,
-            "share": 0.037,
+            "share": 0.036,
             "protein": 0.4,
             "product": "Kroger Tender Baby Spinach Bag Salad 10 oz",
             "url": "https://www.kroger.com/p/x/0001111091649"
@@ -15351,7 +15351,7 @@
             "cost": 0.13,
             "share": 0.03,
             "protein": 2.3,
-            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz",
+            "product": "Simple Truth Organic Plain Nonfat Greek Yogurt Tub 32 oz (regular price - on sale at $4.99)",
             "url": "https://www.kroger.com/p/x/0001111010760"
           },
           {
@@ -15367,7 +15367,7 @@
             "label": "honey, for the dressing",
             "item": "honey",
             "cost": 0.04,
-            "share": 0.009,
+            "share": 0.008,
             "protein": 0.0,
             "product": "Smart Way Honey 16 oz",
             "url": "https://www.kroger.com/p/x/0001111017445"
@@ -15901,15 +15901,15 @@
     },
     "stores": {
       "fredmeyer-or": {
-        "cost_per_serving": 2.05,
+        "cost_per_serving": 2.06,
         "protein_g_per_dollar": 10.5,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.88,
-            "share": 0.431,
+            "share": 0.429,
             "protein": 0.9,
             "product": "Private Selection Fresh Petite Cherry Snacking Tomatoes 24 oz",
             "url": "https://www.kroger.com/p/x/0001111022301"
@@ -15918,16 +15918,16 @@
             "label": "eggs",
             "item": "egg whole",
             "cost": 0.5,
-            "share": 0.243,
+            "share": 0.242,
             "protein": 18.9,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
             "label": "white mushrooms, finely chopped",
             "item": "mushrooms white",
             "cost": 0.37,
-            "share": 0.18,
+            "share": 0.179,
             "protein": 1.1,
             "product": "Kroger Whole White Mushrooms 8 oz",
             "url": "https://www.kroger.com/p/x/0001111091011"
@@ -15935,11 +15935,11 @@
           {
             "label": "olive oil (or butter)",
             "item": "olive oil",
-            "cost": 0.18,
-            "share": 0.086,
+            "cost": 0.19,
+            "share": 0.09,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "fresh parsley, chopped",
@@ -15982,7 +15982,7 @@
       "frys-az": {
         "cost_per_serving": 2.04,
         "protein_g_per_dollar": 10.6,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
@@ -15999,7 +15999,7 @@
             "cost": 0.5,
             "share": 0.244,
             "protein": 18.9,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.69)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
@@ -16061,7 +16061,7 @@
       "harristeeter-nc": {
         "cost_per_serving": 2.44,
         "protein_g_per_dollar": 8.8,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
@@ -16069,7 +16069,7 @@
             "cost": 1.23,
             "share": 0.504,
             "protein": 0.9,
-            "product": "Harris Teeter Farmers Market Grape Tomatoes 10 oz (regular price - on sale at $3.00)",
+            "product": "Harris Teeter Farmers Market Grape Tomatoes 10 oz",
             "url": "https://www.kroger.com/p/x/0001111091686"
           },
           {
@@ -16105,8 +16105,8 @@
             "cost": 0.15,
             "share": 0.063,
             "protein": 0.1,
-            "product": "Parsley - Italian 1 ct",
-            "url": "https://www.kroger.com/p/x/0000000004901"
+            "product": "Parsley 1 ct",
+            "url": "https://www.kroger.com/p/x/0000000004899"
           },
           {
             "label": "milk (or cream)",
@@ -16123,7 +16123,7 @@
             "cost": 0.01,
             "share": 0.004,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           },
           {
@@ -16138,15 +16138,15 @@
         ]
       },
       "kingsoopers-co": {
-        "cost_per_serving": 1.85,
-        "protein_g_per_dollar": 11.6,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 1.9,
+        "protein_g_per_dollar": 11.3,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.73,
-            "share": 0.396,
+            "share": 0.387,
             "protein": 0.9,
             "product": "Private Selection Fresh Petite Cherry Snacking Tomatoes 24 oz",
             "url": "https://www.kroger.com/p/x/0001111022301"
@@ -16154,17 +16154,17 @@
           {
             "label": "eggs",
             "item": "egg whole",
-            "cost": 0.45,
-            "share": 0.241,
+            "cost": 0.5,
+            "share": 0.262,
             "protein": 18.9,
-            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Cage Free Grade AA Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111090406"
           },
           {
             "label": "white mushrooms, finely chopped",
             "item": "mushrooms white",
             "cost": 0.37,
-            "share": 0.199,
+            "share": 0.194,
             "protein": 1.1,
             "product": "Kroger Whole White Mushrooms 8 oz",
             "url": "https://www.kroger.com/p/x/0001111091011"
@@ -16173,16 +16173,16 @@
             "label": "olive oil (or butter)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.098,
+            "share": 0.093,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "fresh parsley, chopped",
             "item": "parsley fresh",
             "cost": 0.09,
-            "share": 0.046,
+            "share": 0.045,
             "protein": 0.1,
             "product": "Parsley 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004899"
@@ -16217,15 +16217,15 @@
         ]
       },
       "kroger-oh": {
-        "cost_per_serving": 2.1,
-        "protein_g_per_dollar": 10.3,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.08,
+        "protein_g_per_dollar": 10.4,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.88,
-            "share": 0.419,
+            "share": 0.422,
             "protein": 0.9,
             "product": "Kroger Fresh Grape Tomatoes 10 oz",
             "url": "https://www.kroger.com/p/x/0001111091686"
@@ -16233,17 +16233,17 @@
           {
             "label": "eggs",
             "item": "egg whole",
-            "cost": 0.57,
-            "share": 0.273,
+            "cost": 0.55,
+            "share": 0.263,
             "protein": 18.9,
-            "product": "Kroger Grade A Large White Eggs 12 ct (regular price - on sale at $1.50)",
+            "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
           },
           {
             "label": "white mushrooms, finely chopped",
             "item": "mushrooms white",
             "cost": 0.35,
-            "share": 0.168,
+            "share": 0.17,
             "protein": 1.1,
             "product": "Kroger Whole White Mushrooms 8 oz",
             "url": "https://www.kroger.com/p/x/0001111091011"
@@ -16252,10 +16252,10 @@
             "label": "olive oil (or butter)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.084,
+            "share": 0.088,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "fresh parsley, chopped",
@@ -16296,15 +16296,15 @@
         ]
       },
       "kroger-tx": {
-        "cost_per_serving": 1.95,
+        "cost_per_serving": 1.96,
         "protein_g_per_dollar": 11.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
             "item": "cherry tomatoes",
             "cost": 0.88,
-            "share": 0.452,
+            "share": 0.451,
             "protein": 0.9,
             "product": "Private Selection Fresh Petite Cherry Snacking Tomatoes 24 oz",
             "url": "https://www.kroger.com/p/x/0001111022301"
@@ -16313,7 +16313,7 @@
             "label": "eggs",
             "item": "egg whole",
             "cost": 0.5,
-            "share": 0.255,
+            "share": 0.254,
             "protein": 18.9,
             "product": "Kroger Grade A Large White Eggs 12 ct",
             "url": "https://www.kroger.com/p/x/0001111060903"
@@ -16322,7 +16322,7 @@
             "label": "white mushrooms, finely chopped",
             "item": "mushrooms white",
             "cost": 0.28,
-            "share": 0.142,
+            "share": 0.141,
             "protein": 1.1,
             "product": "Kroger Whole White Mushrooms 8 oz",
             "url": "https://www.kroger.com/p/x/0001111091011"
@@ -16331,10 +16331,10 @@
             "label": "olive oil (or butter)",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.09,
+            "share": 0.093,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "fresh parsley, chopped",
@@ -16377,7 +16377,7 @@
       "ralphs-ca": {
         "cost_per_serving": 2.19,
         "protein_g_per_dollar": 9.8,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "cherry tomatoes, halved",
@@ -16727,15 +16727,15 @@
         ]
       },
       "fredmeyer-or": {
-        "cost_per_serving": 2.57,
-        "protein_g_per_dollar": 8.2,
-        "prices_checked": "2026-12",
+        "cost_per_serving": 2.58,
+        "protein_g_per_dollar": 8.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
             "item": "shrimp raw",
             "cost": 1.98,
-            "share": 0.77,
+            "share": 0.768,
             "protein": 13.6,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -16752,11 +16752,11 @@
           {
             "label": "olive oil",
             "item": "olive oil",
-            "cost": 0.18,
-            "share": 0.069,
+            "cost": 0.19,
+            "share": 0.072,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111087882"
+            "product": "Kroger Cold Extracted Extra Virgin Olive Oil 50.7 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111015167"
           },
           {
             "label": "garlic, minced",
@@ -16817,7 +16817,7 @@
       "frys-az": {
         "cost_per_serving": 2.56,
         "protein_g_per_dollar": 8.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
@@ -16903,15 +16903,15 @@
         ]
       },
       "harristeeter-nc": {
-        "cost_per_serving": 2.95,
+        "cost_per_serving": 2.94,
         "protein_g_per_dollar": 7.1,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
             "item": "shrimp raw",
             "cost": 2.35,
-            "share": 0.796,
+            "share": 0.799,
             "protein": 13.6,
             "product": "Harris Teeter Fishermans Market 51/60 ct Peeled & Deveined Tail Off Raw Shrimp 12 oz",
             "url": "https://www.kroger.com/p/x/0007203678100"
@@ -16928,20 +16928,11 @@
           {
             "label": "white rice",
             "item": "white rice",
-            "cost": 0.14,
-            "share": 0.047,
+            "cost": 0.15,
+            "share": 0.053,
             "protein": 6.4,
             "product": "Harris Teeter Enriched Long Grain White Rice 10 lb",
             "url": "https://www.kroger.com/p/x/0007203641224"
-          },
-          {
-            "label": "onion, finely chopped",
-            "item": "onion",
-            "cost": 0.1,
-            "share": 0.035,
-            "protein": 0.4,
-            "product": "Yellow Onions In 3lb Bag 3 lb (regular price - on sale at $3.00)",
-            "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "garlic, minced",
@@ -16951,6 +16942,15 @@
             "protein": 0.3,
             "product": "Garlic 1 ct",
             "url": "https://www.kroger.com/p/x/0000000004608"
+          },
+          {
+            "label": "onion, finely chopped",
+            "item": "onion",
+            "cost": 0.08,
+            "share": 0.026,
+            "protein": 0.4,
+            "product": "Yellow Onions In 3lb Bag 3 lb",
+            "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
             "label": "dried herbs or mixed seasoning",
@@ -16985,7 +16985,7 @@
             "cost": 0.01,
             "share": 0.002,
             "protein": 0.0,
-            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb (regular price - on sale at $3.49)",
+            "product": "Morton Coarse Kosher Salt Coarse Salt for Cooking, 3 lb. 3 lb",
             "url": "https://www.kroger.com/p/x/0002460001700"
           }
         ]
@@ -17081,13 +17081,13 @@
       "kingsoopers-co": {
         "cost_per_serving": 2.57,
         "protein_g_per_dollar": 8.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
             "item": "shrimp raw",
             "cost": 1.98,
-            "share": 0.771,
+            "share": 0.773,
             "protein": 13.6,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -17105,10 +17105,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.071,
+            "share": 0.069,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111009670"
+            "product": "Kroger Extra Virgin Olive Oil 101 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111087882"
           },
           {
             "label": "onion, finely chopped",
@@ -17168,14 +17168,14 @@
       },
       "kroger-oh": {
         "cost_per_serving": 2.58,
-        "protein_g_per_dollar": 8.2,
-        "prices_checked": "2026-12",
+        "protein_g_per_dollar": 8.1,
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
             "item": "shrimp raw",
             "cost": 1.98,
-            "share": 0.769,
+            "share": 0.767,
             "protein": 13.6,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -17193,10 +17193,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.068,
+            "share": 0.071,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "onion, finely chopped",
@@ -17204,7 +17204,7 @@
             "cost": 0.09,
             "share": 0.034,
             "protein": 0.4,
-            "product": "Kroger Yellow Onion 3 lb Bag 3 lb",
+            "product": "Kroger Yellow Onion 3 lb Bag 3 lb (regular price - on sale at $1.99)",
             "url": "https://www.kroger.com/p/x/0001111091682"
           },
           {
@@ -17257,13 +17257,13 @@
       "kroger-tx": {
         "cost_per_serving": 2.57,
         "protein_g_per_dollar": 8.2,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
             "item": "shrimp raw",
             "cost": 1.98,
-            "share": 0.773,
+            "share": 0.771,
             "protein": 13.6,
             "product": "Kroger Peeled & Deveined Tail Off White Raw Shrimp 2 lb (regular price - on sale at $15.98)",
             "url": "https://www.kroger.com/p/x/0001111065386"
@@ -17281,10 +17281,10 @@
             "label": "olive oil",
             "item": "olive oil",
             "cost": 0.18,
-            "share": 0.069,
+            "share": 0.071,
             "protein": 0.0,
-            "product": "Kroger Extra Virgin Olive Oil 101.4 fl oz",
-            "url": "https://www.kroger.com/p/x/0001111006649"
+            "product": "Kroger Extra Virgin Olive Oil 68 fl oz",
+            "url": "https://www.kroger.com/p/x/0001111009670"
           },
           {
             "label": "onion, finely chopped",
@@ -17345,7 +17345,7 @@
       "ralphs-ca": {
         "cost_per_serving": 2.62,
         "protein_g_per_dollar": 8.0,
-        "prices_checked": "2026-12",
+        "prices_checked": "2027-01",
         "breakdown": [
           {
             "label": "peeled raw shrimp",
